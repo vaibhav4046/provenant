@@ -198,6 +198,24 @@ const takes = {
     await wait(3000);
     mark("end");
   },
+  async inbox_v4() {
+    // v4 beat L: the two real tickets from capture/live_cli (TKT-3AB254508D, TKT-2CDD4BC84F). Hover only, no click.
+    await page.goto(BASE + "#/dashboard/inbox", { waitUntil: "networkidle" });
+    await page.waitForSelector("li.ticket");
+    await page.mouse.move(1100, 700);
+    await wait(1200);
+    mark("start");
+    info.rows = (await page.locator("li.ticket").allInnerTexts()).slice(0, 6).map((s) => s.replace(/\s+/g, " ").slice(0, 160));
+    for (const id of ["TKT-3AB254508D", "TKT-2CDD4BC84F"]) {
+      const row = page.locator("li.ticket", { hasText: id }).first();
+      const r = (await row.count()) ? row : page.locator("li.ticket").nth(id === "TKT-3AB254508D" ? 0 : 2);
+      await glide(r.locator(".ticket-head").first(), 35);
+      mark(id);
+      await wait(1600);
+    }
+    await wait(1500);
+    mark("end");
+  },
   async inbox_ticket() {
     // Landing loops: one ticket by search term (vendor sweep, Binance red flags, Hipgnosis temporal check)
     await inbox(process.argv[3]);

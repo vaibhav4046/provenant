@@ -27,7 +27,7 @@ Three real sessions run at the same time (real run, 166 s, shown faster; `video/
 
 The other two answers wait as tickets. A person must sign each one.
 
-- [Launch film, 57 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4).
+- [Launch film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4).
 - Live site: <https://provenant-theta.vercel.app>.
 
 ## What it is

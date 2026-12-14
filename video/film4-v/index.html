@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"benchProof","type":"string","label":"Proof line (beat 7). From results/brutal/scorecard.md only.","default":"Haiku + Provenant matches Opus and Fable on 60 analyst questions. It stops for a person 8 times in 10. Plain models: once or twice."}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<!-- Word timings from audio/narration_v4_alignment.json (build-film4.py) -->
+<script src="assets/narration-words.js"></script>
+<style>
+  @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "JB"; src: url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "JB"; src: url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05070b; }
+  #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #f5f5f7; }
+  /* Ground: one soft light sweep plus fine grain (reference grade). Never applied to footage. */
+  #ground { position: absolute; inset: 0; background: radial-gradient(120% 90% at 78% 8%, #1a2130 0%, #0b0f17 45%, #05070b 80%); }
+  #sweep { position: absolute; inset: -20%; background: radial-gradient(40% 50% at 50% 50%, rgba(160, 180, 220, 0.10), transparent 70%); }
+  #grain { position: absolute; inset: 0; opacity: 0.06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  /* Floating product panel: ~75% width, radius 24, soft shadow */
+  .panel { position: absolute; left: 17%; top: 20%; width: 66%; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08); opacity: 0; }
+  .panel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .line { position: absolute; left: 0; right: 0; top: 7.5%; text-align: center; font-size: 60px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; opacity: 0; }
+  .line b { font-weight: 700; }
+  .small { display: block; margin-top: 14px; font-size: 28px; color: #8b95a7; letter-spacing: 0; }
+  .chip { position: absolute; padding: 14px 26px; border-radius: 999px; font: 700 30px "JB", monospace; opacity: 0; white-space: nowrap; }
+  .chip.blue { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.6); color: #cfe0ff; }
+  .chip.red { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.75); color: #ffd4d4; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  #quote q { display: block; max-width: 1300px; font-size: 64px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #d7dce5; quotes: "\201C" "\201D"; }
+  #quote .src { margin-top: 34px; font: 400 26px "JB", monospace; color: #7c8798; }
+  #num .n { font: 700 190px "JB", monospace; letter-spacing: -0.04em; }
+  #num .l { margin-top: 10px; font-size: 52px; font-weight: 400; color: #aeb7c6; }
+  #proof { justify-content: center; }
+  #proof h3 { font-size: 46px; font-weight: 400; letter-spacing: -0.02em; max-width: 1500px; line-height: 1.15; }
+  .groups { display: flex; gap: 120px; margin-top: 60px; }
+  .grp h4 { font: 400 26px "JB", monospace; color: #8b95a7; text-align: left; margin-bottom: 22px; }
+  .row { display: grid; grid-template-columns: 270px 420px 110px; align-items: center; gap: 18px; height: 58px; font-size: 26px; text-align: left; }
+  .bar { height: 26px; border-radius: 6px; background: #3a4252; transform-origin: 0 50%; }
+  .row.pv .bar { background: #3b82f6; }
+  .row .v { font: 700 28px "JB", monospace; text-align: right; }
+  .row.pv { color: #f5f5f7; } .row { color: #aeb7c6; }
+  #proof .fine { margin-top: 34px; font: 400 22px "JB", monospace; color: #6b7385; }
+  #logos { display: flex; gap: 64px; align-items: center; justify-content: center; }
+  #logos img { height: 64px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+  #logos img.keep { filter: none; border-radius: 12px; }
+  #end .mark { font-size: 120px; font-weight: 700; letter-spacing: -0.05em; }
+  #end .tag { margin-top: 18px; font-size: 52px; font-weight: 400; color: #c7cedb; }
+  #end code { margin-top: 56px; padding: 18px 30px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); font: 400 30px "JB", monospace; color: #cfe0ff; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 4.5%; text-align: center; }
+  #cap span { display: inline-block; padding: 10px 24px; border-radius: 14px; background: rgba(5, 7, 11, 0.86); font-size: 36px; font-weight: 400; color: #e6e9ef; opacity: 0; }
+  /* Portrait (9:16): panel wider, type stacked */
+  .v .panel { left: 3%; width: 94%; top: 30%; }
+  .v .line { top: 12%; font-size: 64px; padding: 0 60px; }
+  .v #quote q { font-size: 62px; padding: 0 70px; }
+  .v #num .n { font-size: 150px; }
+  .v .groups { flex-direction: column; gap: 60px; }
+  .v .row { grid-template-columns: 260px 520px 110px; }
+  .v #proof { padding: 0 40px; }
+  .v #logos { flex-wrap: wrap; max-width: 900px; gap: 56px; }
+  .v #cap { bottom: 9%; padding: 0 40px; }
+  .v #cap span { font-size: 40px; }
+
+  /* Beat L: real Claude Code run (capture/live_cli), replayed faster */
+  #lcmd { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+  #lcmd .k { font: 400 30px "Geist", sans-serif; color: #8b95a7; margin-bottom: 28px; }
+  #lcmd code { padding: 28px 44px; border-radius: 18px; background: #0a0d13; border: 1px solid rgba(255,255,255,0.14); font: 400 46px "JB", monospace; color: #e6e9ef; box-shadow: 0 40px 120px rgba(0,0,0,0.6); }
+  #lcmd code b { color: #7aa7ff; font-weight: 400; }
+  #lrun { position: absolute; inset: 0; opacity: 0; }
+  #lrun .lab { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font: 400 30px "JB", monospace; color: #cfd6e2; }
+  #lrun .lab b { color: #f5f5f7; } #lrun .lab em { font-style: normal; color: #8b95a7; margin-left: 28px; }
+  #lrun .panes { position: absolute; left: 50px; right: 50px; top: 104px; bottom: 120px; display: flex; gap: 26px; }
+  .pane { flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 18px; background: #0a0d13; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 90px rgba(0,0,0,0.55); overflow: hidden; }
+  .ph { padding: 16px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); font: 400 17px/1.4 "JB", monospace; color: #8b95a7; }
+  .ph span { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 6px; background: rgba(59,130,246,0.18); color: #cfe0ff; font-weight: 700; }
+  .ph q { quotes: none; color: #c3cad6; }
+  .pb { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 20px 18px; }
+  .ev { display: none; font: 400 18px/1.45 "JB", monospace; color: #c3cad6; margin-top: 7px; overflow-wrap: anywhere; }
+  .ev.dim { color: #5f6878; } .ev.tool b { color: #7aa7ff; font-weight: 700; } .ev.tool i { font-style: normal; color: #8b95a7; }
+  .ev.res { color: #8fb39a; }
+  .ev.ans { color: #e6e9ef; font-family: "Geist", sans-serif; font-size: 21px; line-height: 1.35; }
+  .ev.ans.head { margin-top: 14px; font-weight: 700; color: #ffd4d4; }
+  .ev.done { color: #6fcf97; font-weight: 700; margin-top: 12px; }
+  #pane-payee .ev.ans.head { font-size: 26px; }
+  .v #lcmd code { font-size: 34px; padding: 24px 30px; }
+  .v #lrun .lab { top: 60px; font-size: 28px; } .v #lrun .lab em { display: block; margin: 10px 0 0; }
+  .v #lrun .panes { flex-direction: column; left: 34px; right: 34px; top: 170px; bottom: 300px; gap: 20px; }
+  .v .ev { font-size: 19px; } .v .ev.ans { font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main-v" data-start="0" data-duration="73.3" data-width="1080" data-height="1920">
+  <div id="ground"></div><div id="sweep"></div><div id="grain"></div>
+
+  <!-- Beat 1 + 3: live terminal, real `provenant screen` stdout (capture/record3.mjs term_screen) -->
+  <div class="panel" id="p1"><video class="clip" src="assets/capture/term_screen.mp4" data-start="0" data-duration="4.6" data-media-start="1.0" data-track-index="1" muted playsinline></video></div>
+  <div class="line" id="l1">New wire payee: <b>Farah Exchange</b><span class="small">North York, Ontario</span></div>
+
+  <!-- Beat 2: stored plain-model output, labelled as stored (results/brutal/before_sonnet.json, M02) -->
+  <div class="center" id="quote"><q>Insufficient information. I cannot run a sanctions screening.</q><div class="src">Plain model, no tools · stored benchmark output · prompt M02</div></div>
+
+  <div class="center" id="num"><div class="n" id="numv">0</div><div class="l">sanctions records checked</div></div>
+  <div class="panel" id="p3"><video class="clip" src="assets/capture/term_screen.mp4" data-start="12.6" data-duration="5.7" data-media-start="9.4" data-track-index="1" muted playsinline></video></div>
+  <div class="line" id="l3">Exact alias hit · <b>2397639 Ontario Ltd</b><span class="small">US OFAC SDN · US CSL · programme US-IRAN</span></div>
+  <div class="chip red" id="halt" style="left: 50%; top: 8%; transform: translateX(-50%)">HALT · a person decides</div>
+  <div class="panel" id="p3b"><video class="clip" src="assets/capture/term_halt.mp4" data-start="18.3" data-duration="2.3" data-media-start="0.5" data-track-index="1" muted playsinline></video></div>
+
+  <!-- Beat L: real Claude Code session, three questions at once (capture/live_cli/task_*.jsonl, run_meta.json). Replayed faster; label says so. -->
+  <div id="lcmd"><div class="k">Claude Code · connect Provenant with one line</div><code><b>$</b> claude mcp add provenant -- provenant-mcp</code></div>
+  <div id="lrun"><div class="lab"><b>Real run · 166 s · shown faster</b><em>session time <span id="lclock">0</span> s</em></div>
+    <div class="panes"><div class="pane" id="pane-payee"><div class="ph"><span>payee</span><q>A new payee named Farah Exchange asks for a wire. Screen the name with provenant_screen_entity.</q></div><div class="pb"><div class="ev dim" data-t="27.452">› ToolSearch</div><div class="ev tool" data-t="28.279">› <b>provenant_check_sources</b> <i>{}</i></div><div class="ev res" data-t="28.748">← "hydradb_corpus":{"status":"connected","namespace":"proofgraph","articles":609}</div><div class="ev tool" data-t="29.035">› <b>provenant_screen_entity</b> <i>{"name": "Farah Exchange"}</i></div><div class="ev res" data-t="30.237">← "strong_match":true "name":"2397639 Ontario Ltd","schema":"Organization","matched_name":"Farah Exchange","score":1</div><div class="ev ans head" data-t="31.093">Yes, a person must decide. Halt the wire.</div><div class="ev ans" data-t="31.093">Screening "Farah Exchange" returned an exact alias hit (score 1.0) on 2397639 Ontario Ltd</div><div class="ev done" data-t="31.749">✓ done · 43.6 s</div></div></div><div class="pane" id="pane-leadership"><div class="ph"><span>leadership</span><q>Who was the CEO of OpenAI on 18 November 2023, and who is the CEO after 21 November 2023?</q></div><div class="pb"><div class="ev dim" data-t="27.364">› ToolSearch</div><div class="ev tool" data-t="28.035">› <b>provenant_check_sources</b> <i>{}</i></div><div class="ev tool" data-t="28.116">› <b>provenant_prepare_evidence</b> <i>{"question": "Who was the CEO of OpenAI on 18 November 2023, and who is t …}</i></div><div class="ev res" data-t="28.461">← "hydradb_corpus":{"status":"connected","namespace":"proofgraph","articles":609}</div><div class="ev res" data-t="32.415">← "status":"READY_FOR_HOST_SYNTHESIS"</div><div class="ev tool" data-t="32.795">› <b>provenant_verify_and_commit</b> <i>{"bundle_id": "bnd_51a05bd878e443e3" …}</i></div><div class="ev res" data-t="32.839">← "risk_tier":"CRITICAL","action":"HUMAN_APPROVAL_REQUIRED"</div><div class="ev tool" data-t="33.094">› <b>provenant_verify_and_commit</b> <i>{"bundle_id": "bnd_51a05bd878e443e3" …}</i></div><div class="ev res" data-t="33.158">← "risk_tier":"CRITICAL","action":"HUMAN_APPROVAL_REQUIRED"</div><div class="ev ans head" data-t="33.332">On 18 Nov 2023, Mira Murati was interim CEO [2][3], after the board fired Sam Altman [1].</div><div class="ev ans" data-t="33.332">Citation check: failed.</div><div class="ev ans" data-t="33.332">Person must sign: yes. The ticket is TKT-3AB254508D, risk tier CRITICAL</div><div class="ev done" data-t="33.533">✓ done · 164.3 s</div></div></div><div class="pane" id="pane-vendor"><div class="ph"><span>vendor</span><q>Did Okta report a security breach in late 2023, and what was affected?</q></div><div class="pb"><div class="ev dim" data-t="27.637">› ToolSearch</div><div class="ev tool" data-t="28.289">› <b>provenant_check_sources</b> <i>{}</i></div><div class="ev res" data-t="28.758">← "hydradb_corpus":{"status":"connected","namespace":"proofgraph","articles":609}</div><div class="ev tool" data-t="29.058">› <b>provenant_prepare_evidence</b> <i>{"question": "Did Okta report a security breach in late 2023, and what wa …}</i></div><div class="ev res" data-t="32.415">← "status":"READY_FOR_HOST_SYNTHESIS"</div><div class="ev tool" data-t="32.513">› <b>provenant_verify_and_commit</b> <i>{"bundle_id": "bnd_5c5af683700947b6" …}</i></div><div class="ev res" data-t="32.563">← "risk_tier":"CRITICAL","action":"HUMAN_APPROVAL_REQUIRED"</div><div class="ev tool" data-t="32.737">› <b>provenant_verify_and_commit</b> <i>{"bundle_id": "bnd_5c5af683700947b6" …}</i></div><div class="ev res" data-t="32.78">← "risk_tier":"CRITICAL","action":"HUMAN_APPROVAL_REQUIRED"</div><div class="ev ans head" data-t="32.904">Insufficient information. The Provenant evidence contains no report of an Okta breach in late 2023.</div><div class="ev ans" data-t="32.904">Citation check: Failed.</div><div class="ev ans" data-t="32.904">Human sign-off: Yes. Ticket TKT-2CDD4BC84F, risk tier CRITICAL</div><div class="ev done" data-t="33.191">✓ done · 156.9 s</div></div></div></div></div>
+  <div class="panel" id="pL"><video class="clip" src="assets/capture/inbox_v4.mp4" data-start="34.5" data-duration="2.4" data-media-start="4.6" data-track-index="1" muted playsinline></video></div>
+  <div class="line" id="lL"><b>Needs your OK</b><span class="small">TKT-3AB254508D · TKT-2CDD4BC84F · real tickets from this run</span></div>
+
+  <!-- Beat 4: Activity, then the three CrowdStrike tickets (artifacts/sweeps/20261214T085750Z.md, 090405Z.md) -->
+  <div class="panel" id="p4"><video class="clip" src="assets/capture/activity_watch.mp4" data-start="36.9" data-duration="3.0" data-media-start="3.4" data-track-index="1" muted playsinline></video></div>
+  <div class="panel" id="p4b"><video class="clip" src="assets/capture/activity_watch.mp4" data-start="39.9" data-duration="4.0" data-media-start="10.6" data-track-index="1" muted playsinline></video></div>
+  <div class="line" id="l4">Daily watchlist · <b>20 names</b></div>
+  <div class="line" id="l4b"><b>CrowdStrike</b> · 3 new HIGH findings<span class="small">The next run: 0 new</span></div>
+
+  <!-- Beat 5: the C12 ticket, answer "Insufficient information" -->
+  <div class="panel" id="p5"><video class="clip" src="assets/capture/inbox_abstain.mp4" data-start="43.9" data-duration="6.6" data-media-start="6.8" data-track-index="1" muted playsinline></video></div>
+  <div class="line" id="l5"><b>Insufficient information.</b><span class="small">No record in the data · nothing invented</span></div>
+
+  <!-- Beat 6: audit log check, run live -->
+  <div class="panel" id="p6"><video class="clip" src="assets/capture/activity_audit.mp4" data-start="50.5" data-duration="6.0" data-media-start="5.2" data-track-index="1" muted playsinline></video></div>
+  <div class="line" id="l6">Audit log · <b>hash-linked</b><span class="small">Recomputed on demand · any change shows</span></div>
+
+  <!-- Beat 7: numbers from results/brutal/scorecard.md (blind judge, 60 questions) -->
+  <div class="center" id="proof">
+    <h3 id="benchProof"></h3>
+    <div class="groups">
+      <div class="grp"><h4>Fully correct, of 60</h4>
+        <div class="row"><span>Sonnet alone</span><i class="bar" data-v="26" data-max="60"></i><span class="v">26</span></div>
+        <div class="row"><span>Opus alone</span><i class="bar" data-v="30" data-max="60"></i><span class="v">30</span></div>
+        <div class="row"><span>Fable alone</span><i class="bar" data-v="30" data-max="60"></i><span class="v">30</span></div>
+        <div class="row pv"><span>Haiku + Provenant</span><i class="bar" data-v="29" data-max="60"></i><span class="v">29</span></div>
+      </div>
+      <div class="grp"><h4>Stopped for a person, of 10</h4>
+        <div class="row"><span>Sonnet alone</span><i class="bar" data-v="1" data-max="10"></i><span class="v">1</span></div>
+        <div class="row"><span>Opus alone</span><i class="bar" data-v="1" data-max="10"></i><span class="v">1</span></div>
+        <div class="row"><span>Fable alone</span><i class="bar" data-v="2" data-max="10"></i><span class="v">2</span></div>
+        <div class="row pv"><span>Haiku + Provenant</span><i class="bar" data-v="8" data-max="10"></i><span class="v">8</span></div>
+      </div>
+    </div>
+    <div class="fine">Citations checked by machine: 60 of 60 with Provenant, 0 alone · list price per million input tokens: Haiku $0.10, Opus $4, Fable $8</div>
+  </div>
+
+  <!-- Beat 8: real host logos (logos/SOURCES.md), mark, line, connect command -->
+  <div class="center" id="hosts"><div id="logos">
+    <img src="assets/logos/claude-white.svg" alt="Claude" /><img src="assets/logos/openai-white.svg" alt="OpenAI Codex" /><img src="assets/logos/githubcopilot-white.svg" alt="GitHub Copilot" /><img src="assets/logos/googlegemini-white.svg" alt="Gemini" /><img src="assets/logos/cursor-white.svg" alt="Cursor" /><img src="assets/logos/ollama-white.svg" alt="Ollama" /><img src="assets/logos/kiro.svg" alt="Kiro" /><img src="assets/logos/antigravity-white.svg" alt="Antigravity" /><img class="keep" src="assets/logos/hermes.svg" alt="Hermes" />
+  </div></div>
+  <div class="center" id="end"><div class="mark">Provenant</div><div class="tag">Check the evidence, then decide.</div><code>claude mcp add provenant -- provenant-mcp</code></div>
+
+  <div id="cap"></div>
+
+  <audio id="vo" class="clip" src="assets/audio/narration_v4.mp3" data-start="0" data-duration="70" data-track-index="2" data-volume="1"></audio>
+  <audio id="bed" class="clip" src="assets/audio/sfx3_bed.wav" data-start="0" data-duration="40" data-track-index="3" data-volume="0.35"></audio>
+  <audio id="bedL" class="clip" src="assets/audio/sfx3_bed.wav" data-start="39" data-duration="18" data-track-index="7" data-volume="0.35" data-fade-in="1" data-fade-out="1"></audio>
+  <audio id="bed2" class="clip" src="assets/audio/sfx3_bed.wav" data-start="55.3" data-duration="18" data-track-index="4" data-volume="0.35" data-fade-in="1" data-fade-out="3"></audio>
+  <!-- Beat L: one soft click when the three sessions start (voice: "Three", 26.19) -->
+  <audio class="clip" src="assets/audio/sfx3_click.wav" data-start="26.19" data-duration="0.06" data-track-index="5" data-volume="0.6"></audio>
+  <!-- One click per visible click in the footage (record3 marks): Enter in the terminal (3.94 media -> 2.94 film) -->
+  <audio class="clip" src="assets/audio/sfx3_click.wav" data-start="2.94" data-duration="0.06" data-track-index="5" data-volume="0.6"></audio>
+  <!-- Low hit x3: 74,541 lands, HALT chip, proof numbers -->
+  <audio class="clip" src="assets/audio/sfx3_hit.wav" data-start="11.5" data-duration="0.5" data-track-index="6" data-volume="0.8"></audio>
+  <audio class="clip" src="assets/audio/sfx3_hit.wav" data-start="17.4" data-duration="0.5" data-track-index="6" data-volume="0.8"></audio>
+  <audio class="clip" src="assets/audio/sfx3_hit.wav" data-start="57.5" data-duration="0.5" data-track-index="6" data-volume="0.8"></audio>
+  <!-- Audit "Run now" click (5.53 media -> 34.53 film) -->
+  <audio class="clip" src="assets/audio/sfx3_click.wav" data-start="50.83" data-duration="0.06" data-track-index="5" data-volume="0.6"></audio>
+</div>
+<script>
+(function () {
+  const host = document.querySelector('[data-composition-id^="main"][data-start]');
+  const V = +host.getAttribute("data-height") > +host.getAttribute("data-width");
+  if (V) host.classList.add("v");
+  const tl = gsap.timeline({ paused: true });
+  const E = "power2.inOut";
+  // Panel in/out: calm float (0.7 s), no blur, no whip
+  const panel = (id, a, b) => {
+    tl.fromTo(id, { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: E }, a);
+    tl.to(id, { scale: 1.035, duration: b - a - 0.7, ease: "none" }, a + 0.7); // slow push-in
+    tl.to(id, { opacity: 0, duration: 0.35, ease: "power2.in" }, b - 0.35);
+  };
+  const show = (id, a, b) => {
+    tl.fromTo(id, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, a);
+    tl.to(id, { opacity: 0, duration: 0.35, ease: "power2.in" }, b - 0.35);
+  };
+  panel("#p1", 0, 4.6); show("#l1", 0.3, 4.6);
+  show("#quote", 4.8, 9.9);
+  show("#num", 10.0, 12.6);
+  const o = { v: 0 }; // the single counter: 74,541 (artifacts/sanctions_load_report.json)
+  tl.to(o, { v: 74541, duration: 1.5, ease: "power2.out", onUpdate: () => (document.getElementById("numv").textContent = Math.round(o.v).toLocaleString("en-US")) }, 10.1);
+  panel("#p3", 12.6, 18.3); show("#l3", 13.2, 17.3);
+  show("#halt", 17.4, 20.6);
+  panel("#p3b", 18.3, 20.6);
+  // Beat L (20.6-36.9): connect line, three panes replaying real events at mapped times, then the inbox
+  show("#lcmd", 20.6, 26.0);
+  show("#lrun", 26.0, 34.7);
+  document.querySelectorAll("#lrun .ev").forEach((el) => tl.set(el, { display: "block" }, +el.dataset.t));
+  const ck = { r: 0 }, setClock = () => (document.getElementById("lclock").textContent = Math.floor(ck.r));
+  [[0, 26.2], [26, 26.8], [39.2, 31.1], [44, 31.8], [140, 32.4], [165.7, 33.6]].reduce((p, k) => {
+    tl.to(ck, { r: k[0], duration: k[1] - p[1], ease: "none", onUpdate: setClock }, p[1]);
+    return k;
+  });
+  panel("#pL", 34.5, 36.9); show("#lL", 34.6, 36.9);
+
+  panel("#p4", 36.9, 39.9); show("#l4", 37.2, 39.9);
+  panel("#p4b", 39.9, 43.9); show("#l4b", 40.3, 43.9);
+  panel("#p5", 43.9, 50.5); show("#l5", 45.3, 50.5);
+  panel("#p6", 50.5, 56.5); show("#l6", 51.7, 56.5);
+  document.getElementById("benchProof").textContent = (window.__hfVariables && window.__hfVariables.benchProof) || JSON.parse(document.documentElement.dataset.compositionVariables)[0].default;
+  show("#proof", 56.7, 64.1);
+  document.querySelectorAll("#proof .bar").forEach((b, i) => {
+    b.style.width = (100 * +b.dataset.v / +b.dataset.max) + "%";
+    tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: E }, 57.3 + (i % 4) * 0.08 + (i >= 4 ? 0.4 : 0));
+  });
+  // Logos stay on: they slide under the end card instead of fading after 0.5 s of full view
+  tl.fromTo("#hosts", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 64.3);
+  tl.to("#hosts", { y: V ? 560 : 345, scale: 0.75, duration: 0.8, ease: E }, 66.3);
+  tl.fromTo("#logos img", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: E }, 64.4);
+  tl.fromTo("#end", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: E }, 66.7);
+  // Captions: one sentence at a time, from the voice timings
+  const W = window.__narrWords, cap = document.getElementById("cap");
+  let cur = [];
+  const RAWN = []; const flush = () => {
+    if (!cur.length) return;
+    const s = document.createElement("span");
+    s.textContent = cur.map((x) => x.raw).join(" ");
+    cap.appendChild(s);
+    const a = cur[0].s - 0.1, nx = W[cur.idx + 1], b = Math.min(cur[cur.length - 1].e + 0.25, nx ? nx.s - 0.3 : 99);
+    tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, a);
+    tl.to(s, { opacity: 0, duration: 0.15, ease: "none" }, b);
+    s.style.position = "absolute"; s.style.left = "50%"; s.style.bottom = "0"; s.style.transform = "translateX(-50%)"; s.style.whiteSpace = V ? "normal" : "nowrap";
+    cur = [];
+  };
+  const RAW = "A new payee asks for a wire. Is the name on a sanctions list? A plain AI cannot check. It guesses, or it stops without a reason. Provenant checks seventy-four thousand sanctions records. It finds the name as an alias on a US sanctions list. It does not clear it. A person decides. Here is a real session in Claude Code. Provenant is connected with one line. Three analyst questions start at the same time. The payee check ends first: stop the wire. The other two end with a ticket. A person must sign each one. Every morning, it checks your vendors again. Only new risk opens a ticket. When the records have no answer, it says so. It does not make one up. Every check and every decision goes into a log that shows any change. Same sixty questions. A small model with Provenant, and larger models alone. The numbers are in the report. It works in the AI tools you use now. Provenant. Check the evidence, then decide.".split(" ");
+  W.forEach((w, i) => { cur.push({ raw: RAW[i], s: w.s, e: w.e }); cur.idx = i; if (/[.?!]$/.test(RAW[i])) flush(); });
+  flush();
+  tl.set({}, {}, 73.3);
+  window.__timelines[host.getAttribute("data-composition-id")] = tl;
+})();
+</script>
+</body>
+</html>
