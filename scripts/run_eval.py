@@ -23,12 +23,13 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from provenant import generator  # noqa: E402
 from provenant.config import ROOT, get_settings, seed_everything  # noqa: E402
 from provenant.cost_tracker import BudgetExceededError  # noqa: E402
 from provenant.dataset import QUESTION_TYPES, load_corpus, load_gold, load_split  # noqa: E402
 from provenant.evaluator import aggregate, compare, score_one  # noqa: E402
 from provenant.factory import ALL_SYSTEMS, build_systems, system_fingerprint  # noqa: E402
-from provenant.generator import citation_report, is_abstention, parse_answer  # noqa: E402
+from provenant.generator import build_messages, citation_report, is_abstention, parse_answer  # noqa: E402
 from provenant.graph_store import open_graph  # noqa: E402
 from provenant.lanes import CURRENT_LANE  # noqa: E402
 from provenant.llm import HOST_PENDING, DailyRateLimitError, LLMClient  # noqa: E402
@@ -105,7 +106,8 @@ class LaneRouter:
         self.dead: set[str] = set()
 
     def lane_for(self, qid: str) -> str | None:
-        if qid in self.sticky:
+        configured = {ln.name for ln in self.client.lanes}
+        if qid in self.sticky and self.sticky[qid] in configured:  # a lane from an older setup is not reused
             return None if self.sticky[qid] in self.dead else self.sticky[qid]
         for ln in self.client.lanes:  # fill lanes in the configured order
             if ln.name not in self.dead and self.client.usage.has_room(ln, 1):
@@ -126,6 +128,7 @@ async def run_paired(
     questions: list,  # type: ignore[type-arg]
     router: LaneRouter,
     concurrency: int,
+    reuse_fps: dict[str, str] | None = None,
 ) -> tuple[dict[str, list[SystemAnswer]], bool]:
     """Question-major: each question is answered by every system on one lane, then the next question."""
     sem = asyncio.Semaphore(concurrency)
@@ -144,7 +147,12 @@ async def run_paired(
                     stores[n].put(fps[n], hit)
                 out[n][q.qid] = hit
             elif parked[n].get(q.qid, fps[n]) is None:
-                pending.append(n)
+                old = parked[n].get(q.qid, reuse_fps[n]) if reuse_fps else None
+                if old is not None:  # same retrieval, new prompt: queue the new prompt, read the graph 0 times
+                    c = await router.client.complete(build_messages(q.query, old.context), purpose="generation")
+                    parked[n].put(fps[n], old.model_copy(update={"response": c.text}))
+                else:
+                    pending.append(n)
         if not pending or stopped:
             return
         async with sem:
@@ -287,6 +295,9 @@ async def main() -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--final", action="store_true", help="require frozen code; write failure traces")
+    ap.add_argument(
+        "--reuse-retrieval-from", default=None, help="prompt version whose parked retrieval to reuse, e.g. v1"
+    )
     args = ap.parse_args()
     seed_everything()
     s = get_settings()
@@ -321,7 +332,13 @@ async def main() -> int:
         answered_before = {qid for st in stores.values() for (qid, _fp) in st.rows}
         router = LaneRouter(client, s.results_dir / "lanes.json", answered_before)
         print(f"lanes: {[(ln.name, ln.model) for ln in client.lanes]}")
-        got_all, stopped = await run_paired(systems, stores, fps, questions, router, args.concurrency)
+        reuse = None
+        if args.reuse_retrieval_from:
+            current = generator.GEN_SYSTEM
+            generator.GEN_SYSTEM = generator.GEN_SYSTEMS[args.reuse_retrieval_from]
+            reuse = {name: system_fingerprint(system, s) for name, system in systems.items()}
+            generator.GEN_SYSTEM = current
+        got_all, stopped = await run_paired(systems, stores, fps, questions, router, args.concurrency, reuse)
         for name, got in got_all.items():
             if stopped or len(got) < len(questions):
                 incomplete.append(name)

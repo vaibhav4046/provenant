@@ -28,7 +28,8 @@ def value(key: str, m: dict, personas: dict) -> str | None:
         if parts[0] == "accuracy_delta_ci95":  # accuracy_delta_ci95 provenant_hydradb vs vector_rag
             c = m["comparisons"][f"{parts[1]}_vs_{parts[3]}"]["official"]
             return f"{100 * c['delta']:+.1f} points (95% CI {100 * c['ci_low']:+.1f} to {100 * c['ci_high']:+.1f})"
-        if parts[0] == "personas":  # personas after citations_machine_verified  (haiku arm; the scorecard key is after_haiku)
+        # personas after citations_machine_verified (haiku arm; the scorecard key is after_haiku)
+        if parts[0] == "personas":
             arm = {"after": "after_haiku", "before": "before_sonnet"}.get(parts[1], parts[1])
             return str(personas[arm][parts[2]])
         s = m["splits"][parts[-1]]

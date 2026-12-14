@@ -52,7 +52,10 @@ def system_fingerprint(system: AnsweringSystem, settings: Settings | None = None
     s = settings or get_settings()
     extra: dict[str, Any] = {"contract": system.generation_contract(), "schema": SCHEMA_VERSION}
     if system.name == "provenant_hydradb":
-        extra["config"] = load_config().model_dump()
+        cfg = load_config().model_dump()
+        if cfg.get("candidate_budget_x") == 1.5:  # added later; the default keeps the published fingerprints
+            cfg.pop("candidate_budget_x")
+        extra["config"] = cfg
         extra["namespace"] = s.hydradb_namespace
     elif system.name == "vector_rerank_rag":
         extra["reranker"] = s.reranker_model

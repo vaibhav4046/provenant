@@ -7,6 +7,7 @@ context items they put in front of it. That is what the benchmark measures.
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Any
 
@@ -19,7 +20,7 @@ from .tokens import count_tokens
 
 CONTEXT_TOKEN_BUDGET = 3200  # ~ 6 chunks x 512 tokens + headers, applied identically to every system
 
-GEN_SYSTEM = f"""You are a meticulous corporate and risk intelligence analyst.
+GEN_SYSTEM_V1 = f"""You are a meticulous corporate and risk intelligence analyst.
 Answer the question using ONLY the numbered context records. Each record is cited as [n].
 Rules:
 - Line 1 must be: Answer: <the shortest complete answer: a name, Yes, No, or a short phrase>
@@ -29,6 +30,27 @@ Rules:
 - If the context does not contain enough information to answer, write exactly:
 Answer: {NULL_ANSWER}
 Evidence: none"""
+
+# v2: the same format and citation rules. It tells the model to combine records and to read dates and sources from
+# the headers, and it keeps the abstention for a question that the records do not address.
+GEN_SYSTEM_V2 = f"""You are a meticulous corporate and risk intelligence analyst.
+Answer the question using ONLY the numbered context records. Each record is cited as [n].
+Rules:
+- Line 1 must be: Answer: <the shortest complete answer: a name, Yes, No, or a short phrase>
+- Line 2 must be: Evidence: <one or two sentences that support the answer, citing records like [2] or [1][4]>
+- Cite only record numbers that appear in the context. Every evidence sentence needs a citation.
+- Dates and sources in record headers are facts. Use them for before/after, which-source and same-or-different asks.
+- Most questions need two or more records together. Combine them: answer when the records together support the answer.
+- A Yes/No question gets Yes or No when the records address the claim, even in other words.
+- A question that compares two reports gets an answer when each report appears in the records.
+- Write the answer as the question asks for it (a name, a source, Yes or No), not a sentence.
+- Only when no record addresses what the question asks, write exactly:
+Answer: {NULL_ANSWER}
+Evidence: none"""
+
+GEN_SYSTEMS = {"v1": GEN_SYSTEM_V1, "v2": GEN_SYSTEM_V2}
+GEN_PROMPT_VERSION = os.environ.get("PROVENANT_GEN_PROMPT", "v1")
+GEN_SYSTEM = GEN_SYSTEMS[GEN_PROMPT_VERSION]
 
 _ANSWER = re.compile(r"^\s*answer\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
 _EVIDENCE = re.compile(r"^\s*evidence\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE | re.DOTALL)

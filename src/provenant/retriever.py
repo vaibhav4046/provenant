@@ -15,6 +15,7 @@ then frozen in configs/provenant.json.
 from __future__ import annotations
 
 import json
+import os
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -40,12 +41,14 @@ class ProvenantConfig(BaseModel):
     answerable_depth: int = Field(3, ge=1, le=4)
     abstain_verdicts: tuple[str, ...] = ("not_answerable",)
     question_terms: Literal["auto", "ner"] = "ner"
-    order: Literal["selfgraph", "passages_first"] = "passages_first"
+    order: Literal["selfgraph", "passages_first", "source_balanced"] = "passages_first"
+    candidate_budget_x: float = Field(1.5, ge=1.0, le=6.0)
     calibrated_on: str = "default (not yet calibrated)"
 
 
 def config_path() -> Path:
-    return get_settings().configs_dir / "provenant.json"
+    override = os.environ.get("PROVENANT_CONFIG")
+    return Path(override) if override else get_settings().configs_dir / "provenant.json"
 
 
 def load_config(path: Path | None = None) -> ProvenantConfig:
@@ -124,7 +127,7 @@ class ProvenantSystem:
             depth=min(depth, cfg.depth) if depth else cfg.depth,
             k=cfg.k,
             max_nodes=cfg.max_nodes,
-            budget_tokens=int(CONTEXT_TOKEN_BUDGET * 1.5),
+            budget_tokens=int(CONTEXT_TOKEN_BUDGET * cfg.candidate_budget_x),
             skip_hubs=True,
             numbered=True,
         )
@@ -177,7 +180,27 @@ class ProvenantSystem:
                     items.append(ContextItem(n=ev.n, kind="entity", id=ev.id, text=ev.text))
         if self.config.order == "passages_first":
             items.sort(key=lambda it: (it.kind != "passage", it.n))
+        elif self.config.order == "source_balanced":
+            items = self._source_balanced(query, items)
         return items, res
+
+    def _source_balanced(self, query: str, items: list[ContextItem]) -> list[ContextItem]:
+        """Passages first; before them, the best passage of each news source the question names, in question order.
+
+        The same token budget then keeps one record from every named source, so a question that compares three
+        publishers sees all three instead of the top passages of one or two of them.
+        """
+        q = query.casefold()
+        sources = {a.get("source") for a in self.manifest.articles.values() if a.get("source")}
+        named = sorted((s for s in sources if s.casefold() in q), key=lambda s: q.find(s.casefold()))
+        passages = sorted((it for it in items if it.kind == "passage"), key=lambda it: it.n)
+        first: list[ContextItem] = []
+        for src in named:
+            hit = next((it for it in passages if it.source == src and it not in first), None)
+            if hit is not None:
+                first.append(hit)
+        rest = [it for it in passages if it not in first]
+        return first + rest + [it for it in items if it.kind != "passage"]
 
     async def graph_trace(self, res: Any, limit: int = 60) -> dict[str, Any]:
         """Nodes + typed, time-stamped edges for the UI, including retired edges, read from HydraDB."""
