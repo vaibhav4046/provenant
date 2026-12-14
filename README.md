@@ -29,7 +29,7 @@ The plain AI was correct on famous 2023 events. Thus a graph does not add much a
 Install the tools and start HydraDB:
 
 ```bash
-uv tool install git+https://github.com/OWNER/provenant   # gives provenant-mcp and the provenant CLI
+uv tool install git+https://github.com/vaibhav4046/provenant   # gives provenant-mcp and the provenant CLI
 docker compose up -d                                      # HydraDB on loopback only
 ```
 

@@ -31,8 +31,10 @@ export function useProof(): ProofState {
   const [s, set] = useState<ProofState>({ status: "loading" });
   useEffect(() => {
     const ac = new AbortController();
-    fetch("/api/proof", { signal: ac.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<ProofPayload>) : Promise.reject(new Error(String(r.status)))))
+    // The live API first; the public site has none, so it reads the saved copy of the same numbers.
+    const get = (u: string) => fetch(u, { signal: ac.signal }).then((r) => (r.ok ? (r.json() as Promise<ProofPayload>) : Promise.reject(new Error(String(r.status)))));
+    get("/api/proof")
+      .catch((e: Error) => (e.name === "AbortError" ? Promise.reject(e) : get("/proof.json")))
       .then((data) => set(data && typeof data === "object" ? { status: "ok", data } : { status: "missing" }))
       .catch((e: Error) => e.name !== "AbortError" && set({ status: "missing" }));
     return () => ac.abort();

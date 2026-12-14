@@ -81,10 +81,10 @@ Provenant runs on open-source HydraDB and SelfGraph. We found two SelfGraph prob
 
 ### Try it
 
-Repo: [VERIFY: repo URL]
+Repo: https://github.com/vaibhav4046/provenant
 
 ```
-uv tool install git+[VERIFY: repo URL]
+uv tool install git+https://github.com/vaibhav4046/provenant
 docker compose up -d
 claude mcp add provenant -- provenant-mcp
 ```

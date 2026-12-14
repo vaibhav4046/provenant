@@ -20,9 +20,9 @@
  },
  "vault_sync": {
   "last_output": "{\"export\": {\"vault\": \"D:\\\\provenant-vault\", \"decisions\": 442, \"files_written\": 0}, \"memory_in\": {\"waiting\": \"the graph rejected the last import; trying again later\"}, \"needs_attention\": true}",
-  "last_run": "2026-12-14T15:51:23Z",
+  "last_run": "2026-12-14T15:56:45Z",
   "last_status": "attention",
-  "next_run": "2026-12-14T15:56:23Z"
+  "next_run": "2026-12-14T16:01:45Z"
  },
  "watchlist_sweep": {
   "next_run": "2026-12-15T06:00:00Z"

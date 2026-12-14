@@ -3,6 +3,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { SgButton } from "../ui/signature";
 import { goTo } from "../ui/reveal";
 import { ProvenantMark } from "./logos";
+import { APP_LINK } from "../site";
 import "./landing.css";
 
 const TARGET_KEY = "lp-target";
@@ -69,8 +70,8 @@ export function SiteHeader({ page }: { page: Page }) {
         <a href="#/about" aria-current={page === "about" ? "page" : undefined} onClick={() => setOpen(false)}>
           About
         </a>
-        <SgButton href="#/dashboard" variant="ghost" size="sm" icon="arrow">
-          Dashboard
+        <SgButton href={APP_LINK.href} variant="ghost" size="sm" icon="arrow">
+          {APP_LINK.label}
         </SgButton>
       </nav>
     </header>
@@ -92,7 +93,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer" className="lp-foot-links">
           <a href="#/about">About</a>
-          <a href="#/dashboard">Dashboard</a>
+          <a href={APP_LINK.href}>{APP_LINK.label}</a>
         </nav>
         <p className="lp-foot-credit">
           Built on{" "}

@@ -1,4 +1,5 @@
 // Hero: the wordmark (with its lens), one headline, one line, two buttons, and a looping product clip.
+import { REPO_URL, STATIC_SITE } from "../site";
 import { useRef } from "react";
 import { gsap, MOTION_OK, useGSAP } from "../motion";
 import { goTo } from "../ui/reveal";
@@ -64,8 +65,8 @@ export function Hero() {
           <h2 className="lp-headline">Answers you can show to an auditor.</h2>
           <p className="lp-lede">Provenant gives your AI numbered evidence, checks every citation, and holds risky answers until a person signs.</p>
           <div className="lp-actions">
-            <SgButton href="#/dashboard" variant="primary" size="lg" icon="arrow">
-              Open dashboard
+            <SgButton href={STATIC_SITE ? REPO_URL : "#/dashboard"} variant="primary" size="lg" icon="arrow">
+              {STATIC_SITE ? "View on GitHub" : "Open dashboard"}
             </SgButton>
             <SgButton
               href="#connect"
