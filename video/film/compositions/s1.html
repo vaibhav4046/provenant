@@ -1,0 +1,107 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #05070b; font-family: "Geist", sans-serif; color: #f5f5f7; overflow: hidden; }
+    #s1-stage { position: absolute; inset: 0; }
+    /* The voice line is the headline: grey until spoken */
+    #s1-head { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 20px; padding: 0 100px; font-size: 72px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; }
+    #s1-head span { color: #2a313d; }
+    /* One name card, four faces stacked; each flips in on a hinge */
+    #s1-deck { position: absolute; left: 460px; top: 360px; width: 1000px; height: 300px; perspective: 1400px; }
+    .s1-card { position: absolute; inset: 0; border-radius: 28px; background: #0d1118; border: 1px solid rgba(255, 255, 255, 0.14); padding: 44px 56px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 50%; backface-visibility: hidden; }
+    .s1-top { display: flex; justify-content: space-between; align-items: baseline; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 500; color: #94a3b8; }
+    .s1-top b { color: #f5f5f7; font-weight: 700; }
+    .s1-name { position: relative; align-self: flex-start; font-size: 112px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+    .s1-role { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #94a3b8; }
+    .s1-role em { font-style: normal; color: #3b82f6; }
+    #s1-strike { position: absolute; left: -10px; right: -10px; top: 54%; height: 9px; background: #ef4444; transform-origin: 0 50%; }
+    #s1-out { color: #ef4444; }
+    /* Date rail: four ticks fill as the CEO changes */
+    #s1-rail { position: absolute; left: 460px; top: 706px; width: 1000px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .s1-tick { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; }
+    .s1-tick i { position: absolute; inset: 0; background: #f5f5f7; transform-origin: 0 50%; }
+    .s1-date { margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 500; color: #64748b; }
+    #s1-ask { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: #3b82f6; opacity: 0; }
+    #s1-src { position: absolute; left: 0; right: 0; top: 946px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 500; color: #64748b; }
+    /* Portrait (9:16) */
+    .v #s1-head { top: 230px; padding: 0 90px; font-size: 92px; }
+    .v #s1-deck { left: 60px; top: 640px; width: 960px; height: 330px; }
+    .v .s1-name { font-size: 104px; }
+    .v #s1-rail { left: 60px; top: 1010px; width: 960px; }
+    .v #s1-ask { top: 1150px; font-size: 92px; }
+    .v #s1-src { top: 1270px; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-stage">
+      <div id="s1-head"><span data-word="the">The</span><span data-word="ceo">CEO</span><span data-word="changed">changed</span><span data-word="three">three</span><span data-word="times">times</span><span data-word="in">in</span><span data-word="five">five</span><span data-word="days">days.</span></div>
+      <div id="s1-deck">
+        <div class="s1-card" id="s1-c1">
+          <div class="s1-top"><b>OpenAI</b><span>17 Nov 2023</span></div>
+          <div class="s1-name">Sam Altman<div id="s1-strike"></div></div>
+          <div class="s1-role">CEO · <span id="s1-out">removed</span></div>
+        </div>
+        <div class="s1-card" id="s1-c2">
+          <div class="s1-top"><b>OpenAI</b><span>17 Nov 2023</span></div>
+          <div class="s1-name">Mira Murati</div>
+          <div class="s1-role"><em>interim CEO</em></div>
+        </div>
+        <div class="s1-card" id="s1-c3">
+          <div class="s1-top"><b>OpenAI</b><span>19 Nov 2023</span></div>
+          <div class="s1-name">Emmett Shear</div>
+          <div class="s1-role"><em>interim CEO</em></div>
+        </div>
+        <div class="s1-card" id="s1-c4">
+          <div class="s1-top"><b>OpenAI</b><span>21 Nov 2023</span></div>
+          <div class="s1-name">Sam Altman</div>
+          <div class="s1-role"><em>CEO again</em></div>
+        </div>
+      </div>
+      <div id="s1-rail">
+        <div><div class="s1-tick"><i id="s1-t1"></i></div><div class="s1-date">17 Nov</div></div>
+        <div><div class="s1-tick"><i id="s1-t2"></i></div><div class="s1-date">17 Nov</div></div>
+        <div><div class="s1-tick"><i id="s1-t3"></i></div><div class="s1-date">19 Nov</div></div>
+        <div><div class="s1-tick"><i id="s1-t4"></i></div><div class="s1-date">21 Nov</div></div>
+      </div>
+      <div id="s1-ask">Does your AI know?</div>
+      <div id="s1-src">Sources in the corpus: TechCrunch · Fortune · 17–21 Nov 2023</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const host = document.querySelector('[data-composition-id="s1"][data-start]');
+      if (host && +host.getAttribute("data-height") > +host.getAttribute("data-width")) document.getElementById("s1-stage").parentElement.classList.add("v");
+      const at = (w, n) => window.__narrAt(w, n, "s1");
+      const tl = gsap.timeline({ paused: true });
+      // Frame 0 (thumbnail): headline in grey, card 1 and tick 1 already up
+      tl.fromTo(["#s1-c2", "#s1-c3", "#s1-c4"], { rotationX: -90, opacity: 0 }, { rotationX: -90, opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#s1-c1", { rotationX: 0, opacity: 1 }, { rotationX: 0, opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#s1-t1", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo(["#s1-t2", "#s1-t3", "#s1-t4"], { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);
+      // Headline words go grey -> ink on the voice
+      document.querySelectorAll("#s1-head [data-word]").forEach((el) => {
+        tl.fromTo(el, { color: "#2a313d" }, { color: "#f5f5f7", duration: 0.09, ease: "none" }, at(el.dataset.word));
+      });
+      // "changed": Altman is struck out
+      tl.fromTo("#s1-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, at("changed"));
+      // Flip: old face folds away on its hinge, new one lands with a little overshoot
+      const flip = (from, to, tick, t) => {
+        tl.to(from, { rotationX: 90, opacity: 0, duration: 0.12, ease: "power2.in" }, t - 0.12);
+        tl.fromTo(to, { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, t);
+        tl.fromTo(tick, { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, t);
+      };
+      flip("#s1-c1", "#s1-c2", "#s1-t2", at("three") + 0.02);
+      flip("#s1-c2", "#s1-c3", "#s1-t3", at("five"));
+      flip("#s1-c3", "#s1-c4", "#s1-t4", at("does") - 0.02);
+      // "Does your AI know?" springs up
+      tl.fromTo("#s1-ask", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, at("does"));
+      tl.fromTo("#s1-ask", { y: 24, scale: 0.94 }, { y: 0, scale: 1, duration: 0.32, ease: "back.out(1.4)" }, at("does"));
+      // Exit: the deck drops back, everything blurs out into the questions
+      tl.to("#s1-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.38);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

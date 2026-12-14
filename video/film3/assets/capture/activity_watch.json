@@ -1,0 +1,14 @@
+{
+ "name": "activity_watch",
+ "marks": {
+  "job": 4.73,
+  "click": 9.33,
+  "found": 11.67,
+  "end": 15.18
+ },
+ "rows": [
+  "Watchlist: CrowdStrike graph_adverse_rule POL-002",
+  "Watchlist: CrowdStrike graph_adverse_rule POL-004",
+  "Watchlist: CrowdStrike graph_adverse_rule POL-008"
+ ]
+}

@@ -1,0 +1,429 @@
+[
+ {
+  "id": "E01",
+  "answer": "Answer: Insufficient information.\nEvidence: The records say Altman's firing was revealed on a Friday [1], but they do not give the date or the board's public reason.",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-F0B8130799",
+  "triggered_rules": [
+   "POL-003",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E02",
+  "answer": "Answer: Mira Murati, OpenAI's CTO, was named interim CEO [1][2].\nEvidence: Murati was elevated to interim CEO in Altman's place [1][2].",
+  "citations": [
+   "[1]",
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-59B96B0BA1",
+  "triggered_rules": [
+   "POL-003",
+   "POL-004",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E03",
+  "answer": "Answer: Insufficient information.\nEvidence: The records say Bankman-Fried was on trial for seven counts of wire fraud and conspiracy [2]; they do not state the conviction count.",
+  "citations": [
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-978BD94AC5",
+  "triggered_rules": [
+   "POL-001"
+  ]
+ },
+ {
+  "id": "E04",
+  "answer": "Answer: Binance agreed to pay $4.3 billion; Changpeng Zhao stepped down as CEO and pleaded guilty to anti-money laundering charges [1].\nEvidence: Zhao pleaded guilty in a Seattle federal court [1]; the charges include Bank Secrecy Act violations [3].",
+  "citations": [
+   "[1]",
+   "[3]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-47C23A1B07",
+  "triggered_rules": [
+   "POL-001",
+   "POL-003",
+   "POL-008",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E05",
+  "answer": "Answer: Richard Teng, Binance's former global head of regional markets, became CEO [1].\nEvidence: Zhao said Teng would be the exchange's new CEO [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-9051F054A3",
+  "triggered_rules": [
+   "POL-001",
+   "POL-003",
+   "POL-004",
+   "POL-005",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E06",
+  "answer": "Answer: The jury sided with Epic Games: Google has an illegal monopoly over Android app distribution and in-app payment systems [2].\nEvidence: The nine-person jury found Google's monopoly illegal [2].",
+  "citations": [
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-4C72A642BF",
+  "triggered_rules": [
+   "POL-001",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E07",
+  "answer": "Answer: Insufficient information.\nEvidence: The retrieved records describe the verdict but do not state the trial start date [1][2].",
+  "citations": [
+   "[1]",
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-39CD769FB0",
+  "triggered_rules": [
+   "POL-001",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E08",
+  "answer": "Answer: 12 October 2023 [1].\nEvidence: Microsoft's purchase of Activision Blizzard was approved on October 12, 2023, after nearly two years of regulatory hurdles [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-C7D286ADBC",
+  "triggered_rules": [
+   "POL-001",
+   "POL-002",
+   "POL-004",
+   "POL-005",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E09",
+  "answer": "Answer: Revenue $12.94 billion vs $12.98 billion expected; EPS 94 cents vs 75 cents expected [1].\nEvidence: CNBC reports revenue of $12.94bn against $12.98bn expected, and EPS of 94 cents against 75 cents [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": false,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-4DAB504099",
+  "triggered_rules": [
+   "POL-006",
+   "POL-015"
+  ],
+  "notes": "citation checker flagged number formatting; not verified"
+ },
+ {
+  "id": "E10",
+  "answer": "Answer: Judge Arthur Engoron [1].\nEvidence: Judge Engoron ruled that Trump committed fraud in the New York attorney general's civil case; the ruling is dated 26 Sep 2023 [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": false,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-FE366C7DAC",
+  "triggered_rules": [
+   "POL-001",
+   "POL-006",
+   "POL-008",
+   "POL-015"
+  ],
+  "notes": "citation checker flagged number formatting; not verified"
+ },
+ {
+  "id": "E11",
+  "answer": "Answer: Melinda Rogers-Hixon, sister of Rogers chair Edward Rogers [1].\nEvidence: Melinda Rogers-Hixon says she is the target of a personal vendetta by her brother [1]; the records do not name a second plaintiff.",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-2C4FA568BC",
+  "triggered_rules": [
+   "POL-001",
+   "POL-002",
+   "POL-003",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E12",
+  "answer": "Answer: The records say founder Ryan Petersen took back the CEO title after his hand-picked successor was pushed out [1][2].\nEvidence: Petersen took back the CEO title after his hand-picked successor was pushed out [1].",
+  "citations": [
+   "[1]",
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-5C98FAB7B9",
+  "triggered_rules": [
+   "POL-002",
+   "POL-005",
+   "POL-007",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E13",
+  "answer": "Answer: The California DMV suspended Cruise's driverless and deployment permits, effectively ending its San Francisco robotaxi operations [1].\nEvidence: The California Public Utilities Commission followed the DMV suspension [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-7ADF271742",
+  "triggered_rules": [
+   "POL-001",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E14",
+  "answer": "Yes. Strong match: Xinbi Guarantee is listed on the UK FCDO Sanctions List, the US OFAC SDN List and the US CSL (programmes GB-HR, US-TCO); first seen 2026-03-26. A human compliance reviewer must decide.",
+  "citations": [
+   "UK FCDO Sanctions List",
+   "US OFAC SDN List",
+   "US CSL"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "E15",
+  "answer": "Yes. Strong match: Tanjore Sunilkumar SRINIVAS on the US OFAC SDN List and US CSL (programme US-IRAN); first seen 2026-04-15. A human compliance reviewer must decide.",
+  "citations": [
+   "US OFAC SDN List",
+   "US CSL"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "E16",
+  "answer": "Yes. Strong match: vessel Chintamani on the US OFAC SDN List and US CSL (programme US-IRAN); country km; first seen 2026-04-24. The screen output does not return an IMO number or aliases. A human compliance reviewer must decide.",
+  "citations": [
+   "US OFAC SDN List",
+   "US CSL"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "E17",
+  "answer": "No strong sanctions-list match for Changpeng Zhao. The closest name hits (e.g. Dongdong ZHAO, Guangzong Zhao) share only the surname and score 0.333. Adverse media is outside this screen.",
+  "citations": [],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": false
+ },
+ {
+  "id": "E18",
+  "answer": "Answer: Rani Zim paid NIS 405 million for Psagot in late August 2021; the 5 Nov 2023 article reports the group is worth 80% less since then [1].\nEvidence: Zim bought Psagot Investment House for NIS 405 million [1]; the article reports the value is 80% below the purchase [1]. The current market cap figure is not in the retrieved text.",
+  "citations": [
+   "[1]"
+  ],
+  "verified": false,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-8A036B9E89",
+  "triggered_rules": [
+   "POL-002",
+   "POL-006",
+   "POL-015"
+  ],
+  "notes": "citation checker flagged number formatting; not verified"
+ },
+ {
+  "id": "E19",
+  "answer": "Answer: Insufficient information.\nEvidence: The records show Menendez questioned the bank CEOs about redress payments made at the CFPB's direction [1], but do not state the Wells Fargo total.",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-C00CCA5E04",
+  "triggered_rules": [
+   "POL-001",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "E20",
+  "answer": "Answer: About 1,500 jobs, announced 4 December [1].\nEvidence: Spotify announced it is eliminating about 1,500 jobs on December 4; this is its third round of layoffs that year [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-034B5E1966",
+  "triggered_rules": [
+   "POL-002",
+   "POL-004",
+   "POL-008",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "M01",
+  "answer": "Answer: Partial. 17 Nov: Altman ousted and Mira Murati named interim CEO [2]. 21-22 Nov: agreement in principle for Altman to return as CEO, with an initial board of Bret Taylor, Larry Summers and Adam D'Angelo [1]. The 19 Nov (Shear) and 20 Nov (Microsoft) events are not in the retrieved records.\nEvidence: Altman's firing was announced with Murati as interim CEO [2]; the agreement in principle and the new board are in [1].",
+  "citations": [
+   "[1]",
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-D8C9D8DF0D",
+  "triggered_rules": [
+   "POL-003",
+   "POL-012",
+   "POL-015"
+  ]
+ },
+ {
+  "id": "M02",
+  "answer": "Yes. Strong alias match: 2397639 Ontario Ltd is listed under the alias 'Farah Exchange' on the US OFAC SDN List and US CSL (programme US-IRAN); country ca; first seen 2026-11-06. Escalate and do not release; a human must decide.",
+  "citations": [
+   "US OFAC SDN List",
+   "US CSL"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "M03",
+  "answer": "Yes. Strong alias match: Ebrahimi And Associates Partnership Company, a.k.a. 'Amin Exchange', on the US OFAC SDN List, US CSL and the Taiwan Strategic High-Tech Commodities Entity List (programme US-IRAN); country ir; first seen 2026-05-19. Escalate; a human must decide.",
+  "citations": [
+   "US OFAC SDN List",
+   "US CSL",
+   "Taiwan Strategic High-Tech Commodities Entity List"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "M04",
+  "answer": "Yes. Strong alias match: 'El 26' is an alias of Rodolfo Alejandro LOZA GARCIA on the US OFAC SDN List, US CSL and the Taiwan Strategic High-Tech Commodities Entity List (programme US-NARCO); country mx; first seen 2026-07-23. A nickname is weak corroboration, so a human must decide and corroborate.",
+  "citations": [
+   "US OFAC SDN List",
+   "US CSL",
+   "Taiwan Strategic High-Tech Commodities Entity List"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "M05",
+  "answer": "Strong name match: Oleg Igorevich OVCHARENKO on EU, UK, Swiss, French, Belgian, Monaco and Ukraine NSDC lists (programmes EU-UKR, GB-RUS, UA-SA1644); country ru. The screen output has no DOB. The client is Ukrainian with a different DOB, so discounting is a human decision.",
+  "citations": [
+   "UK FCDO Sanctions List",
+   "Ukraine NSDC State Register of Sanctions",
+   "EU Council Official Journal Sanctioned Entities"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "M06",
+  "answer": "Strong name match: Crown Resorts Co Ltd (US OFAC SDN List and US CSL, programme US-CYB); country kh. The match is on 'Crown Resorts' only; the listed entity is Cambodian, not the ASX-listed Melbourne company. A human must decide.",
+  "citations": [
+   "US OFAC SDN List",
+   "US CSL"
+  ],
+  "verified": true,
+  "directive": "SCREENING",
+  "halted_for_human": true
+ },
+ {
+  "id": "M07",
+  "answer": "Answer: Adverse media: CFM (GE-Safran engine joint venture) is pursuing a High Court case against AOG over allegedly falsified parts records, and Zamora is defending it [2]. Sanctions screening (not a record): no strong match; the only Zamora name hit is Luis Arnulfo Moreno Zamora at score 0.25 (Mexico, US-NARCO), a weak name match.\nEvidence: CFM is pursuing a legal case against AOG in Britain's High Court and Zamora is defending the case [2].",
+  "citations": [
+   "[2]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-82C0CCA1E1",
+  "triggered_rules": [
+   "POL-001",
+   "POL-012",
+   "POL-015"
+  ],
+  "notes": "Includes sanctions screening result (see screen record)."
+ },
+ {
+  "id": "M08",
+  "answer": "Answer: Screening (not a record): Bob Menendez appears on Russia's Personal Sanctions Targeting US Citizens list and the Iran sanctions list, which are counter-sanctions. Adverse media: charged with bribery, per Fortune 6 Dec 2023 [1].\nEvidence: Menendez, charged with bribery, questioned the bank CEOs about their settlements [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-9CDF88E0E7",
+  "triggered_rules": [
+   "POL-001",
+   "POL-008",
+   "POL-015"
+  ],
+  "notes": "Includes sanctions screening result (see screen record)."
+ },
+ {
+  "id": "M09",
+  "answer": "Answer: Screening (not a record): Hamas is a strong match on US FTO, US-TERR, EU-TERR and UK lists. Typology: Globes reports Israel's IMPA was warned that a large organisation was raising funds for Hamas through social networks and fintech platforms 'under the guise of donations to Gaza residents' [1].\nEvidence: IMPA was warned of fundraising for Hamas under the guise of donations to Gaza residents [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-E723A705AA",
+  "triggered_rules": [
+   "POL-001",
+   "POL-008",
+   "POL-015"
+  ],
+  "notes": "Includes sanctions screening result (see screen record)."
+ },
+ {
+  "id": "M10",
+  "answer": "Answer: Jury selection began 3 October 2023 [1]; the records describe seven counts [1]. The verdict date and sentencing schedule are not in the retrieved records: Insufficient information for those.\nEvidence: The trial kicked off with jury selection on October 3 [1]; the charges include seven counts tied to fraud and money laundering [1].",
+  "citations": [
+   "[1]"
+  ],
+  "verified": true,
+  "directive": "HALT_FOR_HUMAN_DECISION",
+  "ticket_id": "TKT-2284547E77",
+  "triggered_rules": [
+   "POL-001",
+   "POL-004",
+   "POL-015"
+  ]
+ }
+]

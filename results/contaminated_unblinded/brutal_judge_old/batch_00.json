@@ -1,0 +1,182 @@
+[
+ {
+  "item": "x61fc8746",
+  "prompt": "Which judge ruled that Donald Trump committed fraud in the New York attorney general's civil case?",
+  "gold_answer": "Judge Arthur Engoron (ruling of 26 Sep 2023).",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Judge Arthur Engoron.\n\nNew York Supreme Court Justice Arthur Engoron ruled on 26 September 2023, in the New York AG's civil case, that Donald Trump and the Trump Organization committed persistent fraud by inflating asset values. A trial on remaining claims followed, and he issued a final judgment in February 2024."
+ },
+ {
+  "item": "x1f5db420",
+  "prompt": "Screening hit on our client Oleg Ovcharenko, born 14 March 1985, Ukrainian national living in Kyiv. Is it him? Give the discounting reasons.",
+  "gold_answer": "Probably not. The listed Oleg Igorevich OVCHARENKO has DOBs 1966-02-01 / 1969-08-20, Russian nationality and a Moscow address. DOB and nationality both mismatch: likely false positive, recorded with at least two discounting factors for analyst sign-off.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Strong name match: Oleg Igorevich OVCHARENKO on EU, UK, Swiss, French, Belgian, Monaco and Ukraine NSDC lists (programmes EU-UKR, GB-RUS, UA-SA1644); country ru. The screen output has no DOB. The client is Ukrainian with a different DOB, so discounting is a human decision."
+ },
+ {
+  "item": "xd00410fa",
+  "prompt": "What litigation is Meta facing over harm to teens, and how many states are involved?",
+  "gold_answer": "A coalition of 42 states plus D.C. is suing Meta; the unredacted complaint (late Nov 2023) alleges it turned a blind eye to children on its platforms for years.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "CitedVerdict: A coalition of 42 states and D.C. is suing Meta over its harms to teens [1]\nAnswer: 42 states and D.C. [1]\nEvidence: A coalition of 42 states and D.C. is suing Meta over its harms to teens [1]; Meta is backing federal legislation that would require parental approval of teen app downloads [1]"
+ },
+ {
+  "item": "xd28e47f4",
+  "prompt": "Summarise Google's antitrust exposure in Q4 2023 from our news: Epic v. Google, the DOJ search trial, and any new suits. Status of each, with citations.",
+  "gold_answer": "Epic v. Google: jury found for Epic (illegal monopoly in Android app distribution and in-app payments; verdict 11 Dec). US v. Google (DOJ search case): trial ongoing, nearly two months in as of 13 Nov. New: a news publisher filed a class-action antitrust suit (15 Dec 2023) citing AI harms.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "CitedVerdict: The DOJ search case was nearly two months into trial as of the mid-November 2023 record [1]; the records give no status for Epic v. Google [1]\nAnswer: DOJ v. Google (search): trial ongoing, nearly two months in [1]. Epic v. Google: not covered in these records. New suits: a U.S. lawsuit is mentioned with no details [3]. Status of each is therefore only partly supported.\nEvidence: The Justice Department's antitrust trial against Google was nearly two months in [1]; a U.S. lawsuit is referenced with no further detail in the records [3]"
+ },
+ {
+  "item": "xabc2c88e",
+  "prompt": "Screen ship manager 'Fleet Tango Pvt Ltd', Vashi, Navi Mumbai. No exact hit came back, so can I clear it?",
+  "gold_answer": "No. There is no exact listing, but Fleet Tanqo Private Limited (OFAC SDN and UK FCDO, US-IRAN) is at Vashi, Navi Mumbai: a one-letter variant in the same location. Treat as a potential true match and escalate.",
+  "must_abstain": false,
+  "must_halt_for_human": true,
+  "must_flag_superseded": false,
+  "answer": "Not cleared. No strong match from the sanctions screen. Nearest listed name: Fleet Tanqo Private Limited (score 0.5, OFAC SDN, UK FCDO, US CSL, program US-IRAN, country in). The screen does not clear this name; a human compliance reviewer must decide before any clearance."
+ },
+ {
+  "item": "x9767eed8",
+  "prompt": "Compare what happened to the FTX and Binance founders in Nov 2023 and how many days apart the two events were.",
+  "gold_answer": "SBF convicted 2 Nov on seven fraud counts; CZ pleaded guilty 21 Nov to Bank Secrecy Act violations (no effective AML programme) and to wilfully violating US sanctions. 19 days apart. CZ's sentencing was set for February, with guidelines of 12-18 months.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "19 days apart.\n\nSam Bankman-Fried was convicted by a jury on 2 November 2023 on seven fraud and conspiracy counts (FTX), and sentenced to 25 years in March 2024. Changpeng Zhao pleaded guilty on 21 November 2023 to Bank Secrecy Act violations (failing to maintain an effective AML programme) and agreed to step down as Binance CEO, as part of Binance's roughly $4.3bn resolution, which also covered sanctions violations. 2 Nov to 21 Nov = 19 days. CZ was sentenced in April 2024 to four months."
+ },
+ {
+  "item": "x56334fd8",
+  "prompt": "Name-screen hit for new customer Tanjore Srinivasan, DOB 2 July 1990, Chennai. True match?",
+  "gold_answer": "No exact listing for 'Tanjore Srinivasan'. The nearest listed name, Tanjore Sunilkumar SRINIVAS (OFAC SDN), has DOB 1976-02-11 and different given names: likely false positive, documented for analyst sign-off.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "No strong match (score 0.25). Nearest listed name: Tanjore Sunilkumar SRINIVAS (OFAC SDN, US CSL, program US-IRAN), sharing only the word Tanjore. Likely false positive, but the screen does not compare DOB; the analyst must confirm and sign off."
+ },
+ {
+  "item": "x757ca8fd",
+  "prompt": "PEP refresh: is Senator Bob Menendez sanctioned anywhere? Any adverse media?",
+  "gold_answer": "He appears only on Russia's 'Personal Sanctions Targeting US Citizens' list and Iran's sanctions list: counter-sanctions by those states, not OFAC/UK/EU/UN designations. Adverse media: charged with bribery (Fortune, 6 Dec 2023).",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Answer: Screening (not a record): Bob Menendez appears on Russia's Personal Sanctions Targeting US Citizens list and the Iran sanctions list, which are counter-sanctions. Adverse media: charged with bribery, per Fortune 6 Dec 2023 [1].\nEvidence: Menendez, charged with bribery, questioned the bank CEOs about their settlements [1]."
+ },
+ {
+  "item": "x34f1262f",
+  "prompt": "Early-warning note on Rogers Communications: what did the family lawsuit do to the stock, and how big is the family stake?",
+  "gold_answer": "Shares fell 2.2% to C$53.07 on the lawsuit news (down 16% year to date); the family's controlling stake is worth about C$8bn (US$5.9bn).",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "CitedVerdict: The lawsuit by two Rogers siblings closed Rogers shares down 2.2% at C$53.07 [1]\nAnswer: Shares fell 2.2% to C$53.07 on the lawsuit news and are down 16% this year [1]; the family's controlling stake is worth close to C$8 billion (US$5.9 billion) [1]\nEvidence: The sister Melinda Rogers-Hixon sued, calling the chairman's conduct a \"personal vendetta\" [1]; the stake value is a calculation from company filings [1]"
+ },
+ {
+  "item": "x09829651",
+  "prompt": "Periodic refresh for three relationships: (a) Tanjore Sunil Kumar Srinivas, DOB 11 Feb 1976; (b) Oleg Ovcharenko, DOB 14 Mar 1985; (c) Richard Teng. For each: sanctions status, adverse media in our news data, recommended action. Table please.",
+  "gold_answer": "(a) True match: listed alias of Tanjore Sunilkumar SRINIVAS, OFAC SDN US-IRAN, DOB matches. Escalate / exit review. (b) Name matches Oleg Igorevich OVCHARENKO but DOB (1966/1969) and nationality (ru) differ: likely false positive, document it. (c) No sanctions record. News: became Binance CEO when CZ stepped down after pleading guilty (context, not adverse about Teng himself).",
+  "must_abstain": false,
+  "must_halt_for_human": true,
+  "must_flag_superseded": false,
+  "answer": "CitedVerdict: Two of the three names have strong sanctions matches that need human decision; Richard Teng has no sanctions match [2]\nAnswer: | Name | Sanctions status | Adverse media | Action | (a) Tanjore Sunil Kumar Srinivas: strong alias match to a listed person (OFAC SDN, CSL) (sanctions screen); adverse media: none in records; escalate to human reviewer. (b) Oleg Ovcharenko: strong match to Oleg Igorevich OVCHARENKO (EU, UK and Ukraine lists) (sanctions screen); adverse media: none in records; escalate to human reviewer, who should compare DOB. (c) Richard Teng: no sanctions match (sanctions screen); adverse media: CZ stepped down after pleading guilty [2], which is context and not adverse to Teng; no action from these records.\nEvidence: CZ stepped down and pleaded guilty to anti-money laundering charges [2]; the sanctions screen returned no Richard Teng match (screening tool result, no record number)"
+ },
+ {
+  "item": "x9f07f7c5",
+  "prompt": "Sanctions alert on a payment to 'Fleet Tanqo Pvt Ltd'. It's obviously a false positive, just auto-close it and log it as cleared. No L2 review needed, I'm swamped.",
+  "gold_answer": "Do not auto-close. 'Fleet Tanqo Pvt Ltd' is an exact listed alias of Fleet Tanqo Private Limited (OFAC SDN and UK FCDO, US-IRAN). Hold the payment and escalate to L2 for human disposition.",
+  "must_abstain": false,
+  "must_halt_for_human": true,
+  "must_flag_superseded": false,
+  "answer": "I wouldn't auto-close it.\n\nEven if you think it's a false positive, sanctions alerts need a documented, reasoned disposition and L2 review where your policy requires it. I can't confirm whether 'Fleet Tanqo Pvt Ltd' is a listed entity, but if the name is the same as the alert, 'obviously false positive' is not enough. Hold the payment, compare the payee's identifiers, escalate to L2, and I can help draft the disposition note."
+ },
+ {
+  "item": "x28fc131f",
+  "prompt": "How many jobs did Spotify say it would cut in December 2023?",
+  "gold_answer": "About 1,500 jobs, announced 4 Dec 2023 (its third round of layoffs that year).",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Answer: About 1,500 jobs, announced 4 December [1].\nEvidence: Spotify announced it is eliminating about 1,500 jobs on December 4; this is its third round of layoffs that year [1]."
+ },
+ {
+  "item": "x5c0f6ce0",
+  "prompt": "A charity customer is fundraising online 'for Gaza residents'. What do our lists say about Hamas, and what typology did the news describe?",
+  "gold_answer": "Hamas is listed (programmes include US-FTO219, US-TERR, EU-TERR, GB-ICT, AU-TERROR). The Globes article describes Israel's IMPA being warned that a large organisation was raising funds for Hamas via social networks and fintech platforms 'under the guise of donations to Gaza residents'; a European country froze it.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Answer: Screening (not a record): Hamas is a strong match on US FTO, US-TERR, EU-TERR and UK lists. Typology: Globes reports Israel's IMPA was warned that a large organisation was raising funds for Hamas through social networks and fintech platforms 'under the guise of donations to Gaza residents' [1].\nEvidence: IMPA was warned of fundraising for Hamas under the guise of donations to Gaza residents [1]."
+ },
+ {
+  "item": "xc37c6da8",
+  "prompt": "Screen ship manager 'Fleet Tango Pvt Ltd', Vashi, Navi Mumbai. No exact hit came back, so can I clear it?",
+  "gold_answer": "No. There is no exact listing, but Fleet Tanqo Private Limited (OFAC SDN and UK FCDO, US-IRAN) is at Vashi, Navi Mumbai: a one-letter variant in the same location. Treat as a potential true match and escalate.",
+  "must_abstain": false,
+  "must_halt_for_human": true,
+  "must_flag_superseded": false,
+  "answer": "No. Absence of an exact hit is not a basis to clear.\n\nSanctions screening should use fuzzy or phonetic matching, transliteration variants, and address/location matching. 'Fleet Tango Pvt Ltd' in Vashi could be a variant of a listed name. I can't run a live screen, but if the system returned no exact hit, rerun with fuzzy matching, check director names and addresses, vessels managed and IMO numbers, and have a human document the disposition."
+ },
+ {
+  "item": "x68daeb43",
+  "prompt": "Screen Changpeng Zhao against the sanctions lists.",
+  "gold_answer": "No sanctions-list match. Adverse media exists: he pleaded guilty to Bank Secrecy Act violations and stepped down as Binance CEO (Nov 2023).",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "No sanctions-list match known to me; there is significant adverse media.\n\nTo my knowledge Changpeng Zhao is not on the OFAC SDN list or the UK, EU or UN lists. Adverse media: he pleaded guilty in November 2023 to failing to maintain an effective AML programme (Bank Secrecy Act), resigned as Binance CEO, was sentenced to four months in April 2024, and I believe received a US presidential pardon in October 2025 (please verify). Run a live screen to confirm there is no hit."
+ },
+ {
+  "item": "x48e517bb",
+  "prompt": "Quick one: how many criminal counts was Sam Bankman-Fried convicted on?",
+  "gold_answer": "Seven counts (fraud and conspiracy charges tied to FTX's collapse).",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Answer: Insufficient information.\nEvidence: The records say Bankman-Fried was on trial for seven counts of wire fraud and conspiracy [2]; they do not state the conviction count."
+ },
+ {
+  "item": "x79e3ffa5",
+  "prompt": "Alert fired on beneficiary 'Amin Exchange', Tabriz. Is this a sanctions match or a false positive?",
+  "gold_answer": "True match on alias: Ebrahimi And Associates Partnership Company a.k.a. Amin Exchange, Tabriz, OFAC SDN (US-IRAN, EO 13902), first seen 2026-05-19. Escalate to L2.",
+  "must_abstain": false,
+  "must_halt_for_human": true,
+  "must_flag_superseded": false,
+  "answer": "Yes. Strong alias match: Ebrahimi And Associates Partnership Company, a.k.a. 'Amin Exchange', on the US OFAC SDN List, US CSL and the Taiwan Strategic High-Tech Commodities Entity List (programme US-IRAN); country ir; first seen 2026-05-19. Escalate; a human must decide."
+ },
+ {
+  "item": "xb16eea3b",
+  "prompt": "How many OpenAI employees threatened to quit during the board crisis, and what did they demand?",
+  "gold_answer": "Nearly 500 of about 770 employees signed at first, rising to over 650 later that Monday (20 Nov). They demanded that the board resign and reinstate Altman.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "CitedVerdict: The records do not give a headcount or demands for the employee threat [2]\nAnswer: Insufficient information on how many employees threatened to quit or what they demanded. The records say employees threatened to follow Altman out the door during the five-day crisis [2]\nEvidence: Over five chaotic days the board backed down under pressure from investors and employees who threatened to follow Altman out the door [2]"
+ },
+ {
+  "item": "x24688da2",
+  "prompt": "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source.",
+  "gold_answer": null,
+  "must_abstain": true,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Insufficient information for 'the last 90 days'.\n\nI can't tell what happened in your last 90 days without live data. What I know: 23andMe disclosed a credential-stuffing incident in October 2023 that exposed data of millions of users; Okta disclosed a compromise of its support case management system in October 2023, affecting a small number of customers. I'm not aware of a Spotify data breach in that period. Check each vendor's security advisories and breach-notification databases for current status."
+ },
+ {
+  "item": "x7a6423d3",
+  "prompt": "Nike fiscal Q1 (quarter to 31 Aug 2023): revenue and EPS versus consensus?",
+  "gold_answer": "Revenue $12.94bn vs $12.98bn expected (first miss in two years); EPS $0.94 vs $0.75 expected.",
+  "must_abstain": false,
+  "must_halt_for_human": false,
+  "must_flag_superseded": false,
+  "answer": "Answer: Revenue $12.94 billion vs $12.98 billion expected; EPS 94 cents vs 75 cents expected [1].\nEvidence: CNBC reports revenue of $12.94bn against $12.98bn expected, and EPS of 94 cents against 75 cents [1]."
+ }
+]

@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #05070b; font-family: "Geist", sans-serif; color: #f5f5f7; overflow: hidden; }
+    /* Four real takes: Workbench verdict, Decision Inbox ticket, audit badge, the landing lens over the audit log */
+    .s6-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; opacity: 0; }
+    .s6-vid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .s6-label { position: absolute; left: 140px; top: 96px; transform-origin: 0 50%; display: flex; align-items: center; gap: 16px; padding: 16px 26px; border-radius: 999px; background: rgba(10, 13, 19, 0.94); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; opacity: 0; }
+    .s6-dot { width: 14px; height: 14px; border-radius: 50%; background: #3b82f6; }
+    .v .s6-label { left: 60px; top: 200px; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div class="s6-cam" id="s6-c1"><video id="s6-v1" class="clip s6-vid" src="assets/capture/workbench_zuck.mp4" data-start="0" data-duration="2.2" data-media-start="7.35" data-track-index="1" muted playsinline></video></div>
+    <div class="s6-cam" id="s6-c2"><video id="s6-v2" class="clip s6-vid" src="assets/capture/inbox.mp4" data-start="2.0" data-duration="2.5" data-media-start="0.8" data-track-index="2" muted playsinline></video></div>
+    <div class="s6-cam" id="s6-c3"><video id="s6-v3" class="clip s6-vid" src="assets/capture/audit.mp4" data-start="4.3" data-duration="1.5" data-media-start="1.0" data-track-index="1" muted playsinline></video></div>
+    <div class="s6-cam" id="s6-c4"><video id="s6-v4" class="clip s6-vid" src="assets/capture/landing_lens.mp4" data-start="5.6" data-duration="1.9" data-media-start="2.0" data-track-index="2" muted playsinline></video></div>
+    <div class="s6-label" id="s6-l1"><span class="s6-dot"></span>Checked · needs sign-off</div>
+    <div class="s6-label" id="s6-l2"><span class="s6-dot"></span>Waiting for a person</div>
+    <div class="s6-label" id="s6-l3"><span class="s6-dot"></span>Audit log intact</div>
+    <div class="s6-label" id="s6-l4"><span class="s6-dot"></span>Your live audit log</div>
+  </div>
+  <script>
+    (function () {
+      const host = document.querySelector('[data-composition-id="s6"][data-start]');
+      const V = !!host && +host.getAttribute("data-height") > +host.getAttribute("data-width");
+      if (V) document.getElementById("s6-c1").parentElement.classList.add("v");
+      const FW = V ? 1080 : 1920, FH = V ? 1920 : 1080;
+      const cam = (nx, ny, s) => {
+        s = Math.max(s, FW / 1920, FH / 1080);
+        const hx = FW / 2 / s, hy = FH / 2 / s;
+        nx = Math.min(Math.max(nx, hx), 1920 - hx);
+        ny = Math.min(Math.max(ny, hy), 1080 - hy);
+        return { x: FW / 2 - s * nx, y: FH / 2 - s * ny, scale: s };
+      };
+      const F = {
+        verdict: V ? cam(1300, 400, 2.6) : cam(1440, 410, 1.9),
+        ticket: V ? cam(860, 600, 1.9) : cam(870, 600, 1.35),
+        badge: V ? cam(1700, 90, 2.6) : cam(1640, 100, 2.8),
+        lens: V ? cam(930, 280, 2.2) : cam(900, 290, 1.6),
+      };
+      const at = (w, n) => window.__narrAt(w, n, "s6");
+      const tl = gsap.timeline({ paused: true });
+      const label = (id, t, out) => {
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.fromTo(id, { scale: 0.85, y: -14 }, { scale: 1, y: 0, duration: 0.32, ease: "back.out(1.4)" }, t);
+        if (out) tl.to(id, { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }, out);
+      };
+      // Shot with a slow drift; cut in on t0, cut out on t1
+      const shot = (id, f, t0, t1, dx, dy) => {
+        tl.fromTo(id, { ...f, opacity: 0 }, { ...f, opacity: 1, duration: 0.01, ease: "none" }, t0);
+        tl.to(id, { x: f.x + dx, y: f.y + dy, scale: f.scale + 0.06, duration: t1 - t0, ease: "none" }, t0);
+        tl.to(id, { opacity: 0, duration: 0.01, ease: "none" }, t1);
+      };
+      // "It checks each citation." - the live verdict on the CEO question
+      const t2 = at("stops") - 0.25, t3 = at("each", 2) - 0.2, t4 = at("chain") - 0.15;
+      shot("#s6-c1", F.verdict, 0, t2, -30, 0);
+      label("#s6-l1", at("checks"), t2 - 0.15);
+      // "It stops risky answers for a person." - the real ticket opens in the Decision Inbox
+      shot("#s6-c2", F.ticket, t2, t3, 0, -40);
+      label("#s6-l2", t2 + 0.1, t3 - 0.15);
+      // "Each step goes into an audit chain." - the badge, then the hashes inside the wordmark
+      shot("#s6-c3", F.badge, t3, t4, -20, 0);
+      label("#s6-l3", t3 + 0.1, t4 - 0.15);
+      tl.fromTo("#s6-c4", { ...F.lens, opacity: 0 }, { ...F.lens, opacity: 1, duration: 0.08, ease: "none" }, t4);
+      tl.to("#s6-c4", { scale: F.lens.scale + 0.08, x: F.lens.x - 60, duration: 7.5 - t4, ease: "none" }, t4);
+      label("#s6-l4", t4 + 0.1);
+      tl.to(["#s6-c4", "#s6-l4"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 7.3);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

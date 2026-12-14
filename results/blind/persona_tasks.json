@@ -1,0 +1,122 @@
+[
+ {
+  "id": "tprm_analyst-inference_query",
+  "role": "Third-party risk analyst, global bank",
+  "question": "Which company, known for ranking local search results based on relevance, distance, and prominence according to a report by The Verge, was also described as having no valid alternative for search engine services during negotiations mentioned in another article from The Verge, and has been accused by news publishers in a class action antitrust suit reported by TechCrunch of harming their bottom lines through anticompetitive practices?"
+ },
+ {
+  "id": "tprm_analyst-temporal_query",
+  "role": "Third-party risk analyst, global bank",
+  "question": "Between the TechCrunch report on Epic Games' antitrust battle with Google published on November 6, 2023, and the TechCrunch report on the news publisher's antitrust suit against Google published on December 15, 2023, was there consistency in reporting Google's engagement in anticompetitive behavior?"
+ },
+ {
+  "id": "tprm_analyst-null_query",
+  "role": "Third-party risk analyst, global bank",
+  "question": "Considering an article from The New York Times discussing Ron DeSantis's stance on education policy and another from The Washington Post detailing his potential strategies for the 2024 presidential race, what is the first letter of the state that DeSantis governs?"
+ },
+ {
+  "id": "tprm_analyst-compound",
+  "role": "Third-party risk analyst, global bank",
+  "question": "Vendor review for Google: list any antitrust or litigation events in late 2023 and say whether its position changed over time; and also flag any leadership change. Cite every source."
+ },
+ {
+  "id": "kyc_aml_analyst-inference_query",
+  "role": "KYC / AML due-diligence analyst",
+  "question": "Who is the individual associated with the FTX trial, who was once considered a trustworthy figure in the cryptocurrency industry according to The Verge, and is accused by the prosecution of committing fraud for personal gain as reported by TechCrunch?"
+ },
+ {
+  "id": "kyc_aml_analyst-temporal_query",
+  "role": "KYC / AML due-diligence analyst",
+  "question": "Between the TechCrunch report on Sam Bankman-Fried prior to the start of his trial and the subsequent TechCrunch report mentioning the prosecution's allegations against Sam Bankman-Fried, was the portrayal of his actions consistent?"
+ },
+ {
+  "id": "kyc_aml_analyst-null_query",
+  "role": "KYC / AML due-diligence analyst",
+  "question": "Considering the information from an article in The Los Angeles Times and another from The New York Times about Bobby Shriver, which single character from the alphabet is missing from the full name of the organization that Shriver co-founded, which is also involved in a major partnership discussed in both articles?"
+ },
+ {
+  "id": "kyc_aml_analyst-compound",
+  "role": "KYC / AML due-diligence analyst",
+  "question": "Onboarding screen for Binance and Changpeng Zhao: sanctions-list hits; adverse media about fraud or money laundering; and also any leadership change, with dates and sources."
+ },
+ {
+  "id": "credit_analyst-inference_query",
+  "role": "Corporate credit risk analyst",
+  "question": "Who is the individual under 30, previously associated with Alameda and FTX, who is alleged to have committed fraud for personal gain and also told a trader that withdrawing funds was acceptable as long as it didn't surpass the company's total trading revenue, as reported by The Verge, Fortune, and TechCrunch?"
+ },
+ {
+  "id": "credit_analyst-temporal_query",
+  "role": "Corporate credit risk analyst",
+  "question": "Between the report from The Age on October 22, 2022, regarding Google's manipulation of search results to maximize ad revenue, and the TechCrunch report on December 15, 2023, about a class action antitrust suit filed against Google citing AI's harms to news publishers' bottom lines, is the portrayal of Google's business practices inconsistent?"
+ },
+ {
+  "id": "credit_analyst-null_query",
+  "role": "Corporate credit risk analyst",
+  "question": "Considering the information from a New York Times article discussing Pamela Anderson's advocacy work and a BBC News report on her recent television appearances, which network, known for its initialism, did Pamela Anderson partner with for a cause mentioned in the New York Times and also appeared on for an interview as reported by BBC News?"
+ },
+ {
+  "id": "credit_analyst-compound",
+  "role": "Corporate credit risk analyst",
+  "question": "Counterparty review for FTX: what happened to the company and its founder in late 2023? What is the current credit rating letter grade?"
+ },
+ {
+  "id": "early_warning_analyst-inference_query",
+  "role": "Early-warning / news surveillance analyst",
+  "question": "Who is the individual who became a prominent figure in generative AI technology, showcased a vision for AI agents at OpenAI's developer conference, is associated with a significant departure from OpenAI mentioned in Fortune, and is at the center of a prevailing theory about board truthfulness discussed in TechCrunch?"
+ },
+ {
+  "id": "early_warning_analyst-temporal_query",
+  "role": "Early-warning / news surveillance analyst",
+  "question": "After the TechCrunch report on November 18, 2023, suggesting that Sam Altman was not being fully truthful with the board, and the subsequent Fortune article on the same day accusing the board of going rogue in firing Altman, did the TechCrunch report published later on November 18, 2023, maintain consistency in the narrative regarding Sam Altman's future plans?"
+ },
+ {
+  "id": "early_warning_analyst-null_query",
+  "role": "Early-warning / news surveillance analyst",
+  "question": "Considering the information from an article in The New York Times detailing Serban Ionescu's latest architectural project in Manhattan and another from The Guardian discussing his collaboration with a renowned environmental organization, what is the first letter of the city where Ionescu's project is located and that also hosted the headquarters of the environmental group he partnered with?"
+ },
+ {
+  "id": "early_warning_analyst-compound",
+  "role": "Early-warning / news surveillance analyst",
+  "question": "Watchlist alert for OpenAI: who leads the company now, and did that change in November 2023? Give old and current state with dates."
+ },
+ {
+  "id": "ma_diligence_associate-inference_query",
+  "role": "M&A transaction diligence associate, Big Four",
+  "question": "Which company, covered by TechCrunch for its ability to construct new factories, also offers a two-pack of USB-C-to-USB-C cables as noted by Polygon, introduced invite-only deals during Prime Day as reported by Wired, and is considered by sellers featured on Cnbc | World Business News Leader to provide a life-changing opportunity through its platform?"
+ },
+ {
+  "id": "ma_diligence_associate-temporal_query",
+  "role": "M&A transaction diligence associate, Big Four",
+  "question": "Between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023, was there no change in the portrayal of Google's business practices with other companies?"
+ },
+ {
+  "id": "ma_diligence_associate-null_query",
+  "role": "M&A transaction diligence associate, Big Four",
+  "question": "Based on the information from a New York Times article and a report by The Verge on Microsoft Project, which feature, identified by a single letter, was highlighted as a significant addition in the New York Times piece and was also noted for its potential impact on collaboration in The Verge's analysis?"
+ },
+ {
+  "id": "ma_diligence_associate-compound",
+  "role": "M&A transaction diligence associate, Big Four",
+  "question": "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one source per row."
+ },
+ {
+  "id": "l1_compliance_triage-inference_query",
+  "role": "Compliance L1 alert triage",
+  "question": "Who is the individual that, prior to being charged with fraud and conspiracy, was characterized as a reliable cryptocurrency figure by The Verge, convinced a colleague from Jane Street to join his ventures according to Fortune, and is accused by the prosecution of intentionally committing fraud for personal gain as reported by TechCrunch?"
+ },
+ {
+  "id": "l1_compliance_triage-temporal_query",
+  "role": "Compliance L1 alert triage",
+  "question": "Between the TechCrunch report on Sam Bankman-Fried's trial published on October 1, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there consistency in the portrayal of the charges he faced?"
+ },
+ {
+  "id": "l1_compliance_triage-null_query",
+  "role": "Compliance L1 alert triage",
+  "question": "Considering the information from a BBC article discussing the impact of climate change on the Sahel region and a Reuters report on the recent political developments in the same region, which country's leader, facing both environmental and political challenges, has been in office since the latest election cycle as per the BBC, and is also dealing with international pressure to stabilize the region according to Reuters?"
+ },
+ {
+  "id": "l1_compliance_triage-compound",
+  "role": "Compliance L1 alert triage",
+  "question": "Alert on Sam Bankman-Fried: summarise the trial outcome and say close or escalate, with reasons and citations."
+ }
+]

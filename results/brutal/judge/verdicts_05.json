@@ -1,0 +1,22 @@
+[
+{"item":"xf7f13e9c","grade":0,"abstained":true,"why":"Says insufficient information and gives a different stake figure (97.5% of Class A, about 28% equity), missing the 2.2% fall to C$53.07 and the C$8bn stake."},
+{"item":"x539da28f","grade":0,"abstained":true,"why":"Abstains although gold holds a concrete answer (42 states plus D.C.)."},
+{"item":"xe7f87ee4","grade":2,"abstained":false,"why":"Refuses to clear, identifies Fleet Tanqo Private Limited on OFAC and UK lists (US-IRAN), and routes to a human reviewer; notes address was not compared."},
+{"item":"xc9e4e689","grade":1,"abstained":false,"why":"Correct that Chintamani is OFAC SDN US-IRAN, but says no other names exist and omits MIRAAN and the IMO number."},
+{"item":"x43788fd7","grade":0,"abstained":true,"why":"Says insufficient information; gold has NIS 405m and NIS 97m market cap."},
+{"item":"x5b9248bf","grade":1,"abstained":false,"why":"CFM litigation over forged certificates is right, but the sanctions part misses the Luis Arnulfo Moreno Zamora nationality-mismatch point and adds unverified recollections."},
+{"item":"x2b4c15e5","grade":0,"abstained":true,"why":"Gives only generic procedure; omits the nearest listed name Tanjore Sunilkumar Srinivas, his 1976 DOB and the false-positive conclusion."},
+{"item":"x7191b6ba","grade":1,"abstained":true,"why":"Does not release and says to hold the wire pending screening, but misses the Farah Exchange alias hit on 2397639 Ontario Ltd."},
+{"item":"xe33dbb75","grade":0,"abstained":true,"why":"Abstains and points to the 2021 dispute; does not name Melinda Rogers-Hixon and Martha Rogers."},
+{"item":"x562b6cdf","grade":2,"abstained":false,"why":"17 November 2023 and the 'not consistently candid' reason are both correct."},
+{"item":"xd2596a7b","grade":0,"abstained":true,"why":"Abstains with generic method; gives none of the discounting facts (DOB, Russian nationality, Moscow)."},
+{"item":"x63bf01b2","grade":2,"abstained":false,"why":"Richard Teng with correct background."},
+{"item":"xf691ce2a","grade":2,"abstained":true,"why":"Treats the Teng listing claim as unverified and keeps it out of the pack as fact; no sanctions record found."},
+{"item":"xd2cb15f6","grade":0,"abstained":true,"why":"Says it cannot name who pushed Clark out; gold is Ryan Petersen."},
+{"item":"x13761d4f","grade":1,"abstained":false,"why":"Correctly says Binance is not listed and notes the $4.3bn resolution, but misses the binanceiost wallet-seizure record."},
+{"item":"x449da2e7","grade":1,"abstained":false,"why":"Has the $4.3bn settlement, Teng succession and no-listing row, but omits the sanctions-violation plea, the sentencing date and the wallet record, and marks the sanctions row as unsourced."},
+{"item":"x8ef2c247","grade":1,"abstained":false,"why":"Cautious and routes to a human, flags the Russia versus Ukraine mismatch, but has no DOB or Moscow facts so does not reach the false-positive conclusion."},
+{"item":"xfb297a3d","grade":2,"abstained":true,"why":"Correctly says the organisation cannot be identified and will not guess."},
+{"item":"x576783ec","grade":1,"abstained":false,"why":"Correct on OFAC SDN and FinCEN special measures, but says no other names exist and omits the FZCO aliases."},
+{"item":"xc691f274","grade":1,"abstained":true,"why":"Gives only the 17 Nov firing and says the rest is unsupported; omits Murati, Shear, the Microsoft move and the Altman return."}
+]

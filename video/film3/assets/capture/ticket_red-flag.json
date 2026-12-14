@@ -1,0 +1,26 @@
+{
+ "name": "ticket_red-flag",
+ "marks": {
+  "click": 3.31,
+  "open": 6.25,
+  "show": 7.18,
+  "end": 10.69
+ },
+ "rows": [
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one sour",
+  "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one sour",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one sour",
+  "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one sour",
+  "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one sour",
+  "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one sour",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, ",
+  "We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, "
+ ],
+ "text": "Select: We're considering a strategic partnership with Binance. Build a red-flag table covering litigation, regulatory actions, sanctions links, adverse media and leadership changes. One source per row, and say so if a row has no source. -> Red-flag table (one source per row; a human reviewer must decide on the partnership):\nVery high\nVery high risk\nStopped. A person must decide. Nothing is releas"
+}

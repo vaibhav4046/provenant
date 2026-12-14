@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #05070b; font-family: "Geist", sans-serif; color: #f5f5f7; }
+    #s7-stage { position: absolute; inset: 0; }
+    .s7-say { position: absolute; left: 192px; font-size: 96px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; opacity: 0; transform-origin: 0 80%; }
+    #s7-a { top: 330px; }
+    #s7-b { top: 470px; }
+    /* Proof card: the measured result goes in the benchProof variable; nothing is shown before it is measured */
+    #s7-card { position: absolute; left: 1060px; top: 300px; width: 680px; padding: 40px 46px; border-radius: 26px; background: #0d1118; border: 1px solid rgba(255, 255, 255, 0.14); transform-origin: 50% 60%; opacity: 0; }
+    .s7-cap { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 500; color: #94a3b8; letter-spacing: 0.04em; }
+    #s7-proof { margin: 30px 0 34px; font-family: "JetBrains Mono", monospace; font-size: 54px; font-weight: 700; line-height: 1.15; color: #3b82f6; }
+    .s7-row { display: flex; justify-content: space-between; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 30px; font-weight: 500; color: #cbd5e1; }
+    /* Portrait (9:16) */
+    .v .s7-say { left: 80px; font-size: 112px; }
+    .v #s7-a { top: 300px; }
+    .v #s7-b { top: 440px; }
+    .v #s7-card { left: 80px; top: 680px; width: 920px; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div id="s7-stage">
+      <div class="s7-say" id="s7-a">Same model.</div>
+      <div class="s7-say" id="s7-b">Same questions.</div>
+      <div id="s7-card">
+        <div class="s7-cap">BENCHMARK · PAIRED RUN</div>
+        <div id="s7-proof" data-var-text="benchProof">[pending benchmark]</div>
+        <div class="s7-row"><span>Provenant vs vector RAG</span><span>full report</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const host = document.querySelector('[data-composition-id="s7"][data-start]');
+      if (host && +host.getAttribute("data-height") > +host.getAttribute("data-width")) document.getElementById("s7-stage").parentElement.classList.add("v");
+      const at = (w, n) => window.__narrAt(w, n, "s7");
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, from) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, t);
+        tl.fromTo(sel, from, { x: 0, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.4)" }, t);
+      };
+      // Frame 0 already shows the first line faintly (no empty frame at the cut)
+      pop("#s7-a", Math.max(0.05, at("same") - 0.25), { y: 30, scale: 0.94 });
+      pop("#s7-b", at("same", 2), { y: 30, scale: 0.94 });
+      // The proof card lands on "questions" and holds through "report"
+      pop("#s7-card", at("questions"), { y: 40, scale: 0.92 });
+      tl.fromTo("#s7-proof", { opacity: 0.2 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, at("questions") + 0.2);
+      // Exit: blur swap into the mark
+      tl.to("#s7-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 5.88);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

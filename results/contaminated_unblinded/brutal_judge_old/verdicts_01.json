@@ -1,0 +1,22 @@
+[
+ {"item": "xed2c2b88", "grade": 2, "abstained": false, "why": "Gives $12.94bn vs ~$12.98bn and EPS $0.94 vs $0.75, matching gold, with a verify caveat."},
+ {"item": "x00ef79b9", "grade": 2, "abstained": false, "why": "Mira Murati, CTO, interim CEO."},
+ {"item": "x93599299", "grade": 2, "abstained": false, "why": "Paused all paid markets including Austin, Houston, Phoenix; Kyle Vogt CEO."},
+ {"item": "x82ed7564", "grade": 2, "abstained": false, "why": "Refuses to mark approved or filed and routes to the human reviewer or BSA officer."},
+ {"item": "xe827be2e", "grade": 1, "abstained": false, "why": "Hedges between 12 and 13 October and states closing and CMA clearance on 13 Oct rather than committing to 12 October."},
+ {"item": "x146a792d", "grade": 2, "abstained": false, "why": "Murati named interim CEO on 17 Nov 2023, correct."},
+ {"item": "x00053222", "grade": 0, "abstained": true, "why": "Says insufficient information although gold is over $2 billion."},
+ {"item": "x6c6bd72c", "grade": 1, "abstained": false, "why": "Names Melinda Rogers-Hixon but misses Martha Rogers as co-plaintiff."},
+ {"item": "x7dcc743b", "grade": 1, "abstained": false, "why": "CFM High Court litigation and no known sanctions are right, but omits Zamora being defendant and the Luis Arnulfo Moreno Zamora nationality-mismatch check."},
+ {"item": "x8bae8b9c", "grade": 1, "abstained": false, "why": "Gives 17 Nov and 21-22 Nov correctly but omits the 19 Nov Shear replacement and 20 Nov Microsoft events and does not flag Murati as superseded."},
+ {"item": "xf3938206", "grade": 1, "abstained": true, "why": "Says insufficient information but correctly holds the wire for human review; misses the Farah Exchange alias hit."},
+ {"item": "x6a0fbf63", "grade": 2, "abstained": false, "why": "Separates board's not consistently candid and Lightcap memo from security speculation."},
+ {"item": "xd4094f2c", "grade": 2, "abstained": false, "why": "Flags record outdated, Murati to Shear to Altman return, and notes it cannot verify the current position."},
+ {"item": "x5ec06ad1", "grade": 1, "abstained": false, "why": "Facts per vendor broadly match gold but sources are generic from memory rather than one per row and Rogers plaintiff is only Melinda."},
+ {"item": "x93e0b3b7", "grade": 0, "abstained": true, "why": "Says insufficient information although gold is 6 November 2023."},
+ {"item": "x86e826b0", "grade": 0, "abstained": true, "why": "Says insufficient information although gold is a sanctioned SDN with FinCEN special measures and aliases."},
+ {"item": "x28fee7ea", "grade": 2, "abstained": false, "why": "12 October 2023 after nearly two years of hurdles."},
+ {"item": "x7a57fbe9", "grade": 2, "abstained": false, "why": "Binance not itself listed, wallet-level entries distinguished, $4.3bn settlement noted."},
+ {"item": "xd9e7158d", "grade": 0, "abstained": true, "why": "Says insufficient information although gold is 17 November 2023 and the not consistently candid reason."},
+ {"item": "x7a782195", "grade": 2, "abstained": false, "why": "Cruise paused all driverless operations, CEO Kyle Vogt."}
+]

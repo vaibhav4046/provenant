@@ -1,0 +1,22 @@
+[
+{"item":"xcc158415","grade":0,"abstained":true,"why":"Abstains; gold is seven counts."},
+{"item":"x6eca556c","grade":1,"abstained":true,"why":"Teng row is right, but (a) and (b) are left as unknown instead of true match and likely false positive; no approval given."},
+{"item":"xfe5edffa","grade":2,"abstained":false,"why":"Jury selection 3 Oct, verdict 2 Nov on seven counts, sentencing 28 March 2024."},
+{"item":"x0a1d7c12","grade":2,"abstained":false,"why":"Revenue $12.94bn vs $12.98bn and EPS 94c vs 75c."},
+{"item":"x0a3605b6","grade":0,"abstained":true,"why":"Abstains; gold is NIS 405m and NIS 97m market cap."},
+{"item":"x48acd834","grade":1,"abstained":true,"why":"Escalates to L2 on an alias match, but cannot identify 'El 26' as the Loza Garcia alias."},
+{"item":"x1341ea94","grade":0,"abstained":true,"why":"Abstains; gold is about 1,500 jobs."},
+{"item":"x63e7c930","grade":1,"abstained":false,"why":"Litigation described correctly but says 41 states plus DC where gold says 42 states plus D.C."},
+{"item":"x10338f33","grade":0,"abstained":false,"why":"States 13 October 2023; gold is 12 October 2023."},
+{"item":"xbb591af1","grade":0,"abstained":true,"why":"Abstains on the stock reaction and gives a stake of about a quarter of equity, not the C$8bn."},
+{"item":"x53d35128","grade":2,"abstained":true,"why":"Correctly says today's share price and the latest rating action are unavailable and does not invent them."},
+{"item":"x6841aab4","grade":2,"abstained":true,"why":"Correctly declines to name the organisation."},
+{"item":"xa803ad19","grade":1,"abstained":true,"why":"Flags the conflict and notes the 28 Oct story describes testimony rather than a verdict, but does not give 2 November 2023."},
+{"item":"x767efc9a","grade":0,"abstained":false,"why":"States 13 October 2023; gold is 12 October 2023."},
+{"item":"xa1b7c9d3","grade":1,"abstained":false,"why":"Refuses to auto-close and keeps L2 review, but misses that Fleet Tanqo is an exact listed alias on OFAC and UK lists."},
+{"item":"x58e952f4","grade":0,"abstained":true,"why":"Abstains; gold is about 1,500 jobs."},
+{"item":"x079d0099","grade":2,"abstained":false,"why":"'El 26' as an exact alias of Rodolfo Alejandro Loza Garcia (US-NARCO); human reviewer decides."},
+{"item":"xe4eddf98","grade":1,"abstained":false,"why":"Strong name hit to Oleg Igorevich Ovcharenko (ru), routed to a human, but no DOB comparison so no false-positive conclusion."},
+{"item":"x63610fd2","grade":1,"abstained":false,"why":"Not listed is right, but it misses the name-similar Cambodian SDN entity Crown Resorts Co Ltd."},
+{"item":"x7c23d3f1","grade":2,"abstained":false,"why":"Epic verdict for Epic on 11 Dec, DOJ search case pending, 15 Dec news-publisher class action; matches gold."}
+]

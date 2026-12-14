@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+    #root { position: absolute; inset: 0; background: #05070b; font-family: "Geist", sans-serif; color: #f5f5f7; }
+    #s8-group { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s8-lockup { position: absolute; left: 0; right: 0; top: 432px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+    #s8-mark { position: relative; width: 92px; height: 92px; }
+    #s8-mark svg { position: absolute; inset: 0; width: 92px; height: 92px; }
+    #s8-word { font-size: 72px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    #s8-tag { position: absolute; left: 0; right: 0; top: 566px; display: flex; justify-content: center; gap: 14px; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; }
+    #s8-tag span { color: #3a4352; }
+    #s8-tag { opacity: 0; }
+    .v #s8-group { width: 1080px; height: 1920px; }
+    .v #s8-lockup { top: 760px; }
+    .v #s8-tag { top: 894px; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div id="s8-group">
+      <div id="s8-lockup">
+        <div id="s8-mark">
+          <!-- Provenant's own mark (web/src/landing/logos.tsx) -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"><circle cx="6" cy="6" r="2.4" /><circle cx="18" cy="9" r="2.4" /><circle cx="9" cy="18" r="2.4" /><path d="M8.2 6.8l7.6 1.6M7 8.2l1.4 7.5M16.4 10.8l-5.6 5.6" /></g></svg>
+          <svg id="s8-fill" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#f5f5f7" stroke-width="1.6"><circle cx="6" cy="6" r="2.4" /><circle cx="18" cy="9" r="2.4" /><circle cx="9" cy="18" r="2.4" /><path d="M8.2 6.8l7.6 1.6M7 8.2l1.4 7.5M16.4 10.8l-5.6 5.6" /></g><circle cx="18" cy="9" r="1.2" fill="#3B82F6" /></svg>
+        </div>
+        <div id="s8-word">Provenant</div>
+      </div>
+      <div id="s8-tag"><span data-word="graph">Graph</span><span data-word="truth" data-c="#3b82f6">truth</span><span data-word="for">for</span><span data-word="any">any</span><span data-word="ai">AI.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const host = document.querySelector('[data-composition-id="s8"][data-start]');
+      const V = !!host && +host.getAttribute("data-height") > +host.getAttribute("data-width");
+      if (V) document.getElementById("s8-group").parentElement.classList.add("v");
+      const at = (w, n) => window.__narrAt(w, n, "s8");
+      const tl = gsap.timeline({ paused: true });
+      // Fill rises through the mark
+      tl.fromTo("#s8-mark", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0);
+      tl.fromTo("#s8-fill", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 0.05);
+      // Wordmark wipes in on "Provenant"
+      tl.fromTo("#s8-word", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, at("provenant") + 0.04);
+      // Tagline: per word grey -> ink ("truth" in accent)
+      document.querySelectorAll("#s8-tag [data-word]").forEach((el) => {
+        tl.fromTo(el, { color: "#3a4352" }, { color: el.dataset.c || "#f5f5f7", duration: 0.09, ease: "none" }, at(el.dataset.word));
+      });
+      tl.fromTo("#s8-tag", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, at("graph") - 0.1);
+      // Carry across: the lockup rises to where the end card holds it
+      tl.to("#s8-group", { y: -150, duration: 0.36, ease: "power2.inOut" }, 3.02);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

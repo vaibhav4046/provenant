@@ -1,0 +1,77 @@
+{
+  "run_utc": "20261214T090405Z",
+  "watchlist": "D:\\provenant\\config\\watchlist.example.txt",
+  "names": [
+    "Apple",
+    "Microsoft",
+    "Google",
+    "Amazon",
+    "Meta",
+    "TikTok",
+    "Twitter",
+    "Netflix",
+    "Nvidia",
+    "Tesla",
+    "IBM",
+    "OpenAI",
+    "CrowdStrike",
+    "Palo Alto Networks",
+    "FTX",
+    "Binance",
+    "Sam Bankman-Fried",
+    "Changpeng Zhao",
+    "Sam Altman",
+    "Elon Musk"
+  ],
+  "seconds": 367.6,
+  "findings": [
+    {
+      "key": "CrowdStrike|graph|POL-002",
+      "name": "CrowdStrike",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-002",
+      "tier": "HIGH",
+      "bundle_id": "bnd_726cdd4277844481"
+    },
+    {
+      "key": "CrowdStrike|graph|POL-004",
+      "name": "CrowdStrike",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-004",
+      "tier": "HIGH",
+      "bundle_id": "bnd_726cdd4277844481"
+    },
+    {
+      "key": "CrowdStrike|graph|POL-008",
+      "name": "CrowdStrike",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-008",
+      "tier": "HIGH",
+      "bundle_id": "bnd_726cdd4277844481"
+    }
+  ],
+  "new": [],
+  "resolved": [],
+  "errors": [
+    "Apple: graph check failed closed (POL-006), bundle bnd_a266855c135d4859",
+    "Microsoft: graph check failed closed (POL-006), bundle bnd_cbf9d02954084367",
+    "Google: graph check failed closed (POL-006), bundle bnd_64483cd21cc0433f",
+    "Amazon: graph check failed closed (POL-006), bundle bnd_2406d850f94f4341",
+    "Meta: graph check failed closed (POL-006), bundle bnd_08b6fbde2fa84b30",
+    "TikTok: graph check failed closed (POL-006), bundle bnd_50bdf0d16794447d",
+    "Twitter: graph check failed closed (POL-006), bundle bnd_664d301a359d41d7",
+    "Netflix: graph check failed closed (POL-006), bundle bnd_9e55cc1201e844df",
+    "Nvidia: graph check failed closed (POL-006), bundle bnd_a9439cbc820d4bfb",
+    "Tesla: graph check failed closed (POL-006), bundle bnd_e332d09f5c934bb6",
+    "IBM: graph check failed closed (POL-006), bundle bnd_33676b967e9d401c",
+    "OpenAI: graph check failed closed (POL-006), bundle bnd_6598dee1756d4cc9",
+    "Palo Alto Networks: graph check failed closed (POL-006), bundle bnd_ffe7f3658fe64ca4",
+    "FTX: graph check failed closed (POL-006), bundle bnd_5fe517f785e54a43",
+    "Binance: graph check failed closed (POL-006), bundle bnd_e8d1434b6a0f4b33",
+    "Sam Bankman-Fried: graph check failed closed (POL-006), bundle bnd_74e6db1487b44dc4",
+    "Changpeng Zhao: graph check failed closed (POL-006), bundle bnd_026553387ee84131",
+    "Sam Altman: graph check failed closed (POL-006), bundle bnd_05dbf361a37043e4",
+    "Elon Musk: graph check failed closed (POL-006), bundle bnd_b5c2b39a5d9c43a9"
+  ],
+  "llm_tokens_used": 0
+}

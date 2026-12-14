@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "provenant": {
+      "command": "provenant-mcp",
+      "args": [],
+      "env": {
+        "PROVENANT_USER": "your-name"
+      }
+    }
+  }
+}

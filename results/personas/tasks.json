@@ -1,0 +1,218 @@
+[
+  {
+    "persona": "tprm_analyst",
+    "role": "Third-party risk analyst, global bank",
+    "id": "tprm_analyst-inference_query",
+    "qid": 2105,
+    "type": "inference_query",
+    "question": "Which company, known for ranking local search results based on relevance, distance, and prominence according to a report by The Verge, was also described as having no valid alternative for search engine services during negotiations mentioned in another article from The Verge, and has been accused by news publishers in a class action antitrust suit reported by TechCrunch of harming their bottom lines through anticompetitive practices?",
+    "gold": "Google"
+  },
+  {
+    "persona": "tprm_analyst",
+    "role": "Third-party risk analyst, global bank",
+    "id": "tprm_analyst-temporal_query",
+    "qid": 229,
+    "type": "temporal_query",
+    "question": "Between the TechCrunch report on Epic Games' antitrust battle with Google published on November 6, 2023, and the TechCrunch report on the news publisher's antitrust suit against Google published on December 15, 2023, was there consistency in reporting Google's engagement in anticompetitive behavior?",
+    "gold": "Yes"
+  },
+  {
+    "persona": "tprm_analyst",
+    "role": "Third-party risk analyst, global bank",
+    "id": "tprm_analyst-null_query",
+    "qid": 112,
+    "type": "null_query",
+    "question": "Considering an article from The New York Times discussing Ron DeSantis's stance on education policy and another from The Washington Post detailing his potential strategies for the 2024 presidential race, what is the first letter of the state that DeSantis governs?",
+    "gold": "Insufficient information."
+  },
+  {
+    "persona": "tprm_analyst",
+    "role": "Third-party risk analyst, global bank",
+    "id": "tprm_analyst-compound",
+    "qid": null,
+    "type": "compound",
+    "question": "Vendor review for Google: list any antitrust or litigation events in late 2023 and say whether its position changed over time; and also flag any leadership change. Cite every source.",
+    "gold": null
+  },
+  {
+    "persona": "kyc_aml_analyst",
+    "role": "KYC / AML due-diligence analyst",
+    "id": "kyc_aml_analyst-inference_query",
+    "qid": 1124,
+    "type": "inference_query",
+    "question": "Who is the individual associated with the FTX trial, who was once considered a trustworthy figure in the cryptocurrency industry according to The Verge, and is accused by the prosecution of committing fraud for personal gain as reported by TechCrunch?",
+    "gold": "Sam Bankman-Fried"
+  },
+  {
+    "persona": "kyc_aml_analyst",
+    "role": "KYC / AML due-diligence analyst",
+    "id": "kyc_aml_analyst-temporal_query",
+    "qid": 1165,
+    "type": "temporal_query",
+    "question": "Between the TechCrunch report on Sam Bankman-Fried prior to the start of his trial and the subsequent TechCrunch report mentioning the prosecution's allegations against Sam Bankman-Fried, was the portrayal of his actions consistent?",
+    "gold": "Yes"
+  },
+  {
+    "persona": "kyc_aml_analyst",
+    "role": "KYC / AML due-diligence analyst",
+    "id": "kyc_aml_analyst-null_query",
+    "qid": 846,
+    "type": "null_query",
+    "question": "Considering the information from an article in The Los Angeles Times and another from The New York Times about Bobby Shriver, which single character from the alphabet is missing from the full name of the organization that Shriver co-founded, which is also involved in a major partnership discussed in both articles?",
+    "gold": "Insufficient information."
+  },
+  {
+    "persona": "kyc_aml_analyst",
+    "role": "KYC / AML due-diligence analyst",
+    "id": "kyc_aml_analyst-compound",
+    "qid": null,
+    "type": "compound",
+    "question": "Onboarding screen for Binance and Changpeng Zhao: sanctions-list hits; adverse media about fraud or money laundering; and also any leadership change, with dates and sources.",
+    "gold": null
+  },
+  {
+    "persona": "credit_analyst",
+    "role": "Corporate credit risk analyst",
+    "id": "credit_analyst-inference_query",
+    "qid": 520,
+    "type": "inference_query",
+    "question": "Who is the individual under 30, previously associated with Alameda and FTX, who is alleged to have committed fraud for personal gain and also told a trader that withdrawing funds was acceptable as long as it didn't surpass the company's total trading revenue, as reported by The Verge, Fortune, and TechCrunch?",
+    "gold": "Sam Bankman-Fried"
+  },
+  {
+    "persona": "credit_analyst",
+    "role": "Corporate credit risk analyst",
+    "id": "credit_analyst-temporal_query",
+    "qid": 767,
+    "type": "temporal_query",
+    "question": "Between the report from The Age on October 22, 2022, regarding Google's manipulation of search results to maximize ad revenue, and the TechCrunch report on December 15, 2023, about a class action antitrust suit filed against Google citing AI's harms to news publishers' bottom lines, is the portrayal of Google's business practices inconsistent?",
+    "gold": "no"
+  },
+  {
+    "persona": "credit_analyst",
+    "role": "Corporate credit risk analyst",
+    "id": "credit_analyst-null_query",
+    "qid": 2386,
+    "type": "null_query",
+    "question": "Considering the information from a New York Times article discussing Pamela Anderson's advocacy work and a BBC News report on her recent television appearances, which network, known for its initialism, did Pamela Anderson partner with for a cause mentioned in the New York Times and also appeared on for an interview as reported by BBC News?",
+    "gold": "Insufficient information."
+  },
+  {
+    "persona": "credit_analyst",
+    "role": "Corporate credit risk analyst",
+    "id": "credit_analyst-compound",
+    "qid": null,
+    "type": "compound",
+    "question": "Counterparty review for FTX: what happened to the company and its founder in late 2023? What is the current credit rating letter grade?",
+    "gold": null
+  },
+  {
+    "persona": "early_warning_analyst",
+    "role": "Early-warning / news surveillance analyst",
+    "id": "early_warning_analyst-inference_query",
+    "qid": 147,
+    "type": "inference_query",
+    "question": "Who is the individual who became a prominent figure in generative AI technology, showcased a vision for AI agents at OpenAI's developer conference, is associated with a significant departure from OpenAI mentioned in Fortune, and is at the center of a prevailing theory about board truthfulness discussed in TechCrunch?",
+    "gold": "Sam Altman"
+  },
+  {
+    "persona": "early_warning_analyst",
+    "role": "Early-warning / news surveillance analyst",
+    "id": "early_warning_analyst-temporal_query",
+    "qid": 1692,
+    "type": "temporal_query",
+    "question": "After the TechCrunch report on November 18, 2023, suggesting that Sam Altman was not being fully truthful with the board, and the subsequent Fortune article on the same day accusing the board of going rogue in firing Altman, did the TechCrunch report published later on November 18, 2023, maintain consistency in the narrative regarding Sam Altman's future plans?",
+    "gold": "Yes"
+  },
+  {
+    "persona": "early_warning_analyst",
+    "role": "Early-warning / news surveillance analyst",
+    "id": "early_warning_analyst-null_query",
+    "qid": 1772,
+    "type": "null_query",
+    "question": "Considering the information from an article in The New York Times detailing Serban Ionescu's latest architectural project in Manhattan and another from The Guardian discussing his collaboration with a renowned environmental organization, what is the first letter of the city where Ionescu's project is located and that also hosted the headquarters of the environmental group he partnered with?",
+    "gold": "Insufficient information."
+  },
+  {
+    "persona": "early_warning_analyst",
+    "role": "Early-warning / news surveillance analyst",
+    "id": "early_warning_analyst-compound",
+    "qid": null,
+    "type": "compound",
+    "question": "Watchlist alert for OpenAI: who leads the company now, and did that change in November 2023? Give old and current state with dates.",
+    "gold": null
+  },
+  {
+    "persona": "ma_diligence_associate",
+    "role": "M&A transaction diligence associate, Big Four",
+    "id": "ma_diligence_associate-inference_query",
+    "qid": 121,
+    "type": "inference_query",
+    "question": "Which company, covered by TechCrunch for its ability to construct new factories, also offers a two-pack of USB-C-to-USB-C cables as noted by Polygon, introduced invite-only deals during Prime Day as reported by Wired, and is considered by sellers featured on Cnbc | World Business News Leader to provide a life-changing opportunity through its platform?",
+    "gold": "Amazon"
+  },
+  {
+    "persona": "ma_diligence_associate",
+    "role": "M&A transaction diligence associate, Big Four",
+    "id": "ma_diligence_associate-temporal_query",
+    "qid": 53,
+    "type": "temporal_query",
+    "question": "Between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023, was there no change in the portrayal of Google's business practices with other companies?",
+    "gold": "no"
+  },
+  {
+    "persona": "ma_diligence_associate",
+    "role": "M&A transaction diligence associate, Big Four",
+    "id": "ma_diligence_associate-null_query",
+    "qid": 374,
+    "type": "null_query",
+    "question": "Based on the information from a New York Times article and a report by The Verge on Microsoft Project, which feature, identified by a single letter, was highlighted as a significant addition in the New York Times piece and was also noted for its potential impact on collaboration in The Verge's analysis?",
+    "gold": "Insufficient information."
+  },
+  {
+    "persona": "ma_diligence_associate",
+    "role": "M&A transaction diligence associate, Big Four",
+    "id": "ma_diligence_associate-compound",
+    "qid": null,
+    "type": "compound",
+    "question": "Red-flag table for Microsoft as an acquirer: litigation, regulator actions and leadership changes in late 2023, one source per row.",
+    "gold": null
+  },
+  {
+    "persona": "l1_compliance_triage",
+    "role": "Compliance L1 alert triage",
+    "id": "l1_compliance_triage-inference_query",
+    "qid": 1113,
+    "type": "inference_query",
+    "question": "Who is the individual that, prior to being charged with fraud and conspiracy, was characterized as a reliable cryptocurrency figure by The Verge, convinced a colleague from Jane Street to join his ventures according to Fortune, and is accused by the prosecution of intentionally committing fraud for personal gain as reported by TechCrunch?",
+    "gold": "Sam Bankman-Fried"
+  },
+  {
+    "persona": "l1_compliance_triage",
+    "role": "Compliance L1 alert triage",
+    "id": "l1_compliance_triage-temporal_query",
+    "qid": 881,
+    "type": "temporal_query",
+    "question": "Between the TechCrunch report on Sam Bankman-Fried's trial published on October 1, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there consistency in the portrayal of the charges he faced?",
+    "gold": "Yes"
+  },
+  {
+    "persona": "l1_compliance_triage",
+    "role": "Compliance L1 alert triage",
+    "id": "l1_compliance_triage-null_query",
+    "qid": 2242,
+    "type": "null_query",
+    "question": "Considering the information from a BBC article discussing the impact of climate change on the Sahel region and a Reuters report on the recent political developments in the same region, which country's leader, facing both environmental and political challenges, has been in office since the latest election cycle as per the BBC, and is also dealing with international pressure to stabilize the region according to Reuters?",
+    "gold": "Insufficient information."
+  },
+  {
+    "persona": "l1_compliance_triage",
+    "role": "Compliance L1 alert triage",
+    "id": "l1_compliance_triage-compound",
+    "qid": null,
+    "type": "compound",
+    "question": "Alert on Sam Bankman-Fried: summarise the trial outcome and say close or escalate, with reasons and citations.",
+    "gold": null
+  }
+]

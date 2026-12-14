@@ -1,0 +1,430 @@
+{
+  "run_utc": "20261214T075412Z",
+  "watchlist": "D:\\provenant\\config\\watchlist.example.txt",
+  "names": [
+    "Apple",
+    "Microsoft",
+    "Google",
+    "Amazon",
+    "Meta",
+    "TikTok",
+    "Twitter",
+    "Netflix",
+    "Nvidia",
+    "Tesla",
+    "IBM",
+    "OpenAI",
+    "CrowdStrike",
+    "Palo Alto Networks",
+    "FTX",
+    "Binance",
+    "Sam Bankman-Fried",
+    "Changpeng Zhao",
+    "Sam Altman",
+    "Elon Musk"
+  ],
+  "seconds": 425.3,
+  "findings": [
+    {
+      "key": "Apple|graph|POL-006",
+      "name": "Apple",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_4544e77b9d824f7a",
+      "ticket_id": "TKT-4FE7048C4C"
+    },
+    {
+      "key": "Microsoft|graph|POL-006",
+      "name": "Microsoft",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_d0afa501c40e4002",
+      "ticket_id": "TKT-236F25CAD1"
+    },
+    {
+      "key": "Google|graph|POL-006",
+      "name": "Google",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_ea85ebb2c8514c2d",
+      "ticket_id": "TKT-E11BDD18FB"
+    },
+    {
+      "key": "Amazon|graph|POL-006",
+      "name": "Amazon",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_ea7667d17e5d42ad",
+      "ticket_id": "TKT-3B335F31EB"
+    },
+    {
+      "key": "Amazon|sanctions|NK-LZoj3jiJNMzbRAWQcLUpYg",
+      "name": "Amazon",
+      "kind": "sanctions_match",
+      "detail": "ADYGEYA (1.0): Australian Sanctions Consolidated List; Canadian Consolidated Autonomous Sanctions List; EU Council Official Journal Sanctioned Entities; EU Sanctions Map; Switzerland SECO Sanctions/Embargoes; UK FCDO Sanctions List",
+      "tier": "CRITICAL",
+      "why": "exact alias hit: 'AMAZON'",
+      "ticket_id": "TKT-B2E57586D5"
+    },
+    {
+      "key": "Meta|graph|POL-006",
+      "name": "Meta",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_69356f864f6f4dfa",
+      "ticket_id": "TKT-F422DBCE2A"
+    },
+    {
+      "key": "TikTok|graph|POL-006",
+      "name": "TikTok",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_786687b97a1542a9",
+      "ticket_id": "TKT-A1A74F0A6E"
+    },
+    {
+      "key": "Twitter|graph|POL-006",
+      "name": "Twitter",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_740b75cbf6d8400d",
+      "ticket_id": "TKT-F37B05215C"
+    },
+    {
+      "key": "Twitter|sanctions|isin-US90184L1026",
+      "name": "Twitter",
+      "kind": "sanctions_match",
+      "detail": "TWITTER (1.0): EU ESMA Suspensions and Removals",
+      "tier": "CRITICAL",
+      "why": "exact primary name hit: 'TWITTER'",
+      "ticket_id": "TKT-80C0FAB5D4"
+    },
+    {
+      "key": "Netflix|graph|POL-006",
+      "name": "Netflix",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_1dcf0dfd05e34e0d",
+      "ticket_id": "TKT-51C3B610C2"
+    },
+    {
+      "key": "Nvidia|graph|POL-006",
+      "name": "Nvidia",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_7c1b0d2e5f81432c",
+      "ticket_id": "TKT-9C9E2441FB"
+    },
+    {
+      "key": "Tesla|graph|POL-006",
+      "name": "Tesla",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_911415bbb02d45dc",
+      "ticket_id": "TKT-A965FA5338"
+    },
+    {
+      "key": "IBM|graph|POL-006",
+      "name": "IBM",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_4b0fc33627624739",
+      "ticket_id": "TKT-A4D16E340B"
+    },
+    {
+      "key": "OpenAI|graph|POL-006",
+      "name": "OpenAI",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_a2351892cb5f4c98",
+      "ticket_id": "TKT-2AC967B082"
+    },
+    {
+      "key": "CrowdStrike|graph|POL-006",
+      "name": "CrowdStrike",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_a7fbc710376a4b46",
+      "ticket_id": "TKT-0052841C40"
+    },
+    {
+      "key": "Palo Alto Networks|graph|POL-006",
+      "name": "Palo Alto Networks",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_344670e26d394468",
+      "ticket_id": "TKT-D3AC3121B2"
+    },
+    {
+      "key": "FTX|graph|POL-006",
+      "name": "FTX",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_8e25391e5d7e4155",
+      "ticket_id": "TKT-3E43828574"
+    },
+    {
+      "key": "Binance|graph|POL-006",
+      "name": "Binance",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_972531f9cede4dd2",
+      "ticket_id": "TKT-38EC24BCCA"
+    },
+    {
+      "key": "Sam Bankman-Fried|graph|POL-006",
+      "name": "Sam Bankman-Fried",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_01811dff9e264853",
+      "ticket_id": "TKT-DFD29BF1A4"
+    },
+    {
+      "key": "Changpeng Zhao|graph|POL-006",
+      "name": "Changpeng Zhao",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_71759ec0487d4579",
+      "ticket_id": "TKT-9C00527B95"
+    },
+    {
+      "key": "Sam Altman|graph|POL-006",
+      "name": "Sam Altman",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_045a6eeeb5a24da9",
+      "ticket_id": "TKT-8DF10C1B5E"
+    },
+    {
+      "key": "Elon Musk|graph|POL-006",
+      "name": "Elon Musk",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_45c3d6134ceb400b",
+      "ticket_id": "TKT-F8DD821C59"
+    }
+  ],
+  "new": [
+    {
+      "key": "Apple|graph|POL-006",
+      "name": "Apple",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_4544e77b9d824f7a",
+      "ticket_id": "TKT-4FE7048C4C"
+    },
+    {
+      "key": "Microsoft|graph|POL-006",
+      "name": "Microsoft",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_d0afa501c40e4002",
+      "ticket_id": "TKT-236F25CAD1"
+    },
+    {
+      "key": "Google|graph|POL-006",
+      "name": "Google",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_ea85ebb2c8514c2d",
+      "ticket_id": "TKT-E11BDD18FB"
+    },
+    {
+      "key": "Amazon|graph|POL-006",
+      "name": "Amazon",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_ea7667d17e5d42ad",
+      "ticket_id": "TKT-3B335F31EB"
+    },
+    {
+      "key": "Amazon|sanctions|NK-LZoj3jiJNMzbRAWQcLUpYg",
+      "name": "Amazon",
+      "kind": "sanctions_match",
+      "detail": "ADYGEYA (1.0): Australian Sanctions Consolidated List; Canadian Consolidated Autonomous Sanctions List; EU Council Official Journal Sanctioned Entities; EU Sanctions Map; Switzerland SECO Sanctions/Embargoes; UK FCDO Sanctions List",
+      "tier": "CRITICAL",
+      "why": "exact alias hit: 'AMAZON'",
+      "ticket_id": "TKT-B2E57586D5"
+    },
+    {
+      "key": "Meta|graph|POL-006",
+      "name": "Meta",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_69356f864f6f4dfa",
+      "ticket_id": "TKT-F422DBCE2A"
+    },
+    {
+      "key": "TikTok|graph|POL-006",
+      "name": "TikTok",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_786687b97a1542a9",
+      "ticket_id": "TKT-A1A74F0A6E"
+    },
+    {
+      "key": "Twitter|graph|POL-006",
+      "name": "Twitter",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_740b75cbf6d8400d",
+      "ticket_id": "TKT-F37B05215C"
+    },
+    {
+      "key": "Twitter|sanctions|isin-US90184L1026",
+      "name": "Twitter",
+      "kind": "sanctions_match",
+      "detail": "TWITTER (1.0): EU ESMA Suspensions and Removals",
+      "tier": "CRITICAL",
+      "why": "exact primary name hit: 'TWITTER'",
+      "ticket_id": "TKT-80C0FAB5D4"
+    },
+    {
+      "key": "Netflix|graph|POL-006",
+      "name": "Netflix",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_1dcf0dfd05e34e0d",
+      "ticket_id": "TKT-51C3B610C2"
+    },
+    {
+      "key": "Nvidia|graph|POL-006",
+      "name": "Nvidia",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_7c1b0d2e5f81432c",
+      "ticket_id": "TKT-9C9E2441FB"
+    },
+    {
+      "key": "Tesla|graph|POL-006",
+      "name": "Tesla",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_911415bbb02d45dc",
+      "ticket_id": "TKT-A965FA5338"
+    },
+    {
+      "key": "IBM|graph|POL-006",
+      "name": "IBM",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_4b0fc33627624739",
+      "ticket_id": "TKT-A4D16E340B"
+    },
+    {
+      "key": "OpenAI|graph|POL-006",
+      "name": "OpenAI",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_a2351892cb5f4c98",
+      "ticket_id": "TKT-2AC967B082"
+    },
+    {
+      "key": "CrowdStrike|graph|POL-006",
+      "name": "CrowdStrike",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_a7fbc710376a4b46",
+      "ticket_id": "TKT-0052841C40"
+    },
+    {
+      "key": "Palo Alto Networks|graph|POL-006",
+      "name": "Palo Alto Networks",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_344670e26d394468",
+      "ticket_id": "TKT-D3AC3121B2"
+    },
+    {
+      "key": "FTX|graph|POL-006",
+      "name": "FTX",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_8e25391e5d7e4155",
+      "ticket_id": "TKT-3E43828574"
+    },
+    {
+      "key": "Binance|graph|POL-006",
+      "name": "Binance",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_972531f9cede4dd2",
+      "ticket_id": "TKT-38EC24BCCA"
+    },
+    {
+      "key": "Sam Bankman-Fried|graph|POL-006",
+      "name": "Sam Bankman-Fried",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_01811dff9e264853",
+      "ticket_id": "TKT-DFD29BF1A4"
+    },
+    {
+      "key": "Changpeng Zhao|graph|POL-006",
+      "name": "Changpeng Zhao",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_71759ec0487d4579",
+      "ticket_id": "TKT-9C00527B95"
+    },
+    {
+      "key": "Sam Altman|graph|POL-006",
+      "name": "Sam Altman",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_045a6eeeb5a24da9",
+      "ticket_id": "TKT-8DF10C1B5E"
+    },
+    {
+      "key": "Elon Musk|graph|POL-006",
+      "name": "Elon Musk",
+      "kind": "graph_adverse_rule",
+      "detail": "POL-006",
+      "tier": "CRITICAL",
+      "bundle_id": "bnd_45c3d6134ceb400b",
+      "ticket_id": "TKT-F8DD821C59"
+    }
+  ],
+  "resolved": [],
+  "errors": [],
+  "llm_tokens_used": 0
+}

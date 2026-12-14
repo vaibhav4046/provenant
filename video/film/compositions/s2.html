@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; background: #05070b; font-family: "Geist", sans-serif; color: #f5f5f7; }
+    /* Phase A: three real MultiHop-RAG questions, keyword + excerpt */
+    #s2-rows { position: absolute; left: 200px; top: 170px; width: 1520px; display: flex; flex-direction: column; gap: 64px; }
+    .s2-row { display: grid; grid-template-columns: 500px 1fr; align-items: baseline; column-gap: 40px; }
+    .s2-key { transform-origin: 0 70%; white-space: nowrap; font-size: 100px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .s2-ex { font-size: 40px; font-weight: 500; color: #94a3b8; line-height: 1.35; letter-spacing: -0.01em; }
+    .s2-ex b { color: #f5f5f7; font-weight: 700; }
+    .s2-src { display: block; margin-top: 10px; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #64748b; }
+    /* Phase B: old fact crossed by the newer one */
+    #s2-facts { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+    .s2-fact { transform-origin: 50% 50%; display: flex; align-items: baseline; gap: 36px; }
+    .s2-role { position: relative; font-size: 200px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .s2-tag { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 500; color: #94a3b8; width: 640px; white-space: nowrap; }
+    #s2-strike { position: absolute; left: -12px; right: -12px; top: 52%; height: 12px; background: #ef4444; transform-origin: 0 50%; }
+    #s2-line { position: absolute; left: 0; right: 0; top: 800px; display: flex; justify-content: center; gap: 18px; font-size: 52px; font-weight: 700; letter-spacing: -0.04em; }
+    #s2-line span { color: #3a4352; }
+    #s2-line { opacity: 0; }
+    /* Portrait (9:16): rows stack keyword over excerpt */
+    .v #s2-rows { left: 80px; top: 260px; width: 920px; gap: 56px; }
+    .v .s2-row { grid-template-columns: 1fr; row-gap: 14px; }
+    .v .s2-key { font-size: 120px; }
+    .v .s2-ex { font-size: 36px; }
+    .v #s2-facts { top: 420px; }
+    .v .s2-fact { flex-direction: column; align-items: center; gap: 12px; }
+    .v .s2-role { font-size: 220px; }
+    .v .s2-tag { width: auto; text-align: center; }
+    .v #s2-line { top: 1180px; flex-wrap: wrap; padding: 0 80px; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-rows">
+      <div class="s2-row" id="s2-r1">
+        <div class="s2-key" id="s2-k1">merger</div>
+        <div class="s2-ex" id="s2-e1">“…in <b>advanced talks to acquire</b>…”<span class="s2-src">MultiHop-RAG · Bloomberg + Reuters</span></div>
+      </div>
+      <div class="s2-row" id="s2-r2">
+        <div class="s2-key" id="s2-k2">lawsuit</div>
+        <div class="s2-ex" id="s2-e2">“…a <b>class action lawsuit</b> … against Google…”<span class="s2-src">MultiHop-RAG · TechCrunch</span></div>
+      </div>
+      <div class="s2-row" id="s2-r3">
+        <div class="s2-key" id="s2-k3">new CEO</div>
+        <div class="s2-ex" id="s2-e3">“…joined as a <b>CTO</b> … later became the <b>CEO</b>…”<span class="s2-src">MultiHop-RAG · TechCrunch + WSJ</span></div>
+      </div>
+    </div>
+    <div id="s2-facts">
+      <div class="s2-fact" id="s2-f1">
+        <div class="s2-role" id="s2-old">CTO<div id="s2-strike"></div></div>
+        <div class="s2-tag">TechCrunch · earlier report</div>
+      </div>
+      <div class="s2-fact" id="s2-f2">
+        <div class="s2-role" id="s2-new">CEO</div>
+        <div class="s2-tag">Wall Street Journal · later report</div>
+      </div>
+    </div>
+    <div id="s2-line">
+      <span data-word="your">Your</span><span data-word="ai">AI</span><span data-word="does">does</span><span data-word="not">not</span><span data-word="see">see</span><span data-word="the" data-nth="2">the</span><span data-word="change" data-nth="2">change.</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const host = document.querySelector('[data-composition-id="s2"][data-start]');
+      if (host && +host.getAttribute("data-height") > +host.getAttribute("data-width")) document.getElementById("s2-rows").parentElement.classList.add("v");
+      const at = (w, n) => window.__narrAt(w, n, "s2");
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, s0) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.fromTo(sel, { scale: s0 || 0.9 }, { scale: 1, duration: 0.32, ease: "back.out(1.4)" }, t);
+      };
+      const fadeIn = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, t);
+      // Keywords land on their spoken word; the real question excerpt follows
+      [["#s2-k1", "#s2-e1", "merger"], ["#s2-k2", "#s2-e2", "lawsuit"], ["#s2-k3", "#s2-e3", "new"]].forEach(([k, e, w]) => {
+        pop(k, at(w));
+        fadeIn(e, at(w) + 0.15);
+      });
+      // "The facts change.": rows leave, the CEO fact takes the stage
+      const tEven = at("the");
+      tl.to("#s2-rows", { y: -90, opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, tEven - 0.3);
+      tl.set("#s2-rows", { visibility: "hidden" }, tEven - 0.08);
+      pop("#s2-f1", tEven - 0.09);
+      tl.fromTo("#s2-line", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, at("your") - 0.25);
+      tl.fromTo("#s2-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "power3.out" }, at("change"));
+      tl.to("#s2-old", { color: "#64748b", duration: 0.25, ease: "power2.out" }, at("change") + 0.05);
+      pop("#s2-f2", at("change") + 0.15);
+      document.querySelectorAll("#s2-line [data-word]").forEach((el) => {
+        tl.fromTo(el, { color: "#3a4352" }, { color: "#f5f5f7", duration: 0.09, ease: "none" }, at(el.dataset.word, +el.dataset.nth || 1));
+      });
+      // Exit: vertical whip
+      tl.to(["#s2-facts", "#s2-line"], { y: -120, opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power3.in" }, 7.38);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

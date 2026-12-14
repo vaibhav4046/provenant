@@ -1,0 +1,9 @@
+{
+ "name": "activity_audit",
+ "marks": {
+  "click": 5.53,
+  "show": 10.53,
+  "end": 13.54
+ },
+ "text": "Audit log check\n\nRecomputes the SHA-256 chain of the audit log to prove no record was changed or removed.\n\nRuns\nevery hour\nLast run\n18 minutes ago Running\nNext run\nin 42 minutes\n\n{ \"ok\": true, \"records\": 711, \"head\": \"331d51ca7dff46c2323d710d2a1008430c2a6f003b725470bf32ae7c854ec76a\" }\n\nRunning…\nOn\nAudit log check"
+}

@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "provenant": {
+      "type": "stdio",
+      "command": "provenant-mcp",
+      "args": [],
+      "env": {
+        "PROVENANT_USER": "your-name"
+      }
+    }
+  }
+}

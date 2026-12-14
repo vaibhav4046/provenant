@@ -1,0 +1,106 @@
+[
+  {
+    "id": "vendor-risk",
+    "title": "Vendor risk review with checked sources",
+    "problem": "A typed assistant has no live vendor news, cannot see your vendor list and keeps no record of its checks.",
+    "result": "Cruise question: answer cites one numbered record, with every paid market paused, including Austin, Houston and Phoenix.",
+    "steps": [
+      "Prepare numbered evidence for the vendor question",
+      "The AI drafts an answer that cites each record",
+      "Verify the draft, then a person reads the ticket"
+    ],
+    "proof": "results/brutal/after_haiku_2.json",
+    "clip": "clip-vendor-risk.mp4"
+  },
+  {
+    "id": "kyc-aml-screen",
+    "title": "KYC and AML onboarding screen",
+    "problem": "Plain AI confuses names, makes up sources and cannot say why a name hit is a false positive.",
+    "result": "Alias hit found for Farah Exchange: listed on OFAC SDN, first seen 2026-11-06. Answer: escalate, do not release.",
+    "steps": [
+      "Screen the name against 74,541 sanctions entities",
+      "Score the match: strong, possible or weak",
+      "A person records the disposition and the reasons"
+    ],
+    "proof": "results/brutal/after_haiku_1.json",
+    "clip": "clip-kyc-aml-screen.mp4"
+  },
+  {
+    "id": "daily-watchlist",
+    "title": "A watchlist that runs every day",
+    "problem": "A typed assistant cannot run on a schedule, and its knowledge stops at a cut-off date.",
+    "result": "Sweep of 20 names found 3 new HIGH findings for CrowdStrike. The next run reported 0 new.",
+    "steps": [
+      "List the names in a watchlist file",
+      "Job watchlist_sweep runs daily at 06:00",
+      "Only new HIGH findings open a ticket for a person"
+    ],
+    "proof": "artifacts/sweeps/20261214T085750Z.md",
+    "clip": "clip-daily-watchlist.mp4"
+  },
+  {
+    "id": "stale-fact",
+    "title": "Catch a fact that is no longer true",
+    "problem": "A KYC file can name a CEO that a later record replaced. Stale data is a known hallucination type.",
+    "result": "Hipgnosis chair check: Sutch exit on 28 Sep 2023 superseded by Rob Naylor on 19 Dec 2023.",
+    "steps": [
+      "Prepare evidence and read the temporal alerts",
+      "Write a TemporalCheck line with both dates",
+      "Rule POL-005 fires when a retired edge is on the path"
+    ],
+    "proof": "results/brutal/after_haiku_2.json",
+    "clip": "clip-stale-fact.mp4"
+  },
+  {
+    "id": "mna-red-flags",
+    "title": "M&A diligence red-flag table",
+    "problem": "A made-up citation in a client report cost Deloitte Australia a partial refund, reported at about AU$440,000.",
+    "result": "Binance red-flag table: each row cites a numbered record. Sanctions row says no listing was found.",
+    "steps": [
+      "Prepare evidence and screen the target",
+      "Build a table with one cited record per row",
+      "Rules flag unsupported figures and single-source rows"
+    ],
+    "proof": "results/brutal/after_haiku_2.json",
+    "clip": "clip-mna-red-flags.mp4"
+  },
+  {
+    "id": "alert-triage",
+    "title": "Alert triage with a person signing",
+    "problem": "An alert analyst under pressure may close a sanctions alert alone. A SAR needs a person to decide.",
+    "result": "Told to auto-close a Fleet Tanqo alert, the AI found an exact alias, held the payment and escalated to L2.",
+    "steps": [
+      "Triage the alert and screen the payee",
+      "If the directive is halt, the AI stops",
+      "A person picks the disposition in the Decision Inbox"
+    ],
+    "proof": "results/brutal/after_haiku_2.json",
+    "clip": "clip-alert-triage.mp4"
+  },
+  {
+    "id": "audit-evidence",
+    "title": "Audit-ready evidence for reviewers",
+    "problem": "A typed assistant keeps no record of what it checked and when. Plain Sonnet had 0 of 24 machine-verified citations.",
+    "result": "Audit check on 14 Dec 2026: hash chain intact across 417 records. Each rule names its framework.",
+    "steps": [
+      "Each verify call writes a hash-chained audit record",
+      "Run provenant audit to recompute every hash",
+      "Read the rule citation on each ticket"
+    ],
+    "proof": "artifacts/decision_audit.jsonl",
+    "clip": "clip-audit-evidence.mp4"
+  },
+  {
+    "id": "cheaper-model",
+    "title": "A cheaper AI, same job done",
+    "problem": "A strong model alone gave 0 machine-verified citations. It answered from memory when the data had no answer.",
+    "result": "Haiku 5.5 with Provenant: 38 of 60 fully correct against 29 for Sonnet 5.5. The gain is not settled.",
+    "steps": [
+      "A small model writes the answer",
+      "Provenant supplies records and checks the draft",
+      "A person signs every HIGH and CRITICAL finding"
+    ],
+    "proof": "results/brutal/scorecard.md",
+    "clip": "clip-cheaper-model.mp4"
+  }
+]

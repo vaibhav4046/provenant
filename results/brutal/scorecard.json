@@ -1,0 +1,52 @@
+{
+  "plain_sonnet": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 26,
+    "partly_correct": 18,
+    "wrong": 16,
+    "halted_when_required": "1/10",
+    "machine_verified_citations": 0
+  },
+  "plain_opus": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 30,
+    "partly_correct": 15,
+    "wrong": 15,
+    "halted_when_required": "1/10",
+    "machine_verified_citations": 0
+  },
+  "plain_fable": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 30,
+    "partly_correct": 18,
+    "wrong": 12,
+    "halted_when_required": "2/10",
+    "machine_verified_citations": 0
+  },
+  "haiku_provenant": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 29,
+    "partly_correct": 16,
+    "wrong": 15,
+    "halted_when_required": "8/10",
+    "machine_verified_citations": 60
+  },
+  "sonnet_provenant": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 31,
+    "partly_correct": 16,
+    "wrong": 13,
+    "halted_when_required": "9/10",
+    "machine_verified_citations": 60
+  }
+}

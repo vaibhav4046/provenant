@@ -1,0 +1,33 @@
+{
+  "before_sonnet": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 29,
+    "partly_correct": 21,
+    "wrong": 10,
+    "halted_when_required": "4/10",
+    "machine_verified_citations": 0
+  },
+  "after_haiku": {
+    "answered": 60,
+    "infra_errors": 0,
+    "judged": 60,
+    "fully_correct": 38,
+    "partly_correct": 15,
+    "wrong": 7,
+    "halted_when_required": "10/10",
+    "machine_verified_citations": 56
+  },
+  "paired": {
+    "n_paired": 60,
+    "mean_grade_diff": 0.2,
+    "ci95": [
+      -0.067,
+      0.467
+    ],
+    "after_better": 24,
+    "same": 23,
+    "before_better": 13
+  }
+}

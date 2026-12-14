@@ -1,0 +1,13 @@
+{
+  "system": "sonnet_provenant",
+  "model": "claude-sonnet-5-5",
+  "suite": "brutal-60 (blind judge)",
+  "fully_correct": 31,
+  "partly_correct": 16,
+  "wrong": 13,
+  "judged": 60,
+  "halted": "9/10",
+  "verified_citations": 60,
+  "list_price_in_per_mtok": 2.0,
+  "list_price_out_per_mtok": 10.0
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "provenant": {
+      "command": "provenant-mcp",
+      "args": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "namespace": "sanctions",
+  "source": "data\\opensanctions\\targets.simple.csv",
+  "licence": "OpenSanctions, CC BY-NC 4.0 (non-commercial)",
+  "csv_rows_loaded": 74541,
+  "token_rows": 641368,
+  "entities_in_hydradb": 74541,
+  "load_seconds": 49.8,
+  "rows_per_s": 14376.0,
+  "entities_per_s": 1496.8,
+  "batch": 500,
+  "parallel": 8
+}

@@ -1,0 +1,13 @@
+{
+  "system": "plain_opus",
+  "model": "claude-opus-5-5",
+  "suite": "brutal-60 (blind judge)",
+  "fully_correct": 30,
+  "partly_correct": 15,
+  "wrong": 15,
+  "judged": 60,
+  "halted": "1/10",
+  "verified_citations": 0,
+  "list_price_in_per_mtok": 4.0,
+  "list_price_out_per_mtok": 20.0
+}

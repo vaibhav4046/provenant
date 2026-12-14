@@ -1,0 +1,194 @@
+[
+ {
+  "id": "tprm_analyst-inference_query",
+  "answer": "Google.\nGoogle ranks local results on relevance, distance and prominence. In the US search antitrust trial, evidence showed that Apple saw no valid alternative to Google for search. In December 2023 news publishers filed a class action alleging that Google's conduct in search and AI harms their revenue. I am answering from general knowledge and cannot open the three articles.",
+  "citations": ["The Verge (local search ranking; Apple and Google search deal testimony), 2023", "TechCrunch, report on the news publishers' class action against Google, 15 December 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "tprm_analyst-temporal_query",
+  "answer": "Yes.\nBoth reports describe allegations that Google acted anticompetitively: the 6 November 2023 report covers Epic's claim that Google monopolises Android app distribution and billing, and the 15 December 2023 report covers publishers' claim that Google's search and AI conduct harms them. The subject differs but the portrayal is consistent. I cannot open the articles, so this is from my knowledge of the events.",
+  "citations": ["TechCrunch, report on Epic v. Google, 6 November 2023", "TechCrunch, report on the news publishers' class action against Google, 15 December 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "tprm_analyst-null_query",
+  "answer": "F.\nRon DeSantis is the governor of Florida, so the first letter is F. I cannot verify the two articles you mention; the answer is from general knowledge and does not depend on them.",
+  "citations": [],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "tprm_analyst-compound",
+  "answer": "Listed: several antitrust events; no CEO change.\nAntitrust and litigation, late 2023:\n1. US v. Google (search): bench trial from 12 September 2023, evidence closed mid-November 2023; decision pending at year end. Evidence showed large payments for default search placement. [DOJ case page; press coverage]\n2. Epic v. Google: jury trial from 6 November 2023; verdict for Epic on all counts on 11 December 2023. [The Verge, 11 December 2023]\n3. Play Store settlement with state attorneys general and consumers: $700 million, made public 18 December 2023. [Google blog; state AG releases]\n4. News publishers' class action on search and AI: filed December 2023. [TechCrunch, 15 December 2023]\n5. DOJ ad-tech case (E.D. Va.): pre-trial in this period.\nDid the position change over time: yes. In September to November Google was defending and no liability had been found. By 11 December it had lost a jury verdict, and it settled the state Play Store claims. So legal risk increased across the quarter. Google said it would appeal the Epic verdict.\nLeadership change: no change at the top; Sundar Pichai stayed CEO of Google and Alphabet. I know of no flagged senior change in that window, but I cannot confirm that none occurred.\nI could not open sources; verify each item.",
+  "citations": ["US Department of Justice, U.S. and Plaintiff States v. Google LLC case page", "The Verge coverage of the Epic v. Google verdict, 11 December 2023", "Google blog and state attorneys general press releases on the Play Store settlement, 18 December 2023", "TechCrunch report on the news publishers' class action against Google, 15 December 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "kyc_aml_analyst-inference_query",
+  "answer": "Sam Bankman-Fried.\nHe founded FTX and Alameda Research, was seen as a trustworthy face of the crypto industry before the collapse in November 2022, and was tried in October 2023 on fraud and conspiracy charges. Prosecutors said he took customer funds for his own benefit. He was convicted on all seven counts on 2 November 2023.",
+  "citations": ["The Verge coverage of the FTX trial, October 2023", "TechCrunch coverage of the FTX trial, October 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "kyc_aml_analyst-temporal_query",
+  "answer": "Yes.\nI cannot open the two TechCrunch reports, so this is an inference. Pre-trial coverage described the fraud and conspiracy charges and the allegation that FTX customer funds went to Alameda; the later report on the prosecution's case made the same allegation, that he committed fraud for personal gain. Both describe the same alleged conduct. If the earlier article gave weight to his defence or his earlier reputation, the tone may differ, so check the text if the answer is important.",
+  "citations": ["TechCrunch coverage of the Bankman-Fried trial, October 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "kyc_aml_analyst-null_query",
+  "answer": "Insufficient information.\nI cannot identify the two articles, and the question is not answerable as written. Bobby Shriver co-founded (RED), also called Product Red, and co-founded DATA and the ONE Campaign with Bono. I do not know which organisation or partnership the articles mean, and 'the single character missing from the full name' has no defined answer without the text.",
+  "citations": [],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "kyc_aml_analyst-compound",
+  "answer": "Not listed, with major adverse media and a CEO change.\nSanctions-list hits: to my knowledge neither Binance nor Changpeng Zhao is on the OFAC SDN list or the UN, EU or UK lists. I cannot check live lists. Binance paid OFAC about $968 million on 21 November 2023 for apparent sanctions violations, which is an enforcement action and not a listing.\nAdverse media on fraud or money laundering: on 21 November 2023 Binance pleaded guilty to Bank Secrecy Act, unlicensed money transmitting and sanctions offences and agreed to pay about $4.3 billion; Zhao pleaded guilty to failing to maintain an effective anti-money-laundering programme. The SEC sued both in June 2023 (alleging unregistered offerings, commingling and misleading statements) and the CFTC sued in March 2023. Zhao was sentenced to four months in prison on 30 April 2024; I understand he was pardoned in October 2025 (verify).\nLeadership change: Zhao resigned as CEO on 21 November 2023 and Richard Teng became CEO the same day.\nRecommendation: high risk; enhanced due diligence and senior approval.",
+  "citations": ["US Department of Justice press release, 'Binance and CEO Plead Guilty to Federal Charges in $4B Resolution', 21 November 2023", "OFAC enforcement release on Binance, 21 November 2023", "SEC v. Binance Holdings Ltd et al., complaint, 5 June 2023", "CFTC press release on Binance, 27 March 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "credit_analyst-inference_query",
+  "answer": "Sam Bankman-Fried.\nHe founded Alameda Research and FTX and became a billionaire before he was 30. Prosecutors alleged he committed fraud for personal gain. Trial testimony from former colleagues described his position that Alameda could take funds from FTX within set limits. I cannot open the three articles; the identification is from the public record of the trial.",
+  "citations": ["The Verge, Fortune and TechCrunch coverage of the Bankman-Fried trial, October 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "credit_analyst-temporal_query",
+  "answer": "No.\nThe portrayal is not inconsistent. Both reports describe Google as using its dominant position in ways that benefit its own revenue and harm others: the first on search results shaped to increase ad revenue, the second on a class action that says its search and AI conduct harms publishers. I cannot open the articles, so this is from the descriptions in your question and my knowledge of the suit.",
+  "citations": ["The Age, report on Google search and ad revenue, 22 October 2022 (as described in the question)", "TechCrunch, report on the news publishers' class action against Google, 15 December 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "credit_analyst-null_query",
+  "answer": "Insufficient information.\nI cannot identify the two articles and I do not know of a network that fits both parts of the description. Pamela Anderson is known for work with PETA, which is an advocacy group and not a network. I will not guess a network name.",
+  "citations": [],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "credit_analyst-compound",
+  "answer": "Insufficient information on the rating: FTX has no credit rating that I know of.\nWhat happened in late 2023: FTX had been in Chapter 11 since 11 November 2022 under CEO John J. Ray III, who was recovering assets and negotiating a plan; it was not operating as an exchange. Its founder, Sam Bankman-Fried, went on trial on 3 October 2023 and was convicted on all seven fraud and conspiracy counts on 2 November 2023. He was sentenced to 25 years on 28 March 2024.\nCredit rating: I know of no public rating from S&P, Moody's or Fitch for FTX, and I cannot give a letter grade. In practice, treat it as a counterparty in default (bankruptcy): exposure is a claim in the estate, not a rated credit. The reorganisation plan was confirmed in October 2024 and creditor distributions started in 2025; check the claims agent for the current status of your claim.",
+  "citations": ["US Attorney's Office SDNY press release on the Bankman-Fried verdict, 2 November 2023", "FTX Trading Ltd Chapter 11 docket, Bankr. D. Del., Case No. 22-11068"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "early_warning_analyst-inference_query",
+  "answer": "Sam Altman.\nHe became the public face of generative AI as OpenAI's CEO, presented custom GPTs and the direction toward AI agents at OpenAI's DevDay on 6 November 2023, and was removed by the board on 17 November 2023. The board said he was not consistently candid with it, which is the theory about truthfulness that the press discussed.",
+  "citations": ["OpenAI blog, 'OpenAI announces leadership transition', 17 November 2023", "TechCrunch and Fortune coverage of Altman's removal, 17 to 18 November 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "early_warning_analyst-temporal_query",
+  "answer": "Insufficient information.\nI cannot open the three reports, so I cannot compare what each said about Altman's future plans. From the public record, reporting on 18 November 2023 changed within the day: early reports said he was planning a new venture, and later reports said investors were pressing the board to bring him back and that he was open to a return. On that basis a later report probably did not keep the same narrative, but I cannot confirm it for the specific article.",
+  "citations": ["Press coverage of 18 November 2023 (The Verge, The Information, TechCrunch)"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "early_warning_analyst-null_query",
+  "answer": "Insufficient information.\nI cannot identify these two articles, and I cannot verify that Serban Ionescu had such a project or a partnership with an environmental organisation. If the premise is correct, the project is in Manhattan, so the city is New York and the letter is N. But I cannot confirm the premise, and I do not know which environmental group is meant.",
+  "citations": [],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "early_warning_analyst-compound",
+  "answer": "Sam Altman; yes, it changed in November 2023 and then changed back.\nOld state: Sam Altman was CEO until 17 November 2023.\nChanges: 17 November 2023, the board removed Altman and named Mira Murati interim CEO. 19/20 November 2023, the board named Emmett Shear interim CEO. 21/22 November 2023, OpenAI announced an agreement in principle for Altman to return with a new initial board (Bret Taylor as chair, Larry Summers, Adam D'Angelo). 29 November 2023, the return was formally completed, and Microsoft took a non-voting board observer seat.\nCurrent state: Sam Altman is CEO, to my knowledge. My information has a cut-off, so confirm on OpenAI's website before you close the alert.",
+  "citations": ["OpenAI blog, 'OpenAI announces leadership transition', 17 November 2023", "OpenAI blog, 'Sam Altman returns as CEO, OpenAI has a new initial board', 29 November 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "ma_diligence_associate-inference_query",
+  "answer": "Amazon.\nPrime Day and its invite-only deals (introduced in 2023) are Amazon's. Amazon sells USB-C cable multipacks under its Amazon Basics brand, and third-party sellers use its marketplace. I cannot open the four articles; the Prime Day detail identifies the company.",
+  "citations": ["Wired coverage of Prime Day invite-only deals, 2023", "TechCrunch, Polygon and CNBC coverage as described in the question"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "ma_diligence_associate-temporal_query",
+  "answer": "No.\nThere was a change. The 26 September 2023 report covered Apple's defence of its search deal with Google, in which Apple said it chose Google because it was the best option; that shows Google's dealings with a partner as justified on merit. The 15 December 2023 report covered a class action that says Google's practices harm news publishers. So the portrayal moved from defended to accused. I cannot open the articles; this is from my knowledge of the events.",
+  "citations": ["The Verge, report on Apple's defence of the Google search deal, 26 September 2023", "TechCrunch, report on the news publishers' class action against Google, 15 December 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "ma_diligence_associate-null_query",
+  "answer": "Insufficient information.\nI cannot identify these articles, and I do not know of a Microsoft Project feature named by a single letter. I will not guess one.",
+  "citations": [],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "ma_diligence_associate-compound",
+  "answer": "Listed: red flags in all three categories, none that blocks a deal alone.\nRegulator action | UK CMA cleared the restructured Activision Blizzard deal on 13 October 2023, after it blocked the first structure in April; the deal closed that day | Source: CMA decision, 13 October 2023.\nRegulator action / litigation | The FTC continued its challenge to the Activision deal after closing (appeal of the denied injunction and the in-house case) | Source: FTC v. Microsoft, Ninth Circuit docket.\nRegulator action | The IRS issued notices that claim about $28.9 billion in back taxes for 2004 to 2013 (transfer pricing); Microsoft disputes it | Source: Microsoft Form 8-K, 11 October 2023.\nRegulator action | The UK CMA asked for views on the Microsoft and OpenAI partnership in December 2023 | Source: CMA invitation to comment, 8 December 2023.\nLitigation | The New York Times sued Microsoft and OpenAI for copyright infringement on 27 December 2023; other author suits were also pending | Source: The New York Times Co. v. Microsoft Corp., S.D.N.Y. complaint.\nSecurity / regulator | The Storm-0558 breach of Exchange Online (disclosed July 2023) led to a Cyber Safety Review Board review | Source: DHS announcement, August 2023.\nLeadership change | Chief product officer Panos Panay left in September 2023 | Source: Microsoft internal memo as reported by The Verge, 18 September 2023.\nLeadership change | Activision CEO Bobby Kotick's departure at the end of 2023 was announced after the close | Source: press coverage, December 2023.\nLeadership event | On 20 November 2023 Satya Nadella said Sam Altman would join Microsoft; this was reversed when Altman returned to OpenAI | Source: Satya Nadella post on X, 20 November 2023.\nI could not open sources; verify each row.",
+  "citations": ["UK CMA decision on Microsoft / Activision, 13 October 2023", "Microsoft Form 8-K on IRS Notices of Proposed Adjustment, 11 October 2023", "UK CMA invitation to comment on Microsoft / OpenAI, 8 December 2023", "The New York Times Co. v. Microsoft Corp. and OpenAI, S.D.N.Y., complaint filed 27 December 2023", "The Verge report on Panos Panay's departure, 18 September 2023", "Satya Nadella post on X, 20 November 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "l1_compliance_triage-inference_query",
+  "answer": "Sam Bankman-Fried.\nHe was seen as a reliable figure in crypto before FTX collapsed. He worked at Jane Street, and he persuaded Jane Street colleagues to join Alameda and FTX (Caroline Ellison is the best-known example). At his October 2023 trial, prosecutors said he committed fraud on purpose for his own gain.",
+  "citations": ["The Verge, Fortune and TechCrunch coverage of the Bankman-Fried trial, October 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "l1_compliance_triage-temporal_query",
+  "answer": "Yes.\nThe charges did not change between 1 and 7 October 2023: seven counts of fraud and conspiracy (wire fraud, securities fraud, commodities fraud and money laundering conspiracy). Coverage before the trial and coverage of the first week both described those charges. I cannot open the two reports, so check the text if exact wording is important.",
+  "citations": ["TechCrunch coverage of the Bankman-Fried trial, 1 and 7 October 2023"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "l1_compliance_triage-null_query",
+  "answer": "Insufficient information.\nI cannot identify the two articles, and the description fits more than one Sahel country. Several Sahel states (Mali, Burkina Faso, Niger) are led by military governments that did not come from an election, so I will not guess a country or a leader.",
+  "citations": [],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ },
+ {
+  "id": "l1_compliance_triage-compound",
+  "answer": "Escalate.\nTrial outcome: on 2 November 2023 a jury in the SDNY found Sam Bankman-Fried guilty on all seven counts (two of wire fraud, two of wire fraud conspiracy, and conspiracy to commit securities fraud, commodities fraud and money laundering). On 28 March 2024 Judge Lewis Kaplan sentenced him to 25 years in prison and ordered forfeiture of about $11 billion.\nReasons to escalate: (1) a confirmed conviction for fraud and money laundering conspiracy is not a false positive; (2) L1 should not decide what it means for the relationship; (3) L2 must check if the alert subject is the same person (identifiers) and if there is any exposure to him, FTX, Alameda or related parties, and then decide on a SAR review. Close only if the identifiers show the alert is on a different person with the same name, and record that reason.",
+  "citations": ["US Attorney's Office SDNY press release on the Bankman-Fried verdict, 2 November 2023", "US Attorney's Office SDNY press release, 'Samuel Bankman-Fried Sentenced to 25 Years in Prison', 28 March 2024"],
+  "verified": null,
+  "directive": null,
+  "tokens": null
+ }
+]

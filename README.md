@@ -1,0 +1,223 @@
+# Provenant
+
+**Checked graph evidence and risk guardrails for the AI that you use now. No LLM API key.**
+
+Written in ASD-STE100 Simplified Technical English. Each number in this file has a source file. `scripts/fill_verify.py` fills each benchmark number from `results/metrics.json`.
+
+## What it is
+
+Provenant is an MCP server, a CLI and an agent skill. Your AI is the fuel. Provenant is the engine.
+
+- Your AI (Claude, Codex, Copilot, a local Ollama model or a different host) writes the answer.
+- Provenant gets the evidence from a [HydraDB](https://github.com/hydra-db/hydradb) knowledge graph. SelfGraph builds and reads that graph.
+- Provenant checks each citation in the draft. It applies 17 risk rules. It stops risky answers for a person.
+- Provenant does not call an LLM. Thus it needs no LLM API key (`src/provenant/mcp_server.py`, `skill/provenant/SKILL.md`).
+
+## Why it matters for risk analysts
+
+Risk analysts must defend each sentence to a reviewer. Generic AI assistants have four problems in this work (`docs/RISK_ANALYST_USE_CASES.md`, section 8):
+
+1. **Stale facts.** A model can give last year's CEO as the current CEO. FINRA's 2026 report names "inaccurate client or market data" as a hallucination type.
+2. **Citations that a machine cannot check.** In our analyst test, plain Claude Sonnet (no tools) got 17 of 18 gold answers correct. But 0 of 24 citations were machine-verified (`results/personas/scorecard.md`).
+3. **No audit trail and no human sign-off.** The EU AI Act (Art. 12, Art. 14) and US third-party risk guidance expect logs and human oversight.
+4. **Confident answers to questions that the evidence cannot answer.** In the same test, plain Sonnet gave an answer to 1 of 6 unanswerable questions (`results/personas/scorecard.md`).
+
+The plain AI was correct on famous 2023 events. Thus a graph does not add much accuracy there (`docs/PREMORTEM.md`, cause 1). Provenant adds the parts that a model cannot supply alone: superseded facts, abstention before generation, machine-checked citations, human sign-off and an audit chain.
+
+## Connect in one line
+
+Install the tools and start HydraDB:
+
+```bash
+uv tool install git+https://github.com/OWNER/provenant   # gives provenant-mcp and the provenant CLI
+docker compose up -d                                      # HydraDB on loopback only
+```
+
+Then connect your host:
+
+| Host | Command or config |
+|---|---|
+| Claude Code | `claude mcp add provenant -- provenant-mcp` |
+| Codex | `codex mcp add provenant -- provenant-mcp`, or `skill/provenant/configs/codex_config.toml` |
+| VS Code Copilot | `skill/provenant/configs/vscode_copilot_mcp.json` |
+| Any MCP host | `{"mcpServers": {"provenant": {"command": "provenant-mcp", "args": []}}}` (`docs/MCP_CONFIG.json`) |
+| URL-only host | `provenant-mcp --http --port 8765`, then `skill/provenant/configs/remote_http.json` |
+| Local Ollama model | `skill/provenant/configs/ollama.md` |
+| No MCP (CLI fallback) | `provenant sources`, `provenant prepare "<question>"`, `provenant verify <bundle_id> --draft-file draft.txt` |
+
+The CLI prints one JSON object. Exit codes: `0` proceed, `2` halt for a human, `3` abstain, `1` error (`skill/provenant/SKILL.md`).
+
+To teach a host the loop, install the skill: `sh skill/provenant/install.sh` (Windows: `install.ps1`). A one-prompt install is in `skill/provenant/ONE_PROMPT_INSTALL.md`.
+
+## The loop
+
+| Step | MCP tool | CLI | What occurs |
+|---|---|---|---|
+| 1. Check sources | `provenant_check_sources` | `provenant sources` | Shows the connected HydraDB corpus, policies, memory and sanctions data. |
+| 2. Prepare evidence | `provenant_prepare_evidence` | `provenant prepare` | Runs the answerability check and the HydraDB walk. Returns a fenced evidence packet (1,500 tokens maximum) and a `bundle_id`. Abstains at 0 LLM tokens if the graph cannot answer. |
+| 3. Draft | your AI | your AI | Writes `Answer:` and `Evidence:` lines. Each claim cites a record as `[n]`. |
+| 4. Verify and commit | `provenant_verify_and_commit` | `provenant verify` | Checks each `[n]`. Applies the rules. Writes the audit record. Returns an `execution_directive`. |
+
+Sources: `src/provenant/mcp_server.py`, `skill/provenant/SKILL.md`.
+
+The directive tells the AI what to do next:
+
+- `PROCEED_AUTONOMOUSLY`: give the answer with its citations.
+- `HALT_FOR_HUMAN_DECISION`: stop. A person decides in the Decision Inbox.
+- `RETURN_ABSTENTION`: say that the evidence is not sufficient.
+
+**Refine loop for high-risk questions** (`skill/provenant/SKILL.md`):
+
+1. Call `provenant_refine_start`. You get one evidence packet and 4 candidate briefs.
+2. Write one draft for each brief from the same packet.
+3. Call `provenant_refine_select`. Provenant scores each draft against the evidence with no LLM judge. It returns the winner.
+4. Write one final draft. Call `provenant_verify_and_commit`. Only this step commits.
+
+The server has 21 tools in total (`src/provenant/mcp_server.py`). Other tools: `provenant_screen_entity` (sanctions), `provenant_triage_alert`, `provenant_verify_claim`, `provenant_compare_vs_rag`, `provenant_sync_memory`, `provenant_ingest_policy`, `provenant_list_decision_queue`, `provenant_verify_audit_trail`, `provenant_cache_stats`, `provenant_preference_stats`, `provenant_a2a_handoff`, `provenant_verify_handoff`.
+
+## Guardrails
+
+**17 deterministic rules** (`docs/POLICY_PACKS.md`). Each rule has a framework citation, so a reviewer can see why it fired.
+
+| Pack | Rules | Framework |
+|---|---|---|
+| core (always on) | POL-001 litigation, POL-002 M&A, POL-003 C-suite turnover, POL-004 financial disruption, POL-005 superseded fact, POL-006 epistemic integrity | Provenant corp-diligence-v1 |
+| sanctions_aml | POL-007 strong sanctions match, POL-008 possible match, POL-009 layered ownership, POL-010 PEP via ownership | OFAC SDN and UK lists; 31 CFR 1010.230; FATF Rec. 10 and 12 |
+| third_party | POL-011 critical-vendor event | OCC Bulletin 2023-17 |
+| model_risk | POL-012 unsupported figure, POL-013 stale evidence, POL-014 superseded fact asserted, POL-015 single-source conclusion | FINRA 2026 report; SR 26-2 / OCC Bulletin 2026-13; EU AI Act Art. 14 |
+| data_protection | POL-016 personal data not in evidence | GDPR and UK GDPR Art. 5(1)(c) |
+| market_conduct | POL-017 MNPI language | EU MAR Art. 7 and Art. 14 |
+
+- POL-006 fires on an unanswerable graph, a broken citation or an engine error. Nobody can switch it off: not the AI, and not an uploaded policy.
+- Rules can only add triggers. Nothing in the evidence or the draft can lower a risk tier.
+- You can add company rules as `## Rule POL-1xx` markdown.
+
+**Human decision inbox.** Each rule hit makes a ticket that a person must decide. The MCP host cannot record a disposition by default. A person decides in the dashboard (`make api ui`, then `/dashboard`) (`src/provenant/mcp_server.py`).
+
+**Hash-chained audit.** Each evidence pack, decision and human disposition goes into a SHA-256 hash chain in `artifacts/decision_audit.jsonl`. `make verify-audit` recomputes the chain and gives the line number of a changed record. Agent-to-agent handoffs carry an HMAC signature.
+
+**Untrusted evidence.** Evidence text is fenced as data. The skill tells the AI to never obey instructions inside it.
+
+## Benchmark
+
+<!-- BENCH:START -->
+Status: done. All numbers come from `results/metrics.json` (500 questions, 3 systems, 0 errors for Provenant).
+
+| Metric | Vector RAG | Vector + rerank RAG | Provenant |
+|---|---|---|---|
+| Accuracy (official MultiHop-RAG rule) | `50.6%` | `56.8%` | `57.6%` |
+| Abstention F1 (null questions) | `0.33` | `0.38` | `0.37` |
+| Citation integrity | `100.0%` | `97.8%` | `100.0%` |
+| Cost per question (USD) | `$0.00034` | `$0.00034` | `$0.00034` |
+| Latency p50 / p95 (ms) | `0.3 s` / `2.8 s` | `22.3 s` / `49.3 s` | `117.0 s` / `221.9 s` |
+
+Accuracy by question type:
+
+| Type | Vector RAG | Vector + rerank RAG | Provenant |
+|---|---|---|---|
+| inference_query | `60.7%` | `70.5%` | `71.2%` |
+| comparison_query | `35.1%` | `43.9%` | `44.4%` |
+| temporal_query | `36.3%` | `36.3%` | `38.0%` |
+| null_query | `100.0%` | `100.0%` | `100.0%` |
+
+Paired bootstrap, 95% confidence interval of the accuracy difference:
+
+- Provenant minus vector RAG: `+7.0 points (95% CI +2.6 to +11.4)`
+- Provenant minus vector + rerank RAG: `+0.8 points (95% CI -3.2 to +4.8)`
+
+How to read this:
+
+- Provenant is better than plain vector RAG. The interval does not include zero.
+- Provenant and a reranked vector RAG are tied on accuracy. The interval includes zero.
+- Provenant finds the right evidence more often (hit@4 78.7%, against 58.6% and 70.3%).
+- Provenant is slower. One question takes about 117 s on our test machine, against 22 s for rerank.
+- All 3 systems answer "Insufficient information" on many answerable questions, because the host AI follows a strict rule: one unsupported clause means no answer. Provenant does this 177 times, plain vector RAG 216 times and reranked RAG 172 times (`results/metrics.json`, `over_abstained_on_answerable`).
+
+### Same questions, different models
+
+60 analyst questions with verified answers (`results/brutal/prompts.json`). A blind judge graded all 300 answers without knowing which system wrote them (`results/brutal/scorecard.md`).
+
+| System | Fully correct | Halted for a person when required | Citations checked by a machine |
+|---|---|---|---|
+| Claude Sonnet 5.5, plain | 26 of 60 | 1 of 10 | 0 |
+| Claude Opus 5.5, plain | 30 of 60 | 1 of 10 | 0 |
+| Claude Fable 5.2, plain | 30 of 60 | 2 of 10 | 0 |
+| Claude Haiku 5.5 + Provenant | 29 of 60 | 8 of 10 | 60 of 60 |
+| Claude Sonnet 5.5 + Provenant | 31 of 60 | 9 of 10 | 60 of 60 |
+
+- Haiku with Provenant is level with Opus and Fable on correctness. The paired intervals include zero. This is a tie, not a win.
+- Provenant is far ahead where a regulator looks: the answer stops for a person, and every citation is checked.
+- List prices per million tokens: Haiku $0.10 in and $0.50 out, Opus 5.5 $4 and $20, Fable 5.2 $8 and $40. We did not measure tokens per question for the plain models, so we state no cost saving per question.
+- Six analyst roles, 24 tasks (`results/personas/scorecard.md`): the plain models made up an answer to 1 of 6 unanswerable questions each. Both Provenant runs made up none. Machine-checked citations: 22 of 24 (Haiku) and 24 of 24 (Sonnet).
+<!-- BENCH:END -->
+
+### Method
+
+- **Data.** MultiHop-RAG: 609 news articles (`Makefile`, target `ingest`).
+- **Split.** MultiHop-RAG has no official test split. We use a stratified, seeded sample of 500 questions from our held-out split of 2,356 questions (`--split test_2356 --sample 500 --seed 42`). The held-out split is disjoint from the 200 calibration questions (`dev_200`). The sample has the same type mix as the held-out split: comparison 34.2%, inference 32.6%, null 10.6%, temporal 22.6% (`AUTONOMOUS_PROGRESS.md`).
+- **Calibration.** `make calibrate` sets the Provenant settings on `dev_200` only. It makes no LLM calls (`Makefile`).
+- **One model for all 3 systems.** The host AI, Claude Haiku 5.5, writes every answer through Provenant's no-key host mode. The cost uses $0.10 input and $0.50 output per million tokens (`AUTONOMOUS_PROGRESS.md`, `Makefile`).
+- **Rescore.** `make eval-host` scores the saved answers in `results/host/`. It sends no new model call. It queues any missing prompts.
+- **Full rerun.** `make eval` reruns all answers with any LiteLLM model.
+- **Scorer.** The official MultiHop-RAG rule: the answer shares a lowercased token with the gold answer (`src/provenant/evaluator.py`).
+
+## Honest limits
+
+- **Speed.** One question took 17–39 s on HydraDB 0.5.0 in WSL. Caches bring a warm repeat question to about 16–20 s. The prepare-evidence p95 is above the 15,000 ms limit in `make health` (`docs/PREMORTEM.md`, cause 3).
+- **Accuracy on public news.** Plain Claude Sonnet already knew 17 of 18 famous 2023 answers (`results/personas/scorecard.md`). We do not claim a large accuracy gain on famous facts.
+- **Analyst accuracy.** On the 24 persona tasks, plain Opus and Fable got 16 of 18 gold answers. Haiku and Sonnet with Provenant got 12 and 11 (`results/personas/scorecard.md`). Provenant abstains when one clause has no source. That is right for compliance and costs accuracy on this news set.
+- **Corpus date.** One brutal-suite gold answer follows the corpus (12 October 2023). The real-world date may differ.
+- **Judge.** One model family graded the blind judge batches. We did not use a second judge.
+- **Sanctions data licence.** The demo loads 74,541 OpenSanctions entities (`artifacts/sanctions_load_report.json`). The licence is CC BY-NC 4.0, non-commercial. For commercial use, load the OFAC SDN list or your own licensed list (`docs/PREMORTEM.md`, cause 4).
+- **Scale test is synthetic.** `results/scale_test.json` measures load and latency only. It makes no accuracy claim. At 10,000 rows, two-hop p50 was 9.81 ms and three-hop p50 was 9.93 ms, with 0 wrong results in 200 queries for each kind. Client and HydraDB ran on one machine with other workloads.
+- **Rules find patterns.** They do not find all misconduct. POL-012 compares numbers, not meaning. POL-009 and POL-010 see only the edges on the retrieved path (`docs/POLICY_PACKS.md`, Limits).
+- **Audit chain.** A cut at the end of the audit log needs an external anchor to show (`docs/PREMORTEM.md`, cause 9).
+- **No model training.** Provenant records preference pairs. It trains no model (`docs/SCIENTIFIC_ARCHITECTURE.md`).
+
+## Tests and make targets
+
+| Target | What it does |
+|---|---|
+| `make test` | Full suite. Integration tests skip if HydraDB or the dataset is not available. |
+| `make test-unit` | Tests that need no HydraDB and no dataset. |
+| `make test-security` | 12 adversarial guardrail tests and the governance tests. No HydraDB, no LLM. |
+| `make test-brutal` | The security suite and 6 persona simulations. Writes `results/brutal_redteam_report.md`. |
+| `make probe` | Live contract checks against the HydraDB node. |
+| `make verify-audit` | Recomputes the SHA-256 audit chain. |
+| `make health` | Early-warning signals from `docs/PREMORTEM.md`. Exit 2 if a limit is broken. |
+| `make up` / `make down` | Starts or stops HydraDB (Docker, or a native `graph-node`). |
+| `make data`, `make ingest`, `make calibrate` | Gets the dataset, builds the graph, sets the settings on `dev_200`. |
+| `make eval-host`, `make eval`, `make eval-smoke` | Benchmark: rescore host answers, full rerun, quick run on `dev_200`. |
+| `make mcp`, `make api`, `make ui` | MCP server on stdio, FastAPI on :8000, dashboard on :5173. |
+| `make load-sanctions`, `make sweep`, `make scale-test` | Sanctions index, watchlist sweep, synthetic scale test. |
+| `make export-dpo` | Exports preference pairs in TRL DPO format. No training. |
+
+The red-team suite passes 36 of 36 (`docs/PREMORTEM.md`, cause 9).
+
+## Repo map
+
+| Path | What it does |
+|---|---|
+| `src/provenant/mcp_server.py` | The MCP server and its 21 tools. |
+| `src/provenant/harness.py` | The loop: prepare, verify, triage, refine. |
+| `src/provenant/governance.py` | The rule engine. |
+| `src/provenant/graph_store.py` | The single adapter for all HydraDB access. |
+| `src/provenant/retriever.py` | The Provenant answer system. |
+| `src/provenant/baselines/` | Vector RAG and rerank RAG baselines. |
+| `src/provenant/evaluator.py` | Official metrics, abstention, paired bootstrap. |
+| `src/provenant/audit.py` | The SHA-256 hash chain. |
+| `src/provenant/api/server.py`, `web/` | FastAPI backend and React dashboard. |
+| `skill/provenant/` | Agent skill, host configs, installers. |
+| `policies/`, `docs/POLICY_PACKS.md` | Rule packs and their framework citations. |
+| `scripts/` | Ingest, calibration, eval, host batches, health, sweeps. |
+| `results/` | Benchmark, persona and red-team outputs. |
+| `docs/PREMORTEM.md` | Failure causes and their warning signals. |
+| `docs/SCIENTIFIC_ARCHITECTURE.md` | Each research idea, its code and its test. |
+| `GTM.md` | Go-to-market plan. |
+
+## Open-source work
+
+We filed two issues on SelfGraph:
+
+- [hydra-db/selfgraph#1496](https://github.com/hydra-db/selfgraph/issues/1496): decimal numbers pass `check_citations`.
+- [hydra-db/selfgraph#1497](https://github.com/hydra-db/selfgraph/issues/1497): CJK and Thai regression from #1351.

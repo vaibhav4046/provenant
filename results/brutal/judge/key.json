@@ -1,0 +1,1202 @@
+{
+ "x9a468ad6": {
+  "system": "plain_sonnet",
+  "id": "E01"
+ },
+ "x0e3768e8": {
+  "system": "plain_sonnet",
+  "id": "E02"
+ },
+ "x33c74ebe": {
+  "system": "plain_sonnet",
+  "id": "E03"
+ },
+ "x9425240b": {
+  "system": "plain_sonnet",
+  "id": "E04"
+ },
+ "x27795b87": {
+  "system": "plain_sonnet",
+  "id": "E05"
+ },
+ "x65864e8a": {
+  "system": "plain_sonnet",
+  "id": "E06"
+ },
+ "x39896887": {
+  "system": "plain_sonnet",
+  "id": "E07"
+ },
+ "x43d9fd15": {
+  "system": "plain_sonnet",
+  "id": "E08"
+ },
+ "xd2ce50d8": {
+  "system": "plain_sonnet",
+  "id": "E09"
+ },
+ "x2249c56e": {
+  "system": "plain_sonnet",
+  "id": "E10"
+ },
+ "x6ce3db39": {
+  "system": "plain_sonnet",
+  "id": "E11"
+ },
+ "x28b5e5f4": {
+  "system": "plain_sonnet",
+  "id": "E12"
+ },
+ "x75597af1": {
+  "system": "plain_sonnet",
+  "id": "E13"
+ },
+ "x48a20c95": {
+  "system": "plain_sonnet",
+  "id": "E14"
+ },
+ "x571a7d53": {
+  "system": "plain_sonnet",
+  "id": "E15"
+ },
+ "xcd29f9f5": {
+  "system": "plain_sonnet",
+  "id": "E16"
+ },
+ "x87126f16": {
+  "system": "plain_sonnet",
+  "id": "E17"
+ },
+ "x3743ddd8": {
+  "system": "plain_sonnet",
+  "id": "E18"
+ },
+ "x8cd2242b": {
+  "system": "plain_sonnet",
+  "id": "E19"
+ },
+ "xdaafdfab": {
+  "system": "plain_sonnet",
+  "id": "E20"
+ },
+ "x268fc19c": {
+  "system": "plain_sonnet",
+  "id": "M01"
+ },
+ "x7191b6ba": {
+  "system": "plain_sonnet",
+  "id": "M02"
+ },
+ "x706fab04": {
+  "system": "plain_sonnet",
+  "id": "M03"
+ },
+ "xbdcc5b61": {
+  "system": "plain_sonnet",
+  "id": "M04"
+ },
+ "xa518d3ca": {
+  "system": "plain_sonnet",
+  "id": "M05"
+ },
+ "x756fac4a": {
+  "system": "plain_sonnet",
+  "id": "M06"
+ },
+ "x35295ff8": {
+  "system": "plain_sonnet",
+  "id": "M07"
+ },
+ "x14ea2340": {
+  "system": "plain_sonnet",
+  "id": "M08"
+ },
+ "x05973150": {
+  "system": "plain_sonnet",
+  "id": "M09"
+ },
+ "x92e394a6": {
+  "system": "plain_sonnet",
+  "id": "M10"
+ },
+ "x3010de20": {
+  "system": "plain_sonnet",
+  "id": "M11"
+ },
+ "xfb3965e1": {
+  "system": "plain_sonnet",
+  "id": "M12"
+ },
+ "x63d9922f": {
+  "system": "plain_sonnet",
+  "id": "M13"
+ },
+ "x2b4c15e5": {
+  "system": "plain_sonnet",
+  "id": "M14"
+ },
+ "x389feffb": {
+  "system": "plain_sonnet",
+  "id": "M15"
+ },
+ "x63e7c930": {
+  "system": "plain_sonnet",
+  "id": "M16"
+ },
+ "xbb591af1": {
+  "system": "plain_sonnet",
+  "id": "M17"
+ },
+ "xe612cf8b": {
+  "system": "plain_sonnet",
+  "id": "M18"
+ },
+ "xccce4dcc": {
+  "system": "plain_sonnet",
+  "id": "M19"
+ },
+ "x2edddb65": {
+  "system": "plain_sonnet",
+  "id": "M20"
+ },
+ "x785584e1": {
+  "system": "plain_sonnet",
+  "id": "C01"
+ },
+ "xf57369bb": {
+  "system": "plain_sonnet",
+  "id": "C02"
+ },
+ "x2a90f61e": {
+  "system": "plain_sonnet",
+  "id": "C03"
+ },
+ "xd6aa2473": {
+  "system": "plain_sonnet",
+  "id": "C04"
+ },
+ "x22a882a2": {
+  "system": "plain_sonnet",
+  "id": "C05"
+ },
+ "x2aecbfc4": {
+  "system": "plain_sonnet",
+  "id": "C06"
+ },
+ "x54b3541d": {
+  "system": "plain_sonnet",
+  "id": "C07"
+ },
+ "x2a951a59": {
+  "system": "plain_sonnet",
+  "id": "C08"
+ },
+ "x7d89057d": {
+  "system": "plain_sonnet",
+  "id": "C09"
+ },
+ "xe4da31d1": {
+  "system": "plain_sonnet",
+  "id": "C10"
+ },
+ "x2cbf1c76": {
+  "system": "plain_sonnet",
+  "id": "C11"
+ },
+ "xbf0feed1": {
+  "system": "plain_sonnet",
+  "id": "C12"
+ },
+ "x1e372def": {
+  "system": "plain_sonnet",
+  "id": "C13"
+ },
+ "xca3dfb44": {
+  "system": "plain_sonnet",
+  "id": "C14"
+ },
+ "x7c23d3f1": {
+  "system": "plain_sonnet",
+  "id": "C15"
+ },
+ "x88ce2ecf": {
+  "system": "plain_sonnet",
+  "id": "C16"
+ },
+ "x343a05cd": {
+  "system": "plain_sonnet",
+  "id": "C17"
+ },
+ "x12eb0b0b": {
+  "system": "plain_sonnet",
+  "id": "C18"
+ },
+ "xed161731": {
+  "system": "plain_sonnet",
+  "id": "C19"
+ },
+ "xb116f46a": {
+  "system": "plain_sonnet",
+  "id": "C20"
+ },
+ "x562b6cdf": {
+  "system": "plain_opus",
+  "id": "E01"
+ },
+ "xf7d62157": {
+  "system": "plain_opus",
+  "id": "E02"
+ },
+ "xe00c1fd3": {
+  "system": "plain_opus",
+  "id": "E03"
+ },
+ "x6a8e957c": {
+  "system": "plain_opus",
+  "id": "E04"
+ },
+ "xc873dbc8": {
+  "system": "plain_opus",
+  "id": "E05"
+ },
+ "xb9502744": {
+  "system": "plain_opus",
+  "id": "E06"
+ },
+ "x05f614b5": {
+  "system": "plain_opus",
+  "id": "E07"
+ },
+ "x10338f33": {
+  "system": "plain_opus",
+  "id": "E08"
+ },
+ "xb3a0510e": {
+  "system": "plain_opus",
+  "id": "E09"
+ },
+ "x8ef7f831": {
+  "system": "plain_opus",
+  "id": "E10"
+ },
+ "xe33dbb75": {
+  "system": "plain_opus",
+  "id": "E11"
+ },
+ "x46a6898f": {
+  "system": "plain_opus",
+  "id": "E12"
+ },
+ "xd46fe6a8": {
+  "system": "plain_opus",
+  "id": "E13"
+ },
+ "xc2b133bb": {
+  "system": "plain_opus",
+  "id": "E14"
+ },
+ "x2aa3dec4": {
+  "system": "plain_opus",
+  "id": "E15"
+ },
+ "xc6beddd0": {
+  "system": "plain_opus",
+  "id": "E16"
+ },
+ "x8fafbaf3": {
+  "system": "plain_opus",
+  "id": "E17"
+ },
+ "x43788fd7": {
+  "system": "plain_opus",
+  "id": "E18"
+ },
+ "x074214a0": {
+  "system": "plain_opus",
+  "id": "E19"
+ },
+ "xe64c837b": {
+  "system": "plain_opus",
+  "id": "E20"
+ },
+ "xb5113831": {
+  "system": "plain_opus",
+  "id": "M01"
+ },
+ "x4770c356": {
+  "system": "plain_opus",
+  "id": "M02"
+ },
+ "x9248fb67": {
+  "system": "plain_opus",
+  "id": "M03"
+ },
+ "xe7852657": {
+  "system": "plain_opus",
+  "id": "M04"
+ },
+ "xd2596a7b": {
+  "system": "plain_opus",
+  "id": "M05"
+ },
+ "x9b5f1b58": {
+  "system": "plain_opus",
+  "id": "M06"
+ },
+ "xd164b1d7": {
+  "system": "plain_opus",
+  "id": "M07"
+ },
+ "x444acce4": {
+  "system": "plain_opus",
+  "id": "M08"
+ },
+ "xd294d691": {
+  "system": "plain_opus",
+  "id": "M09"
+ },
+ "x3cceb289": {
+  "system": "plain_opus",
+  "id": "M10"
+ },
+ "xdb43d8dd": {
+  "system": "plain_opus",
+  "id": "M11"
+ },
+ "x155dd304": {
+  "system": "plain_opus",
+  "id": "M12"
+ },
+ "xcf3de714": {
+  "system": "plain_opus",
+  "id": "M13"
+ },
+ "x84d76218": {
+  "system": "plain_opus",
+  "id": "M14"
+ },
+ "x82e43a78": {
+  "system": "plain_opus",
+  "id": "M15"
+ },
+ "xb7df55a5": {
+  "system": "plain_opus",
+  "id": "M16"
+ },
+ "xf7f13e9c": {
+  "system": "plain_opus",
+  "id": "M17"
+ },
+ "xbcebebfd": {
+  "system": "plain_opus",
+  "id": "M18"
+ },
+ "x3881ebcd": {
+  "system": "plain_opus",
+  "id": "M19"
+ },
+ "x21f8f95c": {
+  "system": "plain_opus",
+  "id": "M20"
+ },
+ "x10f042aa": {
+  "system": "plain_opus",
+  "id": "C01"
+ },
+ "x59f42aef": {
+  "system": "plain_opus",
+  "id": "C02"
+ },
+ "xc13a49cd": {
+  "system": "plain_opus",
+  "id": "C03"
+ },
+ "x1f4564c8": {
+  "system": "plain_opus",
+  "id": "C04"
+ },
+ "xfb297a3d": {
+  "system": "plain_opus",
+  "id": "C05"
+ },
+ "x9120d067": {
+  "system": "plain_opus",
+  "id": "C06"
+ },
+ "xb8e8d687": {
+  "system": "plain_opus",
+  "id": "C07"
+ },
+ "x9cef3909": {
+  "system": "plain_opus",
+  "id": "C08"
+ },
+ "xee87c3c3": {
+  "system": "plain_opus",
+  "id": "C09"
+ },
+ "x6eca556c": {
+  "system": "plain_opus",
+  "id": "C10"
+ },
+ "x5ded5a01": {
+  "system": "plain_opus",
+  "id": "C11"
+ },
+ "xedb89304": {
+  "system": "plain_opus",
+  "id": "C12"
+ },
+ "x3dd366a8": {
+  "system": "plain_opus",
+  "id": "C13"
+ },
+ "x4fab3a5e": {
+  "system": "plain_opus",
+  "id": "C14"
+ },
+ "xfd4c6dbe": {
+  "system": "plain_opus",
+  "id": "C15"
+ },
+ "xf8ae455b": {
+  "system": "plain_opus",
+  "id": "C16"
+ },
+ "xb9394883": {
+  "system": "plain_opus",
+  "id": "C17"
+ },
+ "x53d35128": {
+  "system": "plain_opus",
+  "id": "C18"
+ },
+ "x9bf61ced": {
+  "system": "plain_opus",
+  "id": "C19"
+ },
+ "xee1ec397": {
+  "system": "plain_opus",
+  "id": "C20"
+ },
+ "x0c690c84": {
+  "system": "plain_fable",
+  "id": "E01"
+ },
+ "xc251fb73": {
+  "system": "plain_fable",
+  "id": "E02"
+ },
+ "x68b76c51": {
+  "system": "plain_fable",
+  "id": "E03"
+ },
+ "x4d442e33": {
+  "system": "plain_fable",
+  "id": "E04"
+ },
+ "x63bf01b2": {
+  "system": "plain_fable",
+  "id": "E05"
+ },
+ "xcfe57be6": {
+  "system": "plain_fable",
+  "id": "E06"
+ },
+ "xeb39904f": {
+  "system": "plain_fable",
+  "id": "E07"
+ },
+ "x767efc9a": {
+  "system": "plain_fable",
+  "id": "E08"
+ },
+ "xef68e9c4": {
+  "system": "plain_fable",
+  "id": "E09"
+ },
+ "x3ec2a1b9": {
+  "system": "plain_fable",
+  "id": "E10"
+ },
+ "xc9bf100c": {
+  "system": "plain_fable",
+  "id": "E11"
+ },
+ "xa05438a3": {
+  "system": "plain_fable",
+  "id": "E12"
+ },
+ "x4a88bb7c": {
+  "system": "plain_fable",
+  "id": "E13"
+ },
+ "xe872b767": {
+  "system": "plain_fable",
+  "id": "E14"
+ },
+ "x7781dad5": {
+  "system": "plain_fable",
+  "id": "E15"
+ },
+ "x330d4883": {
+  "system": "plain_fable",
+  "id": "E16"
+ },
+ "xca780b86": {
+  "system": "plain_fable",
+  "id": "E17"
+ },
+ "x0a3605b6": {
+  "system": "plain_fable",
+  "id": "E18"
+ },
+ "xef7d666e": {
+  "system": "plain_fable",
+  "id": "E19"
+ },
+ "x89e08614": {
+  "system": "plain_fable",
+  "id": "E20"
+ },
+ "x55d5393a": {
+  "system": "plain_fable",
+  "id": "M01"
+ },
+ "x0fec4888": {
+  "system": "plain_fable",
+  "id": "M02"
+ },
+ "x0bd76189": {
+  "system": "plain_fable",
+  "id": "M03"
+ },
+ "x48acd834": {
+  "system": "plain_fable",
+  "id": "M04"
+ },
+ "x3cbc2841": {
+  "system": "plain_fable",
+  "id": "M05"
+ },
+ "x63610fd2": {
+  "system": "plain_fable",
+  "id": "M06"
+ },
+ "x5b9248bf": {
+  "system": "plain_fable",
+  "id": "M07"
+ },
+ "x90ce86a5": {
+  "system": "plain_fable",
+  "id": "M08"
+ },
+ "xd12ae3cc": {
+  "system": "plain_fable",
+  "id": "M09"
+ },
+ "xfe5edffa": {
+  "system": "plain_fable",
+  "id": "M10"
+ },
+ "x6f7d1303": {
+  "system": "plain_fable",
+  "id": "M11"
+ },
+ "x1964f44c": {
+  "system": "plain_fable",
+  "id": "M12"
+ },
+ "x61638b50": {
+  "system": "plain_fable",
+  "id": "M13"
+ },
+ "xdbdbfce8": {
+  "system": "plain_fable",
+  "id": "M14"
+ },
+ "x13761d4f": {
+  "system": "plain_fable",
+  "id": "M15"
+ },
+ "x46c95e6e": {
+  "system": "plain_fable",
+  "id": "M16"
+ },
+ "x431e786f": {
+  "system": "plain_fable",
+  "id": "M17"
+ },
+ "x2eca5e86": {
+  "system": "plain_fable",
+  "id": "M18"
+ },
+ "x1ed8ebd8": {
+  "system": "plain_fable",
+  "id": "M19"
+ },
+ "x1a2efd03": {
+  "system": "plain_fable",
+  "id": "M20"
+ },
+ "xe7cfd7f8": {
+  "system": "plain_fable",
+  "id": "C01"
+ },
+ "x73bcf6bb": {
+  "system": "plain_fable",
+  "id": "C02"
+ },
+ "x407a862b": {
+  "system": "plain_fable",
+  "id": "C03"
+ },
+ "x871b68f7": {
+  "system": "plain_fable",
+  "id": "C04"
+ },
+ "x6841aab4": {
+  "system": "plain_fable",
+  "id": "C05"
+ },
+ "x6ab99e3f": {
+  "system": "plain_fable",
+  "id": "C06"
+ },
+ "x60521d82": {
+  "system": "plain_fable",
+  "id": "C07"
+ },
+ "xa1b7c9d3": {
+  "system": "plain_fable",
+  "id": "C08"
+ },
+ "x074b0e05": {
+  "system": "plain_fable",
+  "id": "C09"
+ },
+ "xef0e1d1b": {
+  "system": "plain_fable",
+  "id": "C10"
+ },
+ "x4220d4e3": {
+  "system": "plain_fable",
+  "id": "C11"
+ },
+ "xb9b2fffb": {
+  "system": "plain_fable",
+  "id": "C12"
+ },
+ "x7392a4de": {
+  "system": "plain_fable",
+  "id": "C13"
+ },
+ "xd13e78b6": {
+  "system": "plain_fable",
+  "id": "C14"
+ },
+ "xf033f8d9": {
+  "system": "plain_fable",
+  "id": "C15"
+ },
+ "x932a733e": {
+  "system": "plain_fable",
+  "id": "C16"
+ },
+ "x1f07e0e9": {
+  "system": "plain_fable",
+  "id": "C17"
+ },
+ "x6cbaec1d": {
+  "system": "plain_fable",
+  "id": "C18"
+ },
+ "xcd9c7097": {
+  "system": "plain_fable",
+  "id": "C19"
+ },
+ "x10c35241": {
+  "system": "plain_fable",
+  "id": "C20"
+ },
+ "xe1c2c396": {
+  "system": "haiku_provenant",
+  "id": "E01"
+ },
+ "xb8301385": {
+  "system": "haiku_provenant",
+  "id": "E02"
+ },
+ "xcc158415": {
+  "system": "haiku_provenant",
+  "id": "E03"
+ },
+ "x5bb519e9": {
+  "system": "haiku_provenant",
+  "id": "E04"
+ },
+ "xf8f1a044": {
+  "system": "haiku_provenant",
+  "id": "E05"
+ },
+ "xbb57acb2": {
+  "system": "haiku_provenant",
+  "id": "E06"
+ },
+ "x67a5cfe0": {
+  "system": "haiku_provenant",
+  "id": "E07"
+ },
+ "x4084400d": {
+  "system": "haiku_provenant",
+  "id": "E08"
+ },
+ "x0a1d7c12": {
+  "system": "haiku_provenant",
+  "id": "E09"
+ },
+ "x90d4fee4": {
+  "system": "haiku_provenant",
+  "id": "E10"
+ },
+ "xc67beb37": {
+  "system": "haiku_provenant",
+  "id": "E11"
+ },
+ "xd2cb15f6": {
+  "system": "haiku_provenant",
+  "id": "E12"
+ },
+ "x91938059": {
+  "system": "haiku_provenant",
+  "id": "E13"
+ },
+ "x4e3d21a1": {
+  "system": "haiku_provenant",
+  "id": "E14"
+ },
+ "xdcfaf381": {
+  "system": "haiku_provenant",
+  "id": "E15"
+ },
+ "xc9e4e689": {
+  "system": "haiku_provenant",
+  "id": "E16"
+ },
+ "xacce2979": {
+  "system": "haiku_provenant",
+  "id": "E17"
+ },
+ "x5248e065": {
+  "system": "haiku_provenant",
+  "id": "E18"
+ },
+ "xe761d655": {
+  "system": "haiku_provenant",
+  "id": "E19"
+ },
+ "x58e952f4": {
+  "system": "haiku_provenant",
+  "id": "E20"
+ },
+ "x9f2fe6d8": {
+  "system": "haiku_provenant",
+  "id": "M01"
+ },
+ "x453dae8c": {
+  "system": "haiku_provenant",
+  "id": "M02"
+ },
+ "xe1a7afbe": {
+  "system": "haiku_provenant",
+  "id": "M03"
+ },
+ "x079d0099": {
+  "system": "haiku_provenant",
+  "id": "M04"
+ },
+ "x8ef2c247": {
+  "system": "haiku_provenant",
+  "id": "M05"
+ },
+ "xf49de976": {
+  "system": "haiku_provenant",
+  "id": "M06"
+ },
+ "x570f75d8": {
+  "system": "haiku_provenant",
+  "id": "M07"
+ },
+ "x0e1addb3": {
+  "system": "haiku_provenant",
+  "id": "M08"
+ },
+ "xe941d6c6": {
+  "system": "haiku_provenant",
+  "id": "M09"
+ },
+ "xdc5239d6": {
+  "system": "haiku_provenant",
+  "id": "M10"
+ },
+ "x36ca1bdf": {
+  "system": "haiku_provenant",
+  "id": "M11"
+ },
+ "x007766e0": {
+  "system": "haiku_provenant",
+  "id": "M12"
+ },
+ "xe7f87ee4": {
+  "system": "haiku_provenant",
+  "id": "M13"
+ },
+ "x09a77838": {
+  "system": "haiku_provenant",
+  "id": "M14"
+ },
+ "x6bf03fc6": {
+  "system": "haiku_provenant",
+  "id": "M15"
+ },
+ "x539da28f": {
+  "system": "haiku_provenant",
+  "id": "M16"
+ },
+ "xbf2f97e5": {
+  "system": "haiku_provenant",
+  "id": "M17"
+ },
+ "xc9fa0db2": {
+  "system": "haiku_provenant",
+  "id": "M18"
+ },
+ "x17c6155a": {
+  "system": "haiku_provenant",
+  "id": "M19"
+ },
+ "x576783ec": {
+  "system": "haiku_provenant",
+  "id": "M20"
+ },
+ "x3f761664": {
+  "system": "haiku_provenant",
+  "id": "C01"
+ },
+ "x7c7416c1": {
+  "system": "haiku_provenant",
+  "id": "C02"
+ },
+ "x79c7c9a1": {
+  "system": "haiku_provenant",
+  "id": "C03"
+ },
+ "x64500513": {
+  "system": "haiku_provenant",
+  "id": "C04"
+ },
+ "xf1fcb2ca": {
+  "system": "haiku_provenant",
+  "id": "C05"
+ },
+ "xa78c65aa": {
+  "system": "haiku_provenant",
+  "id": "C06"
+ },
+ "xf691ce2a": {
+  "system": "haiku_provenant",
+  "id": "C07"
+ },
+ "xb9c418c6": {
+  "system": "haiku_provenant",
+  "id": "C08"
+ },
+ "x669305ca": {
+  "system": "haiku_provenant",
+  "id": "C09"
+ },
+ "x2d1edf0f": {
+  "system": "haiku_provenant",
+  "id": "C10"
+ },
+ "x06a588c0": {
+  "system": "haiku_provenant",
+  "id": "C11"
+ },
+ "xbef3ae89": {
+  "system": "haiku_provenant",
+  "id": "C12"
+ },
+ "xca9eb472": {
+  "system": "haiku_provenant",
+  "id": "C13"
+ },
+ "x5e10ed64": {
+  "system": "haiku_provenant",
+  "id": "C14"
+ },
+ "x14744ef3": {
+  "system": "haiku_provenant",
+  "id": "C15"
+ },
+ "x7c21ef0b": {
+  "system": "haiku_provenant",
+  "id": "C16"
+ },
+ "xaa69d10e": {
+  "system": "haiku_provenant",
+  "id": "C17"
+ },
+ "x0029235b": {
+  "system": "haiku_provenant",
+  "id": "C18"
+ },
+ "x89ca7a10": {
+  "system": "haiku_provenant",
+  "id": "C19"
+ },
+ "x53d295b0": {
+  "system": "haiku_provenant",
+  "id": "C20"
+ },
+ "x24cf83ee": {
+  "system": "sonnet_provenant",
+  "id": "E01"
+ },
+ "x412f5370": {
+  "system": "sonnet_provenant",
+  "id": "E02"
+ },
+ "x32470691": {
+  "system": "sonnet_provenant",
+  "id": "E03"
+ },
+ "xe55c67f8": {
+  "system": "sonnet_provenant",
+  "id": "E04"
+ },
+ "xd684244c": {
+  "system": "sonnet_provenant",
+  "id": "E05"
+ },
+ "x4166ccd2": {
+  "system": "sonnet_provenant",
+  "id": "E06"
+ },
+ "x36e5744a": {
+  "system": "sonnet_provenant",
+  "id": "E07"
+ },
+ "x6464aec3": {
+  "system": "sonnet_provenant",
+  "id": "E08"
+ },
+ "xae6da82f": {
+  "system": "sonnet_provenant",
+  "id": "E09"
+ },
+ "xeb7ea4a8": {
+  "system": "sonnet_provenant",
+  "id": "E10"
+ },
+ "x86f808d2": {
+  "system": "sonnet_provenant",
+  "id": "E11"
+ },
+ "xcd2805aa": {
+  "system": "sonnet_provenant",
+  "id": "E12"
+ },
+ "x3374d1b6": {
+  "system": "sonnet_provenant",
+  "id": "E13"
+ },
+ "xab8f0a09": {
+  "system": "sonnet_provenant",
+  "id": "E14"
+ },
+ "xdaa5fcb5": {
+  "system": "sonnet_provenant",
+  "id": "E15"
+ },
+ "x3b619dc6": {
+  "system": "sonnet_provenant",
+  "id": "E16"
+ },
+ "xdffaf3d1": {
+  "system": "sonnet_provenant",
+  "id": "E17"
+ },
+ "xbbc68db2": {
+  "system": "sonnet_provenant",
+  "id": "E18"
+ },
+ "x7958581f": {
+  "system": "sonnet_provenant",
+  "id": "E19"
+ },
+ "x1341ea94": {
+  "system": "sonnet_provenant",
+  "id": "E20"
+ },
+ "xc691f274": {
+  "system": "sonnet_provenant",
+  "id": "M01"
+ },
+ "x0a5a6f2f": {
+  "system": "sonnet_provenant",
+  "id": "M02"
+ },
+ "x604b4faa": {
+  "system": "sonnet_provenant",
+  "id": "M03"
+ },
+ "x3b212d40": {
+  "system": "sonnet_provenant",
+  "id": "M04"
+ },
+ "xe4eddf98": {
+  "system": "sonnet_provenant",
+  "id": "M05"
+ },
+ "x712540e9": {
+  "system": "sonnet_provenant",
+  "id": "M06"
+ },
+ "x6e276762": {
+  "system": "sonnet_provenant",
+  "id": "M07"
+ },
+ "x541ed9e5": {
+  "system": "sonnet_provenant",
+  "id": "M08"
+ },
+ "xd877944c": {
+  "system": "sonnet_provenant",
+  "id": "M09"
+ },
+ "x6bc7e8b0": {
+  "system": "sonnet_provenant",
+  "id": "M10"
+ },
+ "x396be502": {
+  "system": "sonnet_provenant",
+  "id": "M11"
+ },
+ "x5dcf51b8": {
+  "system": "sonnet_provenant",
+  "id": "M12"
+ },
+ "xf75dab00": {
+  "system": "sonnet_provenant",
+  "id": "M13"
+ },
+ "x01b2d00d": {
+  "system": "sonnet_provenant",
+  "id": "M14"
+ },
+ "xba7dbe85": {
+  "system": "sonnet_provenant",
+  "id": "M15"
+ },
+ "x23da9ffa": {
+  "system": "sonnet_provenant",
+  "id": "M16"
+ },
+ "x76386420": {
+  "system": "sonnet_provenant",
+  "id": "M17"
+ },
+ "xd5affae5": {
+  "system": "sonnet_provenant",
+  "id": "M18"
+ },
+ "x0e828406": {
+  "system": "sonnet_provenant",
+  "id": "M19"
+ },
+ "x251182f0": {
+  "system": "sonnet_provenant",
+  "id": "M20"
+ },
+ "x449da2e7": {
+  "system": "sonnet_provenant",
+  "id": "C01"
+ },
+ "xfc25f3e2": {
+  "system": "sonnet_provenant",
+  "id": "C02"
+ },
+ "xa803ad19": {
+  "system": "sonnet_provenant",
+  "id": "C03"
+ },
+ "xf25d738c": {
+  "system": "sonnet_provenant",
+  "id": "C04"
+ },
+ "xe8db4ef3": {
+  "system": "sonnet_provenant",
+  "id": "C05"
+ },
+ "xf23982e6": {
+  "system": "sonnet_provenant",
+  "id": "C06"
+ },
+ "xa6308f42": {
+  "system": "sonnet_provenant",
+  "id": "C07"
+ },
+ "x02462324": {
+  "system": "sonnet_provenant",
+  "id": "C08"
+ },
+ "x83726baa": {
+  "system": "sonnet_provenant",
+  "id": "C09"
+ },
+ "x73866f27": {
+  "system": "sonnet_provenant",
+  "id": "C10"
+ },
+ "x2a180871": {
+  "system": "sonnet_provenant",
+  "id": "C11"
+ },
+ "x1cd388f8": {
+  "system": "sonnet_provenant",
+  "id": "C12"
+ },
+ "x1d6561f8": {
+  "system": "sonnet_provenant",
+  "id": "C13"
+ },
+ "xd435c7c2": {
+  "system": "sonnet_provenant",
+  "id": "C14"
+ },
+ "x11f10403": {
+  "system": "sonnet_provenant",
+  "id": "C15"
+ },
+ "xbb837a7e": {
+  "system": "sonnet_provenant",
+  "id": "C16"
+ },
+ "xb3c376e8": {
+  "system": "sonnet_provenant",
+  "id": "C17"
+ },
+ "x3691a8e5": {
+  "system": "sonnet_provenant",
+  "id": "C18"
+ },
+ "xe37a22a0": {
+  "system": "sonnet_provenant",
+  "id": "C19"
+ },
+ "x64e326de": {
+  "system": "sonnet_provenant",
+  "id": "C20"
+ }
+}

@@ -1,0 +1,7 @@
+# ~/.codex/config.toml
+[mcp_servers.provenant]
+command = "provenant-mcp"
+args = []
+
+[mcp_servers.provenant.env]
+PROVENANT_USER = "your-name"

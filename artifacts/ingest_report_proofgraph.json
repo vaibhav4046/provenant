@@ -1,0 +1,50 @@
+{
+  "namespace": "proofgraph",
+  "mode": "spacy",
+  "extractor": "spacy:en_core_web_sm-3.8.0",
+  "extractor_hash": "34cfb83e97d866af",
+  "extraction": {
+    "cached": 609,
+    "extracted": 0,
+    "dead_lettered": 0
+  },
+  "extraction_seconds": 0.0,
+  "extraction_usd_one_time": 0.0,
+  "extraction_tokens_one_time": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "graph_load": {
+    "loaded_articles": 609,
+    "skipped_articles_no_extraction": 0,
+    "rejected_relations": 32,
+    "insert_warnings": {
+      "contradiction_out_of_order": 1,
+      "endpoint_type_violation": 92,
+      "relation_superseded": 3
+    },
+    "load_seconds": 2309.7
+  },
+  "name_index": {
+    "entities": 21576,
+    "token_rows": 52956,
+    "seconds": 25.6
+  },
+  "readiness": {
+    "ready": false,
+    "counts": {},
+    "lint": []
+  },
+  "ledger": {
+    "budget_usd": 8.0,
+    "spent_usd": 0.0,
+    "buckets": {
+      "generation": {
+        "calls": 4,
+        "prompt_tokens": 12687,
+        "completion_tokens": 510,
+        "usd": 0.0
+      }
+    }
+  }
+}

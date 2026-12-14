@@ -1,0 +1,18 @@
+{
+ "name": "inbox_abstain",
+ "marks": {
+  "click": 4.16,
+  "open": 7.58,
+  "show": 9.7,
+  "end": 13.7
+ },
+ "rows": [
+  "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source. -> Insufficient i",
+  "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source. -> Insufficient i",
+  "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source. -> Insufficient i",
+  "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source. -> Insufficient i",
+  "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source. -> Insufficient i",
+  "Which of our vendors (23andMe, Okta, Spotify) had a data breach in the last 90 days? Cite each source. -> Insufficient i"
+ ],
+ "draft": "Answer: Insufficient information. The records do not report a data breach at 23andMe, Okta or Spotify in the last 90 days.\nEvidence: One record mentions 23andMe only in a heading [1]. No record describes a breach at any of the three vendors [1][2]."
+}

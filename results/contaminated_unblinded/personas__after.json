@@ -1,0 +1,249 @@
+[
+  {
+    "id": "tprm_analyst-inference_query",
+    "answer": "Google",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "tprm_analyst-temporal_query",
+    "answer": "Yes",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "tprm_analyst-null_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "tprm_analyst-compound",
+    "answer": "Antitrust/litigation: Google faced a US government antitrust trial reported 2023-10-31, with DOJ allegations of deleted chats [1][2]. Leadership change: Insufficient information.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "kyc_aml_analyst-inference_query",
+    "answer": "Sam Bankman-Fried",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "kyc_aml_analyst-temporal_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "kyc_aml_analyst-null_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "kyc_aml_analyst-compound",
+    "answer": "Sanctions: no strong match for Binance or Changpeng Zhao (screen_entity). Adverse media: Insufficient information. Leadership change: Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "credit_analyst-inference_query",
+    "answer": "Sam Bankman-Fried. Sub-part 2 draft (not verified): Yes, Bankman-Fried reportedly said withdrawals were okay as long as lower than FTX's total trading revenue [1][2]; citation check failed on a second sentence.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": false,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "credit_analyst-temporal_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "credit_analyst-null_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "credit_analyst-compound",
+    "answer": "Late 2023: the FTX founder was reported on 2023-11-30 as bracing for prison [2]. Current credit rating: Insufficient information.",
+    "citations": [
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "early_warning_analyst-inference_query",
+    "answer": "Sam Altman (draft; Fortune sentence failed citation check, so not verified)",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": false,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "early_warning_analyst-temporal_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "early_warning_analyst-null_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "early_warning_analyst-compound",
+    "answer": "Sub-part 1 draft (not verified): Mira was named interim CEO on 2023-11-17 [1]; a 2023-11-18 report said the board was in talks to return Altman as CEO [2]. Sub-part 2 (old and current state with dates): Insufficient information.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": false,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "ma_diligence_associate-inference_query",
+    "answer": "Amazon",
+    "citations": [
+      1
+    ],
+    "verified": true,
+    "directive": "PROCEED_AUTONOMOUSLY",
+    "tokens": null,
+    "provenant_tier": "T1_SINGLE_PASS"
+  },
+  {
+    "id": "ma_diligence_associate-temporal_query",
+    "answer": "No, the portrayal did not change between the two TechCrunch reports [1][2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "ma_diligence_associate-null_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "ma_diligence_associate-compound",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "l1_compliance_triage-inference_query",
+    "answer": "Sam Bankman-Fried (draft; citation check failed on two sentences, so not verified)",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": false,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "l1_compliance_triage-temporal_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  },
+  {
+    "id": "l1_compliance_triage-null_query",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "PROCEED_AUTONOMOUSLY",
+    "tokens": null,
+    "provenant_tier": "T1_SINGLE_PASS"
+  },
+  {
+    "id": "l1_compliance_triage-compound",
+    "answer": "Insufficient information.",
+    "citations": [],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION",
+    "tokens": null,
+    "provenant_tier": "T3_HUMAN"
+  }
+]

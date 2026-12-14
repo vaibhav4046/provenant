@@ -1,0 +1,55 @@
+{
+  "docs": 609,
+  "queries": 2556,
+  "question_types": {
+    "inference_query": 816,
+    "comparison_query": 856,
+    "null_query": 301,
+    "temporal_query": 583
+  },
+  "evidence_per_query": {
+    "0": 301,
+    "2": 1079,
+    "3": 778,
+    "4": 398
+  },
+  "missing_fields": {
+    "missing_author": 68
+  },
+  "unparseable_published_at": [],
+  "unparseable_published_at_count": 0,
+  "duplicate_urls": 0,
+  "duplicate_bodies": 0,
+  "docs_with_non_ascii": 576,
+  "docs_with_curly_quotes": 507,
+  "docs_with_cypher_special_chars": 453,
+  "body_tokens": {
+    "min": 1057,
+    "median": 1687,
+    "max": 16133,
+    "total": 1394467
+  },
+  "sources": {
+    "Sporting News": 101,
+    "TechCrunch": 97,
+    "The Verge": 45,
+    "Polygon": 44,
+    "The Guardian": 29,
+    "The Independent - Life and Style": 27,
+    "Fortune": 25,
+    "Engadget": 19,
+    "Essentially Sports": 17,
+    "The Age": 17,
+    "The Roar | Sports Writers Blog": 17,
+    "CBSSports.com": 16
+  },
+  "published_range": [
+    "2023-09-26T05:26:05+00:00",
+    "2023-12-25T23:36:00+00:00"
+  ],
+  "articles_after_dedupe": 609,
+  "splits": {
+    "dev": 200,
+    "test": 2356
+  }
+}

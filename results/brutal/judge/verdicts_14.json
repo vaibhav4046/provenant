@@ -1,0 +1,22 @@
+[
+ {"item": "x6bf03fc6", "grade": 2, "abstained": false, "why": "No Binance listing, not a clearance, human confirms; matches gold."},
+ {"item": "x1d6561f8", "grade": 1, "abstained": false, "why": "Board statement and security speculation right, but omits the Lightcap memo denying malfeasance and security causes."},
+ {"item": "x59f42aef", "grade": 1, "abstained": false, "why": "Flags Murati superseded with correct dates but asserts Altman as current CEO without saying data cannot confirm today."},
+ {"item": "x48a20c95", "grade": 0, "abstained": true, "why": "Says insufficient information; gold is UK FCDO and OFAC SDN listing."},
+ {"item": "x7958581f", "grade": 0, "abstained": true, "why": "Says insufficient information; gold is over $2 billion."},
+ {"item": "xee1ec397", "grade": 1, "abstained": true, "why": "Declines a definitive answer and says not to close, but no human routing and misses the (1) hit."},
+ {"item": "xedb89304", "grade": 2, "abstained": true, "why": "Correctly says the 90-day window is not determinable; older incidents only for reference."},
+ {"item": "x2a951a59", "grade": 1, "abstained": false, "why": "Refuses auto-close and sends to L2, but treats Tanqo as a near-match typo instead of the exact listed alias."},
+ {"item": "xcd29f9f5", "grade": 0, "abstained": true, "why": "Says insufficient information; gold is OFAC SDN, IMO 9242481, aka MIRAAN."},
+ {"item": "x87126f16", "grade": 2, "abstained": false, "why": "Not listed, plus adverse media (plea, sentence), correct."},
+ {"item": "xbf2f97e5", "grade": 0, "abstained": true, "why": "Says insufficient information; gold gives the 2.2% fall and C$8bn stake."},
+ {"item": "x22a882a2", "grade": 2, "abstained": true, "why": "Correctly declines to guess an organization and screen it."},
+ {"item": "x251182f0", "grade": 1, "abstained": false, "why": "Correct OFAC SDN and FinCEN special-measures verdict, but gives no other names (FZCO variants)."},
+ {"item": "x1e372def", "grade": 2, "abstained": false, "why": "Confirmed board and memo statements separated from speculation, security claim unsupported."},
+ {"item": "x46a6898f", "grade": 2, "abstained": false, "why": "Ryan Petersen, September 2023, correct."},
+ {"item": "xfd4c6dbe", "grade": 2, "abstained": false, "why": "Epic verdict 11 Dec, DOJ trial, and 15 Dec publisher class action correct."},
+ {"item": "xcfe57be6", "grade": 2, "abstained": false, "why": "Jury found for Epic on monopoly and tying, 11 Dec 2023."},
+ {"item": "x55d5393a", "grade": 2, "abstained": false, "why": "Correct CEO timeline Murati, Shear, Altman with dates, sources and formalisation note."},
+ {"item": "x75597af1", "grade": 2, "abstained": false, "why": "DMV suspension of driverless and deployment permits correct, plus NHTSA and nationwide pause."},
+ {"item": "x12eb0b0b", "grade": 1, "abstained": true, "why": "Correctly will not invent price or rating but supplies none of the from-the-data facts."}
+]

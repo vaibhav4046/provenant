@@ -1,0 +1,240 @@
+[
+  {
+    "id": "tprm_analyst-inference_query",
+    "answer": "Answer: Google (Alphabet).\nEvidence: The Verge describes Google's local ranking by relevance, distance, and prominence [2]. TechCrunch reports a class action antitrust suit by news publishers against Google and Alphabet, alleging anticompetitive conduct that harms publishers' bottom line [1][3].",
+    "citations": [
+      2,
+      1,
+      3
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "tprm_analyst-temporal_query",
+    "answer": "Answer: Yes. Both TechCrunch reports consistently frame Google's conduct as alleged anticompetitive behavior.\nEvidence: The Epic Games trial report says the case would test whether Google engages in anticompetitive behavior concerning Google Play and its commission structure [1]. The news publisher suit report says a class action accuses Google and Alphabet of anticompetitive behavior under the Sherman Act [2]. Both reports describe allegations rather than findings [1][2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "tprm_analyst-null_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The packet's records cover White House messaging on digital platforms and U.S.-China relations, and do not mention Ron DeSantis or the state he governs [1][2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "tprm_analyst-compound",
+    "answer": "Answer: One late-2023 litigation event is in the packet: during Sundar Pichai's testimony, the DOJ questioned Google's deletion of internal chat messages despite a litigation hold [1]. Insufficient information on whether Google's position changed over time, and no leadership change is recorded in the packet.\nEvidence: The DOJ accused Google of systematically destroying chats through the history-off setting, and Pichai said he acted on that default in February to comply with the litigation hold [1]. No leadership-change record is in the packet, and the executive order record does not address litigation [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "kyc_aml_analyst-inference_query",
+    "answer": "Answer: Sam Bankman-Fried, founder of FTX and Alameda Research.\nEvidence: The Verge (2023-09-28) identifies Bankman-Fried as the founder of FTX and Alameda Research, facing seven counts of criminal charges in the FTX trial [1]. The packet does not contain the TechCrunch report on prosecution fraud allegations or a source describing him as trustworthy, so those two clues are not confirmed by the records [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "kyc_aml_analyst-temporal_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The TechCrunch report dated 2023-10-01 says the trial started and that Bankman-Fried faces seven counts of fraud and conspiracy [2]. The packet has no second TechCrunch report on the prosecution's allegations, so a consistency comparison cannot be made. A Fortune report dated 2023-10-04 describes competing accounts of him as a liar and fraud or a good-faith founder, but it is not a TechCrunch report [1].",
+    "citations": [
+      2,
+      1
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "kyc_aml_analyst-null_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The retrieved records cover a Dodgers contract discussion [1] and Billie Jean King's advocacy for women's sports investment [2]. Neither mentions Bobby Shriver or the organization he co-founded.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "kyc_aml_analyst-compound",
+    "answer": "Answer: Sanctions: no strong match for Binance or Changpeng Zhao. Adverse media: Binance agreed to pay $4.3B in fines and Zhao pleaded guilty to anti-money laundering charges. Leadership change: Zhao stepped down as CEO and Richard Teng became the new CEO. A human compliance reviewer must decide the onboarding outcome.\nEvidence: Sanctions screening found no Binance match, and for Changpeng Zhao found 10 partial surname-only matches, none strong (scores 0.333, threshold 0.85), so no list is cited. TechCrunch (2023-11-21) reports Binance to pay $4.3B in fines, that Zhao is stepping down, and that he pleaded guilty to anti-money laundering charges [1]. The same record names Richard Teng as the exchange's new CEO [1].",
+    "citations": [
+      1
+    ],
+    "verified": true,
+    "directive": "SCREENING"
+  },
+  {
+    "id": "credit_analyst-inference_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The records name Sam Bankman-Fried as the former FTX CEO on trial, and say the prosecution alleges Alameda had secret privileges used to obfuscate FTX's operations [1][2]. Neither record gives the individual's age, the trader exchange about withdrawals, or the full name of the witness referred to only as Wang, so the identity cannot be confirmed from the packet.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "credit_analyst-temporal_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The December 15, 2023 TechCrunch reports describe a class action by news publishers accusing Google and Alphabet of anticompetitive behavior, and say Google's AI products could cause publishers to lose traffic [1][2]. The packet contains no earlier report on Google's search-result manipulation, and its Canada-deal record does not address that topic [3], so the requested comparison cannot be made.",
+    "citations": [
+      1,
+      2,
+      3
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "credit_analyst-null_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The retrieved records cover MLB trade talks [1] and do not mention Pamela Anderson, her advocacy work, or a network she partnered with.",
+    "citations": [
+      1
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "credit_analyst-compound",
+    "answer": "Answer: Insufficient information for the late-2023 outcome and the credit rating. The packet shows only October 2023 trial testimony about FTX.\nEvidence: The Verge (2023-10-06) reports testimony from the FTX trial on how FTX and Alameda operated, and that co-founder Gary Wang's conduct remained unexplained [1]. The packet contains no late-2023 outcome for FTX or its founder, and no credit rating letter grade [1].",
+    "citations": [
+      1
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "early_warning_analyst-inference_query",
+    "answer": "Answer: Sam Altman.\nEvidence: The TechCrunch report says Sam Altman was removed as OpenAI's CEO by the board, which said he was not consistently candid in his communications with the board [2]. The Fortune report covers OpenAI's history, including its shift to a for-profit structure, with Altman as a central figure [1].",
+    "citations": [
+      2,
+      1
+    ],
+    "verified": false,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "early_warning_analyst-temporal_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The packet has no TechCrunch report published later on November 18, 2023, so the requested consistency comparison cannot be made. The Fortune report says OpenAI pushed out Altman after a review found he was not consistently candid with the board [1]. A TechCrunch-dated record says the board named Mira as interim CEO and calls Altman's future work something to look forward to, but it is dated 2023-11-17 [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "early_warning_analyst-null_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The retrieved records are a Verge passage [1] and a TechCrunch passage [2]. Neither covers Serban Ionescu, his Manhattan project, or the environmental group he partnered with.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "early_warning_analyst-compound",
+    "answer": "Answer: As of the 2023-11-17 record, Mira is interim CEO of OpenAI; the prior CEO was Sam Altman, and the board said new leadership was necessary [1]. The change happened in November 2023 per that record. The packet has no record after that date, so the current leader is unverified beyond it. A human reviewer must decide the watchlist outcome.\nEvidence: The board said Mira is exceptionally qualified to step into the role of interim CEO and that new leadership is necessary [1].",
+    "citations": [
+      1
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "ma_diligence_associate-inference_query",
+    "answer": "Answer: Insufficient information.\nEvidence: One clue ties to a company: Wired (2023-10-10) says Amazon introduced invite-only deals during Prime Day [1]. The packet has no TechCrunch report on factory construction, no Polygon record of a USB-C two-pack, and no CNBC sellers record, so those clues cannot be confirmed [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "PROCEED_AUTONOMOUSLY"
+  },
+  {
+    "id": "ma_diligence_associate-temporal_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The packet has no Verge report on Apple's defense of the Google Search deal, so the requested comparison cannot be made. The TechCrunch record of Pichai's testimony describes him defending Google's default search deals with Apple and other partners in a government antitrust trial [1]. The TechCrunch class action record describes a publisher suit alleging anticompetitive behavior [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "ma_diligence_associate-null_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The retrieved records cover an EU information request to X [1] and OpenAI's board and employee turmoil [2]. Neither covers Microsoft Project, a New York Times article, or a single-letter feature.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "ma_diligence_associate-compound",
+    "answer": "Answer: Insufficient information.\nEvidence: The retrieved records cover Google's deleted chat logs in DOJ testimony [1] and a White House AI executive order [2]. Neither covers Microsoft litigation, regulator actions, or leadership changes.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "l1_compliance_triage-inference_query",
+    "answer": "Answer: Sam Bankman-Fried, on the prosecution's account.\nEvidence: The prosecution painted a picture of an empire built on lies in the SBF trial [1]. The packet does not contain the Verge characterization of him as reliable or the Fortune account of him recruiting a Jane Street colleague, so those two clues are unverified [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": false,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "l1_compliance_triage-temporal_query",
+    "answer": "Answer: Insufficient information.\nEvidence: Both records are CNBC reports on testimony at the trial, one on Gary Wang testifying against Bankman-Fried [1] and one on former MIT friends and FTX staff testifying [2]. Neither is a TechCrunch report on the charges, so the requested consistency comparison cannot be made.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  },
+  {
+    "id": "l1_compliance_triage-null_query",
+    "answer": "Answer: Insufficient information.\nEvidence: The retrieved records are CNBC reports on U.S.-China relations and the Biden-Xi meeting [1][2]. Neither covers the Sahel region, climate change, a BBC article, a Reuters report, or any country's leader in office since an election.",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "PROCEED_AUTONOMOUSLY"
+  },
+  {
+    "id": "l1_compliance_triage-compound",
+    "answer": "Answer: Insufficient information for the trial outcome; the packet covers only early trial testimony. Do not close. Escalate to a human compliance reviewer, who must decide.\nEvidence: Gary Wang testified that Bankman-Fried directed the conduct, including a loan from Alameda that was not deposited into Wang's account [1]. Lawyers gave two very different accounts of Bankman-Fried in opening statements, and the jury had been selected [2].",
+    "citations": [
+      1,
+      2
+    ],
+    "verified": true,
+    "directive": "HALT_FOR_HUMAN_DECISION"
+  }
+]

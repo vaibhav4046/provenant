@@ -1,0 +1,15 @@
+Your AI sounds sure. It isn't always right.
+
+Ask it about a merger, a lawsuit, or a new CEO, and it answers from whatever text it found. Even when that fact changed last month.
+
+Provenant fixes that. With zero API keys.
+
+Connect it to the AI you already use. Claude. Codex. ChatGPT. Copilot. Antigravity. Or a local model.
+
+Provenant walks a real knowledge graph on HydraDB. It shows the path. It flags facts that were superseded. And when the graph can't answer, it says so, using zero tokens.
+
+Every answer is checked against its citations. Risky calls stop for a human. Every decision lands in a tamper-evident audit chain.
+
+Your AI is the fuel. Provenant is the engine.
+
+Provenant. Graph truth for any AI.

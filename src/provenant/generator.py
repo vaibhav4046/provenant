@@ -1,0 +1,123 @@
+"""The ONE generator all three systems use, plus the LLM-free citation check.
+
+Same prompt template, same model, temperature 0, same max_tokens, same context
+token budget. The only thing that differs between systems is *which* numbered
+context items they put in front of it. That is what the benchmark measures.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from selfgraph import check_citations
+
+from .dataset import NULL_ANSWER
+from .llm import Completion, LLMClient
+from .systems import ContextItem
+from .tokens import count_tokens
+
+CONTEXT_TOKEN_BUDGET = 3200  # ~ 6 chunks x 512 tokens + headers, applied identically to every system
+
+GEN_SYSTEM = f"""You are a meticulous corporate and risk intelligence analyst.
+Answer the question using ONLY the numbered context records. Each record is cited as [n].
+Rules:
+- Line 1 must be: Answer: <the shortest complete answer: a name, Yes, No, or a short phrase>
+- Line 2 must be: Evidence: <one or two sentences that support the answer, citing records like [2] or [1][4]>
+- Cite only record numbers that appear in the context. Every evidence sentence needs a citation.
+- Dates and sources in record headers are facts you may use for time and source questions.
+- If the context does not contain enough information to answer, write exactly:
+Answer: {NULL_ANSWER}
+Evidence: none"""
+
+_ANSWER = re.compile(r"^\s*answer\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
+_EVIDENCE = re.compile(r"^\s*evidence\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE | re.DOTALL)
+
+
+def render_item(item: ContextItem) -> str:
+    meta = []
+    if item.source:
+        meta.append(item.source)
+    if item.published_at:
+        meta.append(item.published_at[:10])
+    head = f"[{item.n}] {item.kind.upper()}" + (f" ({', '.join(meta)})" if meta else "")
+    return f"{head}: {item.text.strip()}"
+
+
+def fit_budget(items: list[ContextItem], budget: int = CONTEXT_TOKEN_BUDGET) -> list[ContextItem]:
+    """Keep items in rank order until the token budget is spent; renumber 1..n."""
+    kept: list[ContextItem] = []
+    used = 0
+    for it in items:
+        cost = count_tokens(render_item(it)) + 2
+        if used + cost > budget and kept:
+            break
+        kept.append(it)
+        used += cost
+    return [it.model_copy(update={"n": i}) for i, it in enumerate(kept, 1)]
+
+
+def build_messages(question: str, items: list[ContextItem]) -> list[dict[str, str]]:
+    ctx = "\n\n".join(render_item(it) for it in items) or "(no context records)"
+    return [
+        {"role": "system", "content": GEN_SYSTEM},
+        {"role": "user", "content": f"Context records:\n{ctx}\n\nQuestion: {question}"},
+    ]
+
+
+def parse_answer(text: str) -> tuple[str, str]:
+    """(short answer, evidence text). Falls back to the first line when the format is not followed."""
+    m = _ANSWER.search(text)
+    short = m.group(1).strip() if m else (text.strip().splitlines() or [""])[0].strip()
+    ev = _EVIDENCE.search(text)
+    return short.strip().strip('"').strip(), (ev.group(1).strip() if ev else "")
+
+
+def is_abstention(answer: str) -> bool:
+    a = answer.casefold()
+    return "insufficient information" in a or a.strip(" .") in {"unknown", "cannot be determined", "n/a"}
+
+
+def citation_report(evidence_text: str, items: list[ContextItem], abstained: bool) -> dict[str, Any]:
+    """selfgraph.check_citations over the exact records the generator saw. Same checker for every system."""
+    if abstained:
+        return {"ok": True, "unknown": [], "uncited": [], "unsupported": [], "skipped": "abstained"}
+    ev: Any = [
+        {
+            "n": it.n,
+            "kind": it.kind if it.kind in {"passage", "relation", "entity"} else "passage",
+            "id": it.id,
+            "text": it.text,
+        }
+        for it in items
+    ]
+    rep = check_citations(evidence_text or "(no evidence)", ev)
+    out = rep.model_dump()
+    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", evidence_text)})
+    out["cited"] = cited
+    out["all_citations_resolve"] = not rep.unknown and bool(cited)
+    return out
+
+
+class Generator:
+    def __init__(self, client: LLMClient) -> None:
+        self.client = client
+
+    def contract(self) -> dict[str, Any]:
+        return {
+            **self.client.generation_contract(),
+            "context_token_budget": CONTEXT_TOKEN_BUDGET,
+            "prompt_sha": _sha(GEN_SYSTEM),
+        }
+
+    async def generate(self, question: str, items: list[ContextItem]) -> tuple[Completion, float]:
+        # Latency is the model call itself (the successful attempt), so client-side rate-limit queueing on a small
+        # provider tier is not counted as system latency. Same rule for every system.
+        c = await self.client.complete(build_messages(question, items), purpose="generation")
+        return c, c.api_latency_ms
+
+
+def _sha(s: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(s.encode()).hexdigest()[:12]

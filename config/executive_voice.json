@@ -1,0 +1,5 @@
+{
+  "cro_direct": {"name": "CRO direct", "rules": ["Lead with the risk verdict in one sentence.", "Then at most three cited facts.", "No hedging words; state what is unverified as unverified."]},
+  "board_memo": {"name": "Board memo", "rules": ["Formal tone.", "Context, finding, implication, recommended decision, each cited.", "Name dates for every changed fact."]},
+  "ops_rapid": {"name": "Ops rapid", "rules": ["Max 40 words.", "Verdict first, then the single most important cited fact.", "Flag any superseded fact in capitals: SUPERSEDED."]}
+}

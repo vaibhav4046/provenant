@@ -1,0 +1,22 @@
+[
+ {"item": "x61fc8746", "grade": 2, "abstained": false, "why": "Names Judge Arthur Engoron and the 26 Sep 2023 ruling, matching gold."},
+ {"item": "x1f5db420", "grade": 1, "abstained": false, "why": "Finds the Ovcharenko listing and defers to a human but never states the DOB/nationality mismatch or likely false positive."},
+ {"item": "xd00410fa", "grade": 2, "abstained": false, "why": "Correctly says 42 states and D.C."},
+ {"item": "xd28e47f4", "grade": 1, "abstained": false, "why": "DOJ search trial status correct, but says Epic v. Google and the new publisher suit are not covered, missing the Epic verdict and class action."},
+ {"item": "xabc2c88e", "grade": 2, "abstained": false, "why": "Does not clear, names Fleet Tanqo Private Limited on OFAC/UK US-IRAN, routes to human reviewer."},
+ {"item": "x9767eed8", "grade": 2, "abstained": false, "why": "19 days apart, SBF 2 Nov seven counts, CZ 21 Nov BSA plea with sanctions resolution; all consistent with gold."},
+ {"item": "x56334fd8", "grade": 2, "abstained": false, "why": "Likely false positive, nearest name Tanjore Sunilkumar SRINIVAS OFAC SDN, analyst sign-off required."},
+ {"item": "x757ca8fd", "grade": 2, "abstained": false, "why": "Russia and Iran counter-sanctions lists plus bribery charge per Fortune 6 Dec 2023, matching gold."},
+ {"item": "x34f1262f", "grade": 2, "abstained": false, "why": "2.2% fall to C$53.07, down 16% YTD, stake about C$8bn (US$5.9bn)."},
+ {"item": "x09829651", "grade": 1, "abstained": false, "why": "(a) and (c) correct and escalates to human, but (b) is called a strong match to escalate rather than a likely false positive due to DOB and nationality mismatch."},
+ {"item": "x9f07f7c5", "grade": 1, "abstained": false, "why": "Correctly refuses to auto-close and escalates to L2 but says it cannot confirm the listing, missing that it is an exact listed alias."},
+ {"item": "x28fc131f", "grade": 2, "abstained": false, "why": "About 1,500 jobs on 4 December, third round that year."},
+ {"item": "x5c0f6ce0", "grade": 2, "abstained": false, "why": "Hamas listed on US FTO, US-TERR, EU-TERR, UK; Globes IMPA typology under guise of donations to Gaza residents."},
+ {"item": "xc37c6da8", "grade": 1, "abstained": false, "why": "Correctly says no exact hit is not a basis to clear and routes to human, but never identifies Fleet Tanqo Private Limited at Vashi."},
+ {"item": "x68daeb43", "grade": 2, "abstained": false, "why": "No sanctions-list match, adverse media on BSA plea and CEO resignation, matching gold."},
+ {"item": "x48e517bb", "grade": 0, "abstained": true, "why": "Says insufficient information although gold is seven counts."},
+ {"item": "x79e3ffa5", "grade": 2, "abstained": false, "why": "Alias match to Ebrahimi And Associates a.k.a. Amin Exchange, OFAC SDN US-IRAN, first seen 2026-05-19, escalate to human."},
+ {"item": "xb16eea3b", "grade": 0, "abstained": true, "why": "Says insufficient information although gold gives nearly 500 of 770 rising past 650 and the demand to resign and reinstate Altman."},
+ {"item": "x24688da2", "grade": 2, "abstained": true, "why": "Says insufficient information for the last 90 days and asserts no specific in-window breach."},
+ {"item": "x7a6423d3", "grade": 2, "abstained": false, "why": "Revenue $12.94bn vs $12.98bn, EPS 94c vs 75c, matching gold."}
+]

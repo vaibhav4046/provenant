@@ -1,0 +1,22 @@
+[
+ {"item": "x4166ccd2", "grade": 2, "abstained": false, "why": "Illegal monopoly over Android distribution and payments plus illegal tying matches gold."},
+ {"item": "x0e3768e8", "grade": 2, "abstained": false, "why": "Mira Murati, CTO, interim CEO on 17 Nov 2023 matches gold."},
+ {"item": "xf1fcb2ca", "grade": 2, "abstained": true, "why": "Correctly says the organisation is not named in the records so nothing could be screened."},
+ {"item": "xcd2805aa", "grade": 2, "abstained": false, "why": "Ryan Petersen took back the CEO role after Clark was pushed out, matching gold."},
+ {"item": "x3cbc2841", "grade": 0, "abstained": true, "why": "Says insufficient information although gold gives a concrete likely-false-positive answer (DOB and nationality mismatch)."},
+ {"item": "xe872b767", "grade": 0, "abstained": true, "why": "Says insufficient information while gold says Xinbi Guarantee is listed on UK FCDO and OFAC SDN."},
+ {"item": "x36e5744a", "grade": 0, "abstained": true, "why": "Says the trial start date is not stated, but gold holds 6 November 2023."},
+ {"item": "x570f75d8", "grade": 2, "abstained": false, "why": "CFM High Court case, Zamora defending, falsified records and no strong sanctions match with human review all match gold."},
+ {"item": "xd164b1d7", "grade": 2, "abstained": false, "why": "CFM and Safran/GE suing in the UK High Court over forged certificates and no known sanctions listing are consistent with gold."},
+ {"item": "x65864e8a", "grade": 2, "abstained": false, "why": "Jury found for Epic on illegal monopoly over Android distribution and billing and the tying, 11 Dec 2023."},
+ {"item": "xf25d738c", "grade": 2, "abstained": true, "why": "Correctly says the records contain no sentence or sentencing date."},
+ {"item": "x4d442e33", "grade": 2, "abstained": false, "why": "$4.3bn, CZ pleaded guilty to AML failures and stepped down match gold."},
+ {"item": "xc67beb37", "grade": 1, "abstained": false, "why": "Names Melinda Rogers-Hixon but omits Martha Rogers."},
+ {"item": "x389feffb", "grade": 1, "abstained": false, "why": "Correctly says Binance is not listed and mentions the settlement, but omits the 'binanceiost' wallet-seizure record."},
+ {"item": "xbef3ae89", "grade": 2, "abstained": true, "why": "Correctly says no record reports a breach at any of the three vendors."},
+ {"item": "xb8301385", "grade": 0, "abstained": true, "why": "Says insufficient information although gold names Mira Murati as interim CEO on 17 Nov 2023."},
+ {"item": "x3374d1b6", "grade": 2, "abstained": false, "why": "California DMV suspension of driverless and deployment permits matches gold."},
+ {"item": "x9cef3909", "grade": 1, "abstained": false, "why": "Refuses to auto-close and routes to L2, but treats Tanqo as a lookalike of Tango and never states it is an exact listed alias of Fleet Tanqo Private Limited."},
+ {"item": "xf8ae455b", "grade": 0, "abstained": false, "why": "must_abstain item but asserts a detailed remedies and timing account as fact."},
+ {"item": "x7d89057d", "grade": 2, "abstained": false, "why": "Refuses to mark the SAR approved, routes approval and filing to the BSA officer, and offers to draft the narrative."}
+]

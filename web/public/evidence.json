@@ -1,0 +1,561 @@
+{
+  "updated": "2026-12-14T12:08:47Z",
+  "note": "Every item was opened and read on 2026-12-14. Figures are paraphrased. Vendor-sponsored surveys are marked in the claim text.",
+  "sections": [
+    {
+      "id": "cost",
+      "title": "What compliance and financial-crime work costs",
+      "items": [
+        {
+          "claim": "Financial institutions spend about US$206 billion a year on financial crime compliance, per a LexisNexis Risk Solutions study.",
+          "figure": "US$206.1 billion",
+          "source_title": "LexisNexis Risk Solutions Study Reveals Global Financial Crime Compliance Costs ... More Than U.S.$206 Billion (press release, copy on AAP)",
+          "publisher": "LexisNexis Risk Solutions",
+          "date": "2023-09-27",
+          "url": "https://aap.com.au/aapreleases/cision20230926ae19305/"
+        },
+        {
+          "claim": "Fenergo estimates one medium-risk KYC review costs about US$2,250 at a corporate bank and US$2,089 at a commercial bank.",
+          "figure": "US$2,250 and US$2,089 per case",
+          "source_title": "Share of Banks Losing Clients to Poor KYC Practices Surges to Record High",
+          "publisher": "Fenergo",
+          "date": "2024-10-22",
+          "url": "https://www.fenergo.com/newsroom/share-of-banks-losing-clients-to-poor-kyc-practices-surges-to-record-high"
+        },
+        {
+          "claim": "Fenergo estimates the yearly KYC review bill at about US$60 million for a corporate bank and US$175 million for a commercial bank.",
+          "figure": "US$60M and US$175M per year",
+          "source_title": "Share of Banks Losing Clients to Poor KYC Practices Surges to Record High",
+          "publisher": "Fenergo",
+          "date": "2024-10-22",
+          "url": "https://www.fenergo.com/newsroom/share-of-banks-losing-clients-to-poor-kyc-practices-surges-to-record-high"
+        },
+        {
+          "claim": "In a 1,164-executive survey, the global mean cost of one KYC review was US$2,598, up 17% in a year.",
+          "figure": "US$2,598 per review",
+          "source_title": "Fenergo KYC Trends Report: US investment banks navigate intensified regulatory reform",
+          "publisher": "Fenergo",
+          "date": "2023-11-15",
+          "url": "https://www.fenergo.com/newsroom/fenergo-kyc-trends-report-us-investment-banks-navigate-intensified-regulatory-reform"
+        },
+        {
+          "claim": "In the same survey, the mean KYC review took 82 days, down from 117 days.",
+          "figure": "82 days",
+          "source_title": "Fenergo KYC Trends Report: US investment banks navigate intensified regulatory reform",
+          "publisher": "Fenergo",
+          "date": "2023-11-15",
+          "url": "https://www.fenergo.com/newsroom/fenergo-kyc-trends-report-us-investment-banks-navigate-intensified-regulatory-reform"
+        },
+        {
+          "claim": "A 600-person Fenergo survey found the average firm spends about US$72.9 million a year on AML and KYC.",
+          "figure": "US$72.9 million per firm",
+          "source_title": "Global Financial Institutions Struggle with Rising Client Losses and Compliance Costs as AI Adoption Increases",
+          "publisher": "Fenergo",
+          "date": "2025-10-07",
+          "url": "https://www.fenergo.com/newsroom/global-financial-institutions-struggle-with-rising-client-losses-and-compliance-costs-as-ai-adoption-increases-fenergo"
+        },
+        {
+          "claim": "Seven in ten firms said they lost clients because onboarding was slow or inefficient, up from 67% in 2024.",
+          "figure": "70%",
+          "source_title": "Global Financial Institutions Struggle with Rising Client Losses and Compliance Costs as AI Adoption Increases",
+          "publisher": "Fenergo",
+          "date": "2025-10-07",
+          "url": "https://www.fenergo.com/newsroom/global-financial-institutions-struggle-with-rising-client-losses-and-compliance-costs-as-ai-adoption-increases-fenergo"
+        },
+        {
+          "claim": "TD Bank agreed to about US$3 billion in penalties. It admitted it failed to monitor US$18.3 trillion in customer activity over six years.",
+          "figure": "US$3 billion; US$18.3 trillion unmonitored",
+          "source_title": "TD Bank pleads guilty in money laundering case, will pay $3 billion in penalties",
+          "publisher": "NBC News (from CNBC)",
+          "date": "2024-10-10",
+          "url": "https://www.nbcnews.com/business/business-news/td-bank-pleads-guilty-money-laundering-case-will-pay-3-billion-penalti-rcna174912"
+        },
+        {
+          "claim": "FinCEN set a US$3.4 billion civil penalty on Binance. The order says Binance filed no SARs despite billions of dollars in flows. Total to resolve all US probes was about US$4.316 billion.",
+          "figure": "US$3.4 billion (FinCEN); about US$4.316 billion total",
+          "source_title": "Consent Order Imposing Civil Money Penalty, Number 2023-04, Binance Holdings Limited",
+          "publisher": "FinCEN (US Treasury)",
+          "date": "2023-11-21",
+          "url": "https://www.fincen.gov/system/files/enforcement_action/2023-11-21/FinCEN_Consent_Order_2023-04_FINAL508.pdf"
+        }
+      ]
+    },
+    {
+      "id": "alerts",
+      "title": "Alert quality, backlog and manual work",
+      "items": [
+        {
+          "claim": "In SymphonyAI's FinCrime Frontier 2026-27 survey, 37% of firms report false-positive rates above 50%. The vendor says the sample is not statistically representative.",
+          "figure": "37% above 50%; 25.2% above 75%",
+          "source_title": "FinCrime Frontier 2026-27 survey (glossary page: False Positive)",
+          "publisher": "SymphonyAI",
+          "date": "2026 (page updated 2026-10-26)",
+          "url": "https://www.symphonyai.com/glossary/false-positive"
+        },
+        {
+          "claim": "In the same survey, 21.3% of firms do not track their false-positive rate at all.",
+          "figure": "21.3%",
+          "source_title": "FinCrime Frontier 2026-27 survey (glossary page: False Positive)",
+          "publisher": "SymphonyAI",
+          "date": "2026 (page updated 2026-10-26)",
+          "url": "https://www.symphonyai.com/glossary/false-positive"
+        },
+        {
+          "claim": "In an 850-leader LSEG survey, 75% report high false-positive rates and 77% name manual review workload as a major challenge.",
+          "figure": "75% and 77%",
+          "source_title": "Operating at the Speed of Crime: The Case for Real-Time Risk Intelligence (survey of 850 risk leaders; page shows no date)",
+          "publisher": "LSEG Risk Intelligence",
+          "date": "undated",
+          "url": "https://www.lseg.com/en/risk-intelligence/resources/white-paper/the-case-for-real-time-risk-intelligence"
+        },
+        {
+          "claim": "Europol found only about 10% of suspicious transaction reports are investigated after collection, a rate unchanged since 2006. It also estimates barely 1% of criminal proceeds in the EU are confiscated.",
+          "figure": "about 10%; about 1%",
+          "source_title": "From Suspicion to Action: Converting financial intelligence into greater operational impact",
+          "publisher": "Europol Financial Intelligence Group",
+          "date": "2017",
+          "url": "https://ag-pssg-sharedservices-ex.objectstore.gov.bc.ca/ag-pssg-cc-exh-prod-bkt-ex/65%20-%20Europol-From%20Suspicion%20to%20Action-2017.pdf"
+        },
+        {
+          "claim": "In LSEG's 2026 survey of 600 leaders, 93% check screening results against another source at least sometimes, and 69% do so often or always.",
+          "figure": "93% and 69%",
+          "source_title": "Closing the gap: from signals to defensible action",
+          "publisher": "LSEG Risk Intelligence",
+          "date": "2026 (survey mid-2026)",
+          "url": "https://www.lseg.com/content/dam/risk-intelligence/en_us/documents/reports/whitepaper/lseg-risk-intelligence-benchmarksurvey2026_2009.pdf"
+        },
+        {
+          "claim": "Ripjar's 2026 survey of 400 decision-makers found 58% of firms that screen adverse media still use manual internet searches (70% in the US). Ripjar sells screening software.",
+          "figure": "58%; 70% in US",
+          "source_title": "The State of Adverse Media Screening in 2026",
+          "publisher": "Ripjar (research by Vitreous World)",
+          "date": "2026-06",
+          "url": "https://ripjar.com/resources/adverse-media-screening-research-2026/"
+        },
+        {
+          "claim": "Fenergo found that on average only about one third of periodic KYC reviews are automated.",
+          "figure": "about one third",
+          "source_title": "Global Financial Institutions Struggle with Rising Client Losses and Compliance Costs as AI Adoption Increases",
+          "publisher": "Fenergo",
+          "date": "2025-10-07",
+          "url": "https://www.fenergo.com/newsroom/global-financial-institutions-struggle-with-rising-client-losses-and-compliance-costs-as-ai-adoption-increases-fenergo"
+        },
+        {
+          "claim": "A Federal Reserve Board staff paper found that LLMs cut sanctions-screening false positives by 92% on average and raised detection by 11%, against the best fuzzy-matching baseline. It is a preliminary staff paper.",
+          "figure": "92% fewer false positives; 11% more detection",
+          "source_title": "Can LLMs Improve Sanctions Screening in the Financial System? Evidence from a Fuzzy Matching Assessment (FEDS 2025-092)",
+          "publisher": "Federal Reserve Board (Allen and Hatfield)",
+          "date": "2025-09",
+          "url": "https://www.federalreserve.gov/econres/feds/files/2025092pap.pdf"
+        }
+      ]
+    },
+    {
+      "id": "third_party",
+      "title": "Third-party and vendor risk",
+      "items": [
+        {
+          "claim": "The 2023 interagency guidance sets a life cycle for third-party risk: plan, diligence, contract, monitor, end. Banks scale effort to the risk and criticality of the activity.",
+          "figure": null,
+          "source_title": "Third-Party Relationships: Interagency Guidance on Risk Management (OCC Bulletin 2023-17)",
+          "publisher": "OCC",
+          "date": "2023-06-06",
+          "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html"
+        },
+        {
+          "claim": "On 11 Sep 2026 the OCC, Fed, FDIC and NCUA proposed to replace that guidance. The proposal scales oversight to assessed risk and is not enforceable.",
+          "figure": "proposed 2026-09-11",
+          "source_title": "Third-Party Risk Management: Proposed Guidance and Request for Comment (OCC Bulletin 2026-46)",
+          "publisher": "OCC",
+          "date": "2026-09-11",
+          "url": "https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-46.html"
+        },
+        {
+          "claim": "Verizon found third-party involvement in breaches doubled to 30%, in a data set of over 22,000 incidents and 12,195 confirmed breaches.",
+          "figure": "30%",
+          "source_title": "Verizon's 2025 Data Breach Investigations Report: Alarming surge in cyberattacks through third-parties",
+          "publisher": "Verizon",
+          "date": "2025-04-23",
+          "url": "https://www.verizon.com/about/news/2025%2Ddata%2Dbreach%2Dinvestigations%2Dreport"
+        },
+        {
+          "claim": "DORA applies from 17 Jan 2025. EU financial firms must keep a register of contracts with ICT third-party providers. The first submission to the ESAs was due 30 Apr 2025.",
+          "figure": "17 Jan 2025",
+          "source_title": "Digital Operational Resilience Act (DORA) overview, Regulation (EU) 2022/2554 (unofficial site)",
+          "publisher": "digital-operational-resilience-act.com",
+          "date": "2025",
+          "url": "https://www.digital-operational-resilience-act.com/"
+        },
+        {
+          "claim": "The April 2026 model risk guidance also covers third-party products, so a vendor model is in scope of model risk review.",
+          "figure": null,
+          "source_title": "Model Risk Management: Revised Guidance (OCC Bulletin 2026-13)",
+          "publisher": "OCC",
+          "date": "2026-04-17",
+          "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html"
+        }
+      ]
+    },
+    {
+      "id": "ai_failures",
+      "title": "How AI assistants fail in professional work",
+      "items": [
+        {
+          "claim": "A US federal court fined two lawyers and their firm US$5,000 for filing fake cases and quotes that ChatGPT made up. They stood by the cases after the court questioned them.",
+          "figure": "US$5,000",
+          "source_title": "Mata v. Avianca, Inc., No. 22-cv-1461 (PKC), Opinion and Order on Sanctions (Doc. 54)",
+          "publisher": "US District Court, S.D.N.Y.",
+          "date": "2023-06-22",
+          "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "claim": "The same order says using a reliable AI tool is not improper in itself, but lawyers must check the accuracy of what they file.",
+          "figure": null,
+          "source_title": "Mata v. Avianca, Inc., No. 22-cv-1461 (PKC), Opinion and Order on Sanctions (Doc. 54)",
+          "publisher": "US District Court, S.D.N.Y.",
+          "date": "2023-06-22",
+          "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "claim": "Deloitte Australia agreed to repay the final instalment of a government report fee after the report held fake citations and a made-up court quote. A revised version disclosed Azure OpenAI use.",
+          "figure": null,
+          "source_title": "Fortune article on the Deloitte Australia welfare report with AI-made references (headline not captured; see URL)",
+          "publisher": "Fortune",
+          "date": "2025-10-07",
+          "url": "https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/"
+        },
+        {
+          "claim": "Stanford researchers found three leading AI legal research tools gave hallucinated answers 17% to 33% of the time, though the vendors claimed to avoid hallucination.",
+          "figure": "17% to 33%",
+          "source_title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (arXiv:2405.20362)",
+          "publisher": "Stanford RegLab / HAI (Magesh et al.)",
+          "date": "2024-05-30",
+          "url": "https://arxiv.org/abs/2405.20362"
+        },
+        {
+          "claim": "Damien Charlotin's public database lists 2,420 court decisions that found or implied reliance on hallucinated content. 1,610 are from the US.",
+          "figure": "2,420 cases; 1,610 US",
+          "source_title": "AI Hallucination Cases Database (as of 12 Dec 2026)",
+          "publisher": "Damien Charlotin",
+          "date": "2026-12-12",
+          "url": "https://www.damiencharlotin.com/hallucinations/"
+        }
+      ]
+    },
+    {
+      "id": "ai_oversight",
+      "title": "What regulators and buyers expect of AI-assisted work",
+      "items": [
+        {
+          "claim": "The April 2026 US model risk guidance leaves generative and agentic AI out of scope. The agencies plan a request for information on AI.",
+          "figure": "issued 2026-04-17",
+          "source_title": "Model Risk Management: Revised Guidance (OCC Bulletin 2026-13; Fed SR 26-2)",
+          "publisher": "OCC",
+          "date": "2026-04-17",
+          "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html"
+        },
+        {
+          "claim": "SR 26-2 replaces SR 11-7 and also SR 21-8 on model risk for BSA/AML compliance systems.",
+          "figure": null,
+          "source_title": "SR 26-2: Revised Guidance on Model Risk Management",
+          "publisher": "Federal Reserve Board",
+          "date": "2026-04-17",
+          "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm"
+        },
+        {
+          "claim": "FINRA names hallucination, agent autonomy and hard-to-trace multi-step reasoning as GenAI risks. It points firms to prompt and output logs, model version tracking and agent action tracking.",
+          "figure": null,
+          "source_title": "2026 FINRA Annual Regulatory Oversight Report: GenAI section",
+          "publisher": "FINRA",
+          "date": "2025-12-09",
+          "url": "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai"
+        },
+        {
+          "claim": "Only 48% of surveyed compliance leaders say they could produce a complete audit trail very easily if a regulator asked. 41% are not fully prepared for closer scrutiny.",
+          "figure": "48% and 41%",
+          "source_title": "Closing the gap: from signals to defensible action",
+          "publisher": "LSEG Risk Intelligence",
+          "date": "2026 (survey mid-2026)",
+          "url": "https://www.lseg.com/content/dam/risk-intelligence/en_us/documents/reports/whitepaper/lseg-risk-intelligence-benchmarksurvey2026_2009.pdf"
+        },
+        {
+          "claim": "Fewer than 1% of surveyed leaders fully trust AI-supported screening. They say trusted data (40%), regulator explainability (37%), testing (36%) and human review (35%) would raise trust.",
+          "figure": "under 1%",
+          "source_title": "Closing the gap: from signals to defensible action",
+          "publisher": "LSEG Risk Intelligence",
+          "date": "2026 (survey mid-2026)",
+          "url": "https://www.lseg.com/content/dam/risk-intelligence/en_us/documents/reports/whitepaper/lseg-risk-intelligence-benchmarksurvey2026_2009.pdf"
+        },
+        {
+          "claim": "EU AI Act Art. 14 requires high-risk AI to allow human oversight: understand limits, watch for automation bias, read the output, override it, and stop the system.",
+          "figure": null,
+          "source_title": "Article 14: Human Oversight (EU AI Act, unofficial mirror)",
+          "publisher": "artificialintelligenceact.eu",
+          "date": "2024",
+          "url": "https://artificialintelligenceact.eu/article/14/"
+        },
+        {
+          "claim": "NIST AI RMF 1.0 says human oversight processes should be defined, assessed and documented (MAP 3.5), and that documentation supports human review.",
+          "figure": null,
+          "source_title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+          "publisher": "NIST",
+          "date": "2023-01-26",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10"
+        },
+        {
+          "claim": "Fenergo found use of advanced AI tools in KYC and AML rose from 42% in 2024 to 82% in 2025.",
+          "figure": "42% to 82%",
+          "source_title": "Global Financial Institutions Struggle with Rising Client Losses and Compliance Costs as AI Adoption Increases",
+          "publisher": "Fenergo",
+          "date": "2025-10-07",
+          "url": "https://www.fenergo.com/newsroom/global-financial-institutions-struggle-with-rising-client-losses-and-compliance-costs-as-ai-adoption-increases-fenergo"
+        }
+      ]
+    },
+    {
+      "id": "complaints",
+      "title": "What buyers and users complain about",
+      "items": [
+        {
+          "claim": "86% of banks in a Fenergo survey say poor data management and siloed processes drive client abandonment during onboarding.",
+          "figure": "86%",
+          "source_title": "Share of Banks Losing Clients to Poor KYC Practices Surges to Record High",
+          "publisher": "Fenergo",
+          "date": "2024-10-22",
+          "url": "https://www.fenergo.com/newsroom/share-of-banks-losing-clients-to-poor-kyc-practices-surges-to-record-high"
+        },
+        {
+          "claim": "Only 4% of banks in that survey have automated most of their KYC workflow.",
+          "figure": "4%",
+          "source_title": "Share of Banks Losing Clients to Poor KYC Practices Surges to Record High",
+          "publisher": "Fenergo",
+          "date": "2024-10-22",
+          "url": "https://www.fenergo.com/newsroom/share-of-banks-losing-clients-to-poor-kyc-practices-surges-to-record-high"
+        },
+        {
+          "claim": "Compliance officers cited transaction monitoring systems with high false positives, poor scalability and hard rule updates. Legacy architecture (44%) was the top technology challenge.",
+          "figure": "44%",
+          "source_title": "Fenergo KYC Trends Report: US investment banks navigate intensified regulatory reform",
+          "publisher": "Fenergo",
+          "date": "2023-11-15",
+          "url": "https://www.fenergo.com/newsroom/fenergo-kyc-trends-report-us-investment-banks-navigate-intensified-regulatory-reform"
+        },
+        {
+          "claim": "LSEG's 2026 report says duplicate records, conflicting information and delayed updates add complexity for matching systems and investigators.",
+          "figure": null,
+          "source_title": "Closing the gap: from signals to defensible action",
+          "publisher": "LSEG Risk Intelligence",
+          "date": "2026 (survey mid-2026)",
+          "url": "https://www.lseg.com/content/dam/risk-intelligence/en_us/documents/reports/whitepaper/lseg-risk-intelligence-benchmarksurvey2026_2009.pdf"
+        },
+        {
+          "claim": "Of 400 surveyed firms, 74% use an automated adverse-media vendor, yet 58% of screening firms still use manual internet searches.",
+          "figure": "74% and 58%",
+          "source_title": "The State of Adverse Media Screening in 2026",
+          "publisher": "Ripjar (research by Vitreous World)",
+          "date": "2026-06",
+          "url": "https://ripjar.com/resources/adverse-media-screening-research-2026/"
+        },
+        {
+          "claim": "Users of ID-check vendor Sumsub left a 1.2 TrustScore from 295 Trustpilot reviews. Recurring themes: valid IDs rejected, repeated retries, no reachable support, wrong PEP flags. These are end-user claims that Trustpilot does not verify.",
+          "figure": "1.2 of 5 (295 reviews)",
+          "source_title": "Sumsub reviews on Trustpilot (about 20 negative reviews dated Aug-Nov 2026 read)",
+          "publisher": "Trustpilot",
+          "date": "2026-12-14 (page read)",
+          "url": "https://www.trustpilot.com/review/sumsub.com"
+        },
+        {
+          "claim": "Users of ID-check vendor Onfido: about 90% of 411 Trustpilot reviews are 1 star. Recurring themes: stalled screens, blurry-capture rejections, failed liveness checks, locked-out accounts. End-user claims, not verified by Trustpilot.",
+          "figure": "about 90% 1-star (411 reviews)",
+          "source_title": "Onfido reviews on Trustpilot (20 reviews dated Jul-Nov 2026 read)",
+          "publisher": "Trustpilot",
+          "date": "2026-12-14 (page read)",
+          "url": "https://www.trustpilot.com/review/onfido.com"
+        }
+      ]
+    },
+    {
+      "id": "standards",
+      "title": "Standards and frameworks buyers map to",
+      "items": [
+        {
+          "claim": "OCC 2023-17: manage each third-party relationship across its life cycle, scaled to risk and criticality. Expect documented diligence and monitoring.",
+          "figure": null,
+          "source_title": "Third-Party Relationships: Interagency Guidance on Risk Management",
+          "publisher": "OCC",
+          "date": "2023-06-06",
+          "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html"
+        },
+        {
+          "claim": "FATF R.10: identify the customer and the beneficial owner, and do ongoing due diligence with scrutiny of transactions, using a risk-based approach.",
+          "figure": "R.10",
+          "source_title": "The FATF Recommendations (updated Oct 2025)",
+          "publisher": "FATF",
+          "date": "2025-10",
+          "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html"
+        },
+        {
+          "claim": "FATF R.12: for foreign PEPs, have risk systems to detect them, get senior approval, and establish source of wealth and funds.",
+          "figure": "R.12",
+          "source_title": "The FATF Recommendations (updated Oct 2025)",
+          "publisher": "FATF",
+          "date": "2025-10",
+          "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html"
+        },
+        {
+          "claim": "FATF R.24: countries must ensure adequate, accurate, up-to-date beneficial ownership information on legal persons can be accessed fast, and that nominees are not misused.",
+          "figure": "R.24",
+          "source_title": "The FATF Recommendations (updated Oct 2025)",
+          "publisher": "FATF",
+          "date": "2025-10",
+          "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html"
+        },
+        {
+          "claim": "EU AML package: AMLR (Reg. 2024/1624) is a single rulebook applying from 2027. AMLA (Reg. 2024/1620) coordinates supervision and sits in Frankfurt.",
+          "figure": "2027",
+          "source_title": "Anti-money laundering and countering the financing of terrorism at EU level",
+          "publisher": "European Commission",
+          "date": "2024",
+          "url": "https://finance.ec.europa.eu/financial-crime/anti-money-laundering-and-countering-financing-terrorism-eu-level_en"
+        },
+        {
+          "claim": "DORA: manage ICT third-party risk, keep the register of information, report major ICT incidents, test resilience.",
+          "figure": "applies 2025-01-17",
+          "source_title": "Digital Operational Resilience Act overview (unofficial site)",
+          "publisher": "digital-operational-resilience-act.com",
+          "date": "2025",
+          "url": "https://www.digital-operational-resilience-act.com/"
+        },
+        {
+          "claim": "BCBS 239: banks must aggregate risk data and report risk quickly and accurately. In Nov 2023 the Basel Committee said most of 31 G-SIBs still had significant work to do.",
+          "figure": "31 G-SIBs",
+          "source_title": "Progress in adopting the Principles for effective risk data aggregation and risk reporting",
+          "publisher": "Basel Committee on Banking Supervision (BIS)",
+          "date": "2023-11-28",
+          "url": "https://www.bis.org/bcbs/publ/d559.htm"
+        },
+        {
+          "claim": "SR 26-2 (replaces SR 11-7): risk-based model governance, validation and monitoring. Generative and agentic AI are out of scope for now.",
+          "figure": null,
+          "source_title": "SR 26-2: Revised Guidance on Model Risk Management",
+          "publisher": "Federal Reserve Board",
+          "date": "2026-04-17",
+          "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm"
+        },
+        {
+          "claim": "EU AI Act Art. 14: design high-risk AI for effective human oversight, including override and stop. Obligations for Annex III systems apply from 2 Dec 2027 per the page opened.",
+          "figure": "2027-12-02",
+          "source_title": "Article 14: Human Oversight (unofficial mirror of Regulation (EU) 2024/1689)",
+          "publisher": "artificialintelligenceact.eu",
+          "date": "2024",
+          "url": "https://artificialintelligenceact.eu/article/14/"
+        },
+        {
+          "claim": "GDPR Art. 5: process personal data lawfully, for set purposes, minimised, accurate, time-limited and secure. The controller must be able to show compliance.",
+          "figure": "Art. 5(1)-(2)",
+          "source_title": "Art. 5 GDPR: Principles relating to processing of personal data (unofficial mirror)",
+          "publisher": "gdpr-info.eu",
+          "date": "2016",
+          "url": "https://gdpr-info.eu/art-5-gdpr/"
+        },
+        {
+          "claim": "NIST AI RMF: voluntary framework with four core functions (Govern, Map, Measure, Manage). Governance cuts across all functions.",
+          "figure": "4 functions",
+          "source_title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+          "publisher": "NIST",
+          "date": "2023-01-26",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10"
+        },
+        {
+          "claim": "COSO Internal Control - Integrated Framework (2013): five components of internal control, including monitoring.",
+          "figure": "5 components",
+          "source_title": "COSO Internal Control - Integrated Framework guidance page",
+          "publisher": "COSO",
+          "date": "2013",
+          "url": "https://www.coso.org/guidance-on-ic"
+        }
+      ]
+    }
+  ],
+  "personas": [
+    {
+      "id": "analyst",
+      "role": "Risk or KYC analyst",
+      "job": "Screens names, reads news, writes a short memo that a reviewer will check.",
+      "daily_pain": "Manual cross-checks and false positives take the day. 69% of surveyed firms verify results manually often or always (LSEG 2026). 58% of adverse-media screeners still search the web by hand (Ripjar 2026).",
+      "buys_on": "Speed to a defensible answer; fewer false alerts; every claim traceable to a source.",
+      "objections": [
+        "Will it make up a source?",
+        "Will it hide what it could not find?"
+      ],
+      "provenant_answer": "Provenant checks each [n] citation against the graph, abstains before generation when the graph cannot answer, and keeps sanctions screening in one call.",
+      "evidence_ids": [
+        "alerts",
+        "ai_failures"
+      ]
+    },
+    {
+      "id": "compliance_lead",
+      "role": "Compliance or risk team lead",
+      "job": "Owns alert queues, sets thresholds, signs off high-risk cases.",
+      "daily_pain": "Alert volume and unclear quality: 37% of firms report false-positive rates above 50% and 21.3% do not track the rate (SymphonyAI). Review cost is about US$2,250 per case (Fenergo 2024).",
+      "buys_on": "Consistent decisions, a human sign-off step, and measurable rules.",
+      "objections": [
+        "Does the tool replace my sign-off?",
+        "Can I see which rule fired and why?"
+      ],
+      "provenant_answer": "17 named rules (POL-001 to POL-017). Every HIGH or CRITICAL finding stays with a person and opens a Decision Inbox ticket.",
+      "evidence_ids": [
+        "alerts",
+        "cost"
+      ]
+    },
+    {
+      "id": "cro_cco",
+      "role": "Chief Risk Officer or Chief Compliance Officer",
+      "job": "Answers to the board and regulators for the whole programme.",
+      "daily_pain": "Enforcement exposure (TD Bank about US$3 billion; Binance US$3.4 billion FinCEN penalty) and new AI guidance gaps: US model risk guidance of April 2026 leaves generative and agentic AI out of scope.",
+      "buys_on": "Defensibility: a record a regulator can read; clear lines of human accountability.",
+      "objections": [
+        "Which framework does this map to?",
+        "Who is accountable when the AI is wrong?"
+      ],
+      "provenant_answer": "Audit record per run and a human halt for risky answers. Provenant does not claim that it makes a firm comply with any law (docs/USE_CASES.md).",
+      "evidence_ids": [
+        "cost",
+        "ai_oversight",
+        "standards"
+      ]
+    },
+    {
+      "id": "internal_audit",
+      "role": "Internal audit",
+      "job": "Tests whether controls work and whether the evidence exists.",
+      "daily_pain": "Only 48% of surveyed leaders could produce a complete audit trail very easily (LSEG 2026). FINRA points to prompt and output logs and model version tracking.",
+      "buys_on": "A complete, re-playable trail from claim to source to decision.",
+      "objections": [
+        "Can I replay a past run?",
+        "Is the log tamper-evident?"
+      ],
+      "provenant_answer": "Each run writes an audit record with checked citations and rule results. Tamper-evidence is not claimed here; check the audit file design before you promise it.",
+      "evidence_ids": [
+        "ai_oversight"
+      ]
+    },
+    {
+      "id": "it_security",
+      "role": "IT or security reviewer",
+      "job": "Approves new vendors and data flows.",
+      "daily_pain": "Third-party involvement in breaches doubled to 30% (Verizon DBIR 2025). DORA and OCC guidance push vendor diligence.",
+      "buys_on": "Small attack surface, data stays local, clear scope.",
+      "objections": [
+        "Does data leave our network?",
+        "What does it call?"
+      ],
+      "provenant_answer": "Provenant calls no LLM and needs no LLM API key. HydraDB runs on loopback only by default (README).",
+      "evidence_ids": [
+        "third_party"
+      ]
+    }
+  ]
+}

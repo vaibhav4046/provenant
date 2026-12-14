@@ -1,0 +1,22 @@
+# Watchlist for scripts/watchlist_sweep.py: one company or person per line, '#' starts a comment.
+# Every name below appears in the MultiHop-RAG news graph (checked against artifacts/extractions.jsonl).
+Apple
+Microsoft
+Google
+Amazon
+Meta
+TikTok
+Twitter
+Netflix
+Nvidia
+Tesla
+IBM
+OpenAI
+CrowdStrike
+Palo Alto Networks
+FTX
+Binance
+Sam Bankman-Fried
+Changpeng Zhao
+Sam Altman
+Elon Musk

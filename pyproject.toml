@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "provenant"
+version = "0.1.0"
+description = "Corporate & risk intelligence analyst on HydraDB + SelfGraph, benchmarked on MultiHop-RAG"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "selfgraph[llm,ner]==0.3.0",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.6,<3",
+  "faiss-cpu>=1.9,<2",
+  "numpy>=1.26,<3",
+  "tiktoken>=0.8",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "httpx>=0.27",
+  "python-dotenv>=1.0",
+  "mcp>=2.3,<3",
+  "filelock>=3.12",
+]
+
+[project.optional-dependencies]
+rerank = ["sentence-transformers>=3.3"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8", "mypy>=1.13", "kuzu>=0.11.3"]
+
+[project.scripts]
+provenant-mcp = "provenant.mcp_server:main"
+provenant = "provenant.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/provenant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["hydradb: needs a live HydraDB node (make up)", "dataset: needs data/corpus.json + data/MultiHopRAG.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "BLE"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true

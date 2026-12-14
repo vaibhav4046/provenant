@@ -1,0 +1,18 @@
+{
+  "default": {
+    "disabled": [],
+    "critical_vendors": ["CloudCo", "PayRail"],
+    "ict_providers": ["CloudCo", "CoreBank Systems"],
+    "accountable_owner": ""
+  },
+  "tenants": {
+    "uk-bank": {
+      "enabled": ["uk_smcr"],
+      "accountable_owner": "Head of Risk (SMF4)"
+    },
+    "us-fund": {
+      "disabled": ["ict_resilience"],
+      "critical_vendors": ["ClearCo", "PrimeBroker LLC"]
+    }
+  }
+}

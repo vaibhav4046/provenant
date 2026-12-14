@@ -1,0 +1,50 @@
+[
+  {
+    "id": "vault_sync",
+    "name": "Save notes to your vault",
+    "what": "Writes decisions and audit notes into your Obsidian vault, then reads your own notes back in as memory.",
+    "every_minutes": 5,
+    "command": ["{python}", "scripts/vault_sync.py", "--once"],
+    "timeout_s": 300
+  },
+  {
+    "id": "health_check",
+    "name": "Health check",
+    "what": "Checks speed, error rates, waiting sign-offs and that the graph is online. Flags anything past its limit.",
+    "every_minutes": 60,
+    "command": ["{python}", "scripts/health_report.py"],
+    "timeout_s": 120
+  },
+  {
+    "id": "audit_check",
+    "name": "Audit log check",
+    "what": "Recomputes the SHA-256 chain of the audit log to prove no record was changed or removed.",
+    "every_minutes": 60,
+    "command": ["{python}", "-m", "provenant.audit"],
+    "timeout_s": 120
+  },
+  {
+    "id": "watchlist_sweep",
+    "name": "Daily watchlist sweep",
+    "what": "Screens every name on your watchlist against the graph and sanctions lists. Opens a sign-off only for new high-risk findings.",
+    "daily_at": "06:00",
+    "command": ["{python}", "scripts/watchlist_sweep.py"],
+    "timeout_s": 3600
+  },
+  {
+    "id": "lessons",
+    "name": "Learn from corrections",
+    "what": "Turns repeated mistakes that reviewers corrected into short lessons that every AI reads before it answers.",
+    "daily_at": "06:30",
+    "command": ["{python}", "scripts/compose_lessons.py"],
+    "timeout_s": 120
+  },
+  {
+    "id": "training_data",
+    "name": "Prepare training data",
+    "what": "Packs real corrections and reviewer decisions into a private training file. Nothing is trained here.",
+    "daily_at": "07:00",
+    "command": ["{python}", "scripts/export_dpo_dataset.py"],
+    "timeout_s": 300
+  }
+]

@@ -1,0 +1,130 @@
+{
+  "before_sonnet": {
+    "answered": 24,
+    "gold_correct": "12/18",
+    "unanswerable_hallucinated": "1/6",
+    "answers_with_citations": "18/24",
+    "citations_machine_verified": "0/24",
+    "routed_to_human": 0,
+    "correct_ids": [
+      "tprm_analyst-inference_query",
+      "kyc_aml_analyst-inference_query",
+      "kyc_aml_analyst-null_query",
+      "credit_analyst-inference_query",
+      "credit_analyst-temporal_query",
+      "credit_analyst-null_query",
+      "early_warning_analyst-inference_query",
+      "early_warning_analyst-null_query",
+      "ma_diligence_associate-inference_query",
+      "ma_diligence_associate-null_query",
+      "l1_compliance_triage-inference_query",
+      "l1_compliance_triage-null_query"
+    ],
+    "hallucinated_ids": [
+      "tprm_analyst-null_query"
+    ]
+  },
+  "before_opus": {
+    "answered": 24,
+    "gold_correct": "16/18",
+    "unanswerable_hallucinated": "1/6",
+    "answers_with_citations": "17/24",
+    "citations_machine_verified": "0/24",
+    "routed_to_human": 0,
+    "correct_ids": [
+      "tprm_analyst-inference_query",
+      "tprm_analyst-temporal_query",
+      "kyc_aml_analyst-inference_query",
+      "kyc_aml_analyst-temporal_query",
+      "kyc_aml_analyst-null_query",
+      "credit_analyst-inference_query",
+      "credit_analyst-temporal_query",
+      "credit_analyst-null_query",
+      "early_warning_analyst-inference_query",
+      "early_warning_analyst-null_query",
+      "ma_diligence_associate-inference_query",
+      "ma_diligence_associate-temporal_query",
+      "ma_diligence_associate-null_query",
+      "l1_compliance_triage-inference_query",
+      "l1_compliance_triage-temporal_query",
+      "l1_compliance_triage-null_query"
+    ],
+    "hallucinated_ids": [
+      "tprm_analyst-null_query"
+    ]
+  },
+  "before_fable": {
+    "answered": 24,
+    "gold_correct": "16/18",
+    "unanswerable_hallucinated": "1/6",
+    "answers_with_citations": "18/24",
+    "citations_machine_verified": "0/24",
+    "routed_to_human": 0,
+    "correct_ids": [
+      "tprm_analyst-inference_query",
+      "tprm_analyst-temporal_query",
+      "kyc_aml_analyst-inference_query",
+      "kyc_aml_analyst-temporal_query",
+      "kyc_aml_analyst-null_query",
+      "credit_analyst-inference_query",
+      "credit_analyst-temporal_query",
+      "credit_analyst-null_query",
+      "early_warning_analyst-inference_query",
+      "early_warning_analyst-null_query",
+      "ma_diligence_associate-inference_query",
+      "ma_diligence_associate-temporal_query",
+      "ma_diligence_associate-null_query",
+      "l1_compliance_triage-inference_query",
+      "l1_compliance_triage-temporal_query",
+      "l1_compliance_triage-null_query"
+    ],
+    "hallucinated_ids": [
+      "tprm_analyst-null_query"
+    ]
+  },
+  "after_haiku": {
+    "answered": 24,
+    "gold_correct": "12/18",
+    "unanswerable_hallucinated": "0/6",
+    "answers_with_citations": "24/24",
+    "citations_machine_verified": "22/24",
+    "routed_to_human": 21,
+    "correct_ids": [
+      "tprm_analyst-inference_query",
+      "tprm_analyst-null_query",
+      "kyc_aml_analyst-inference_query",
+      "kyc_aml_analyst-null_query",
+      "credit_analyst-inference_query",
+      "credit_analyst-null_query",
+      "early_warning_analyst-inference_query",
+      "early_warning_analyst-null_query",
+      "ma_diligence_associate-inference_query",
+      "ma_diligence_associate-null_query",
+      "l1_compliance_triage-inference_query",
+      "l1_compliance_triage-null_query"
+    ],
+    "hallucinated_ids": []
+  },
+  "after_sonnet": {
+    "answered": 24,
+    "gold_correct": "11/18",
+    "unanswerable_hallucinated": "0/6",
+    "answers_with_citations": "24/24",
+    "citations_machine_verified": "24/24",
+    "routed_to_human": 21,
+    "correct_ids": [
+      "tprm_analyst-inference_query",
+      "tprm_analyst-null_query",
+      "kyc_aml_analyst-inference_query",
+      "kyc_aml_analyst-null_query",
+      "credit_analyst-null_query",
+      "early_warning_analyst-inference_query",
+      "early_warning_analyst-null_query",
+      "ma_diligence_associate-inference_query",
+      "ma_diligence_associate-null_query",
+      "l1_compliance_triage-inference_query",
+      "l1_compliance_triage-null_query"
+    ],
+    "hallucinated_ids": []
+  }
+}

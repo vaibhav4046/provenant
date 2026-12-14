@@ -1,0 +1,13 @@
+{
+  "system": "haiku_provenant",
+  "model": "claude-haiku-5-5",
+  "suite": "brutal-60 (blind judge)",
+  "fully_correct": 29,
+  "partly_correct": 16,
+  "wrong": 15,
+  "judged": 60,
+  "halted": "8/10",
+  "verified_citations": 60,
+  "list_price_in_per_mtok": 0.1,
+  "list_price_out_per_mtok": 0.5
+}

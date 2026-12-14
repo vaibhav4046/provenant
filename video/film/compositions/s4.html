@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #05070b; font-family: "Geist", sans-serif; color: #f5f5f7; overflow: hidden; }
+    /* Live capture: the real Connect dock. Claude Code, Codex, Copilot, Local Ollama clicked, then Copy. */
+    #s4-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .s4-vid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-cam">
+      <!-- First 0.73 s: the clip's first frame held (0.1x); then 1.15x so the Codex click lands on the spoken "Codex" -->
+      <video id="s4-hold" class="clip s4-vid" src="assets/capture/dock.mp4" data-start="0" data-duration="0.73" data-media-start="0" data-playback-rate="0.1" data-track-index="1" muted playsinline></video>
+      <video id="s4-vid" class="clip s4-vid" src="assets/capture/dock.mp4" data-start="0.73" data-duration="6.12" data-media-start="0" data-playback-rate="1.15" data-track-index="2" muted playsinline></video>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const host = document.querySelector('[data-composition-id="s4"][data-start]');
+      const V = !!host && +host.getAttribute("data-height") > +host.getAttribute("data-width");
+      if (V) document.getElementById("s4-cam").parentElement.classList.add("v");
+      const FW = V ? 1080 : 1920, FH = V ? 1920 : 1080;
+      // Centre capture point (nx, ny) at zoom s, clamped so the 1920x1080 capture always fills the frame
+      const cam = (nx, ny, s) => {
+        s = Math.max(s, FW / 1920, FH / 1080);
+        const hx = FW / 2 / s, hy = FH / 2 / s;
+        nx = Math.min(Math.max(nx, hx), 1920 - hx);
+        ny = Math.min(Math.max(ny, hy), 1080 - hy);
+        return { x: FW / 2 - s * nx, y: FH / 2 - s * ny, scale: s };
+      };
+      const F = {
+        page: V ? cam(1390, 540, 1.78) : cam(960, 540, 1),
+        dock: V ? cam(1100, 600, 1.9) : cam(1388, 540, 1.6),
+        copy: V ? cam(1560, 520, 2.0) : cam(1388, 520, 1.7),
+      };
+      const at = (w, n) => window.__narrAt(w, n, "s4");
+      const tl = gsap.timeline({ paused: true });
+      // In from the dimmed landing page, then push onto the dock on "Connect the AI you use now"
+      tl.fromTo("#s4-cam", { ...F.page, opacity: 0 }, { ...F.page, opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.to("#s4-cam", { ...F.dock, duration: 0.9, ease: "power2.inOut" }, at("connect") + 0.1);
+      // "A local model.": ease toward the snippet as Copy turns to Copied
+      tl.to("#s4-cam", { ...F.copy, duration: 1.0, ease: "power2.inOut" }, at("model"));
+      // Exit: hard cut into the Workbench
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

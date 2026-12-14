@@ -1,0 +1,6 @@
+1. Kind: software (risk-evidence MCP server + dashboard). Type: Geist for display and body, JetBrains Mono only for data (hashes, ids, numbers, code).
+2. Palette (fixed): obsidian #05070B, glass rgba(255,255,255,0.06) + 20px blur + 1px rgba(255,255,255,0.14), text #F5F5F7 / #94A3B8, one accent #3B82F6, red #EF4444 only for hard-locks and superseded facts. No violet, no glow, no gradient text.
+3. Landing: hero = giant PROVENANT wordmark alone on top, then plain-words pitch + two actions left, the Connect dock (real host configs) right; then live sources strip; then "Measured, not claimed" with real benchmark numbers only.
+4. Dashboard: left rail, sticky status header (graph, fast mode, audit log), one task per tab: Overview, Workbench (ask, path graph, check draft), Sources, Decision Inbox, Risk rules.
+5. The ONE special moment: hovering the PROVENANT wordmark opens a soft lens that turns the letters into windows onto the live audit/data stream (real hashes, event types, rule ids); touch gets a slow sweep, reduced motion gets no drift.
+6. Motion budget: GSAP for the hero entrance, the lens follow (quickTo) and the one scroll moment (benchmark numbers count up once in view); CSS transitions for presses, tabs and cards (springy, interruptible, hover gated to fine pointers); nothing fades in just because it scrolled.

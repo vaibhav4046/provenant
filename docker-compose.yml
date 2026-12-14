@@ -1,0 +1,36 @@
+# Open-source HydraDB node (github.com/hydra-db/hydradb). NOT the hosted HydraDB API.
+# Ports bind to loopback only. Run `make up` (it calls scripts/setup_hydradb_dirs.sh first).
+services:
+  hydradb:
+    image: ghcr.io/hydra-db/hydradb:${HYDRADB_IMAGE_TAG:-latest}
+    container_name: provenant-hydradb
+    ports:
+      - "127.0.0.1:7687:7687"   # Bolt (SelfGraph HydraDBStore)
+      - "127.0.0.1:8443:8443"   # HTTP query API
+      - "127.0.0.1:9090:9090"   # admin: /readyz, /metrics
+    volumes:
+      - ${HYDRADB_STORE_DIR:-./.hydradb/store}:/data   # on Windows+WSL set a Linux path, e.g. ~/provenant-hydradb
+      - ./.hydradb/auth-token:/run/secrets/auth-token:ro
+    environment:
+      RUST_MIN_STACK: "33554432"
+      CLOUD_PROVIDER: local
+      LOCAL_PATH: /data
+      GRAPH_NAMESPACE: default
+      GRAPH_ID: default
+      GRAPH_CELL_ID: cell-0
+      GRAPH_CELLS: cell-0
+      GRAPH_NODE_ID: node-0
+      GRAPH_ADVERTISED_BOLT_ADDR: 127.0.0.1:7687
+      GRAPH_BOLT_NODE_ADDRESSES: node-0=127.0.0.1:7687
+      GRAPH_AUTH_TOKEN_FILE: /run/secrets/auth-token
+      GRAPH_ALLOW_PLAINTEXT: "true"
+      GRAPH_USAGE_REPORT_ENABLED: "false"     # no phone-home usage reports
+      GRAPH_QUERY_TELEMETRY_ENABLED: "false"
+      # Throughput: SelfGraph fans one retrieval out into ~200 small anchored reads; let them run concurrently
+      # and keep the working set cached (values tuned on a 12-core / 16 GB laptop; override per machine).
+      GRAPH_MAX_CONCURRENT_QUERIES: "${GRAPH_MAX_CONCURRENT_QUERIES:-64}"
+      GRAPH_SLATE_DB_CACHE_BYTES: "${GRAPH_SLATE_DB_CACHE_BYTES:-2147483648}"
+      GRAPH_DATA_CACHE_BYTES: "${GRAPH_DATA_CACHE_BYTES:-2147483648}"
+    # Readiness is polled from the host (scripts/wait_ready.sh -> http://127.0.0.1:9090/readyz) because the
+    # runtime image is not guaranteed to ship curl/wget for an in-container healthcheck.
+    restart: unless-stopped

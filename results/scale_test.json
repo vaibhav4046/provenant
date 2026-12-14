@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "purpose": "load and latency only, no accuracy claim",
+  "namespace": "scale_synthetic",
+  "generator": "seeded (seed=42); vendor i depends only on (seed, i); tiers are nested",
+  "queries_per_kind": 200,
+  "hardware": {
+    "cpu_count": 12,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "note": "client and HydraDB on the same machine (HydraDB in WSL); other workloads were running"
+  },
+  "tiers": {
+    "10000": {
+      "rows": 10000,
+      "records": {
+        "vendors": 10000,
+        "persons": 5000,
+        "edges_owned_by": 9999,
+        "edges_executive": 19998
+      },
+      "total_rows_written": 44997,
+      "load_seconds": 32.3,
+      "node_load_seconds": 2.0,
+      "load_rows_per_s": 1393.6,
+      "latency": {
+        "name_seek": {
+          "p50_ms": 4.73,
+          "p95_ms": 9.64,
+          "p99_ms": 45.16,
+          "mean_ms": 7.29,
+          "queries": 200,
+          "wrong_results": 0
+        },
+        "two_hop": {
+          "p50_ms": 9.81,
+          "p95_ms": 19.97,
+          "p99_ms": 32.04,
+          "mean_ms": 11.1,
+          "queries": 200,
+          "wrong_results": 0
+        },
+        "three_hop": {
+          "p50_ms": 9.93,
+          "p95_ms": 22.29,
+          "p99_ms": 30.05,
+          "mean_ms": 11.31,
+          "queries": 200,
+          "wrong_results": 0
+        }
+      },
+      "measured_utc": "2026-12-14T07:43:49Z",
+      "batch": 1000,
+      "parallel": 8
+    }
+  }
+}

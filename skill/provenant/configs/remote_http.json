@@ -1,0 +1,7 @@
+{
+  "comment": "For hosts that only take a URL (ChatGPT connectors, remote agents). Start: provenant-mcp --http --port 8765. Send the header X-Provenant-User to pick your own memory and queue",
+  "url": "http://127.0.0.1:8765/mcp",
+  "headers": {
+    "X-Provenant-User": "your-name"
+  }
+}

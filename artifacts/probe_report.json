@@ -1,0 +1,145 @@
+{
+  "namespace": "probe-1797229157",
+  "selfgraph_version": "0.3.0",
+  "hydradb_uri": "bolt://127.0.0.1:7687",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "probe": "http readyz",
+      "ok": true,
+      "ms": 1822.7,
+      "detail": {
+        "readyz": 200
+      }
+    },
+    {
+      "probe": "store connectivity + readiness()",
+      "ok": true,
+      "ms": 170.7,
+      "detail": {
+        "store": "SeekingHydraDBStore",
+        "reachable": true,
+        "namespace": "probe-1797229157"
+      }
+    },
+    {
+      "probe": "insert.text(facts=) idempotent + entity id derivation",
+      "ok": true,
+      "ms": 2356.2,
+      "detail": {
+        "entities": 3,
+        "relations": 1,
+        "sources": 1
+      }
+    },
+    {
+      "probe": "namespace isolation",
+      "ok": true,
+      "ms": 11.5,
+      "detail": {
+        "other_namespace_entities": 0
+      }
+    },
+    {
+      "probe": "contradiction supersede + revisions + as_of",
+      "ok": true,
+      "ms": 226.4,
+      "detail": {
+        "warnings": [
+          "relation_superseded"
+        ],
+        "revisions_of_retired": 1
+      }
+    },
+    {
+      "probe": "retrieve bfs/ppr depth=3 skip_hubs numbered",
+      "ok": true,
+      "ms": 56.3,
+      "detail": {
+        "bfs_evidence": 5,
+        "ppr_evidence": 5,
+        "kinds": [
+          "entity",
+          "passage",
+          "relation"
+        ]
+      }
+    },
+    {
+      "probe": "check_answerable answerable / missing entity",
+      "ok": true,
+      "ms": 34.2,
+      "detail": {
+        "answerable": "answerable",
+        "missing_entity": "not_answerable",
+        "missing": [
+          "founded",
+          "zorblaxian",
+          "dynamics"
+        ]
+      }
+    },
+    {
+      "probe": "check_answerable hub_only + retrieve hubs",
+      "ok": true,
+      "ms": 1706.6,
+      "detail": {
+        "verdict": "uncertain",
+        "hub_only": [
+          "['Quinn Left', 'Riley Right']"
+        ]
+      }
+    },
+    {
+      "probe": "check_citations valid [n] passes / fabricated [n+9000] fails",
+      "ok": true,
+      "ms": 414.3,
+      "detail": {
+        "valid_ok": true,
+        "fabricated_unknown": [
+          9120
+        ]
+      }
+    },
+    {
+      "probe": "direct OpenCypher edge/path extraction (RELATES, IN $ids)",
+      "ok": true,
+      "ms": 79.9,
+      "detail": {
+        "edges": 2,
+        "sv_to_source": {
+          "sv:4fa3acfe75e365454b1fbf9f": "art-1",
+          "sv:2e40b2f02a1e8463168c7467": "art-2"
+        }
+      }
+    },
+    {
+      "probe": "algo.SSpaths availability (informational)",
+      "ok": true,
+      "ms": 2.7,
+      "detail": {
+        "supported": true,
+        "rows": 0
+      }
+    },
+    {
+      "probe": "undirected untyped pattern rejected (subset check)",
+      "ok": true,
+      "ms": 2.1,
+      "detail": {
+        "rejected_as_documented": true,
+        "reason": "HydraDB query failed: OpenCypher query is not supported yet: relationship pattern must have exactly one type in Query engine"
+      }
+    },
+    {
+      "probe": "Cypher-injection / unicode names stored as data",
+      "ok": true,
+      "ms": 280.2,
+      "detail": {
+        "entities_before": 61,
+        "entities_after": 62
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Terminal</title>
+<style>
+  @font-face { font-family: "JB"; src: url("../film3/assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "JB"; src: url("../film3/assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  html, body { margin: 0; height: 100%; background: #07090d; }
+  .win { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #0e1117; border-bottom: 1px solid #1b2030; font: 12px "JB", monospace; color: #6b7385; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #262c3a; }
+  .bar span { margin-left: 10px; }
+  pre { flex: 1; margin: 0; padding: 20px 26px; overflow: hidden; font: 15px/1.5 "JB", monospace; color: #c9d1e1; white-space: pre-wrap; word-break: break-word; }
+  .p { color: #3b82f6; font-weight: 700; }
+  .cur { display: inline-block; width: 9px; height: 18px; background: #c9d1e1; vertical-align: -3px; }
+</style>
+</head>
+<body>
+<!-- Plain terminal frame. Text arrives only from the real process stdout (capture/record3.mjs pipes it in). -->
+<div class="win">
+  <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>provenant — terminal</span></div>
+  <pre id="t"><span class="p">PS D:\provenant&gt; </span><span id="cmd"></span><span class="cur" id="cur"></span></pre>
+</div>
+<script>
+  const t = document.getElementById("t"), cmd = document.getElementById("cmd"), cur = document.getElementById("cur");
+  window.typeChar = (c) => { cmd.textContent += c; };
+  window.out = (s) => { cur.before(document.createTextNode(s)); t.scrollTop = t.scrollHeight; };
+  window.toTop = () => { t.scrollTop = 0; };
+  window.scrollToText = (needle) => {
+    const i = t.textContent.indexOf(needle); if (i < 0) return false;
+    const r = document.createRange(); let n = 0, w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), node;
+    while ((node = w.nextNode())) { if (n + node.length > i) { r.setStart(node, i - n); break; } n += node.length; }
+    t.scrollTo({ top: t.scrollTop + r.getBoundingClientRect().top - 120, behavior: "smooth" }); return true;
+  };
+</script>
+</body>
+</html>
