@@ -36,7 +36,7 @@ Written in ASD-STE100 Simplified Technical English. Items marked [VERIFY] come f
 
 ## Before and after beat (new, from the analyst test)
 
-Plain AI (Claude Sonnet, no tools) answered 24 analyst tasks: 17 of 18 gold answers correct, but 0 of 24 citations could be checked by a machine. With Provenant: [VERIFY from results/personas/scorecard.md].
+Plain AI (Claude Sonnet, no tools) answered 24 analyst tasks: 12 of 18 gold answers correct, but 0 of 24 citations could be checked by a machine. With Provenant: [VERIFY from results/personas/scorecard.md].
 
 ## What you approve
 

@@ -22,7 +22,7 @@ Sources: `docs/RISK_ANALYST_USE_CASES.md` (sections 1, 7 and 8), `results/person
 
 1. **Stale facts look current.** CEOs change, companies merge, lawsuits close. FINRA's 2026 oversight report names "inaccurate client or market data" as a hallucination type.
 2. **Multi-hop links are missed.** Example TPRM question: "Is any owner or parent of this vendor on a sanctions list?". The answer needs facts from several documents, joined on entities.
-3. **Citations cannot be checked.** In our analyst test, plain Claude Sonnet (no tools) got 17 of 18 gold answers correct. But 0 of 24 citations were machine-verified.
+3. **Citations cannot be checked.** In our analyst test, plain Claude Sonnet (no tools) got 12 of 18 gold answers correct. But 0 of 24 citations were machine-verified.
 4. **No record and no named human.** An examiner must see why an alert was closed. The EU AI Act (Art. 12, Art. 14), FINRA 2026 and OCC Bulletin 2023-17 expect logs, monitoring records and human oversight.
 5. **Answers without evidence.** Plain Sonnet gave an answer to 1 of 6 questions that the evidence could not answer.
 

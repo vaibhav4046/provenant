@@ -18,9 +18,9 @@ Now ask an AI assistant "Who is the CEO?". A search-based assistant finds the te
 
 We gave 24 analyst tasks to plain Claude Sonnet, with no tools (`results/personas/scorecard.md`):
 
-- It got 17 of 18 gold answers correct.
+- It got 12 of 18 gold answers correct.
 - It gave an answer to 1 of 6 questions that the evidence could not answer.
-- 14 of 24 answers had citations.
+- 18 of 24 answers had citations.
 - 0 of 24 citations were machine-verified.
 
 The model is good. It knew famous 2023 facts. But a risk analyst cannot send "the model knew" to a reviewer. The reviewer asks "Where does that come from?" and "Is it still true?".

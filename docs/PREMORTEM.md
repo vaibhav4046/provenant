@@ -7,7 +7,7 @@ Status words: **CONFIRMED** = today's evidence shows the risk is real. **OPEN** 
 ## 1. The graph did not beat RAG where it counts
 
 - **Story:** Judges and buyers saw no clear accuracy gain. Frontier models already know famous public facts, so a graph adds little on public news.
-- **Evidence today: CONFIRMED (partly).** Plain Claude Sonnet, with no tools, answered 17 of 18 gold questions in our analyst test. These were famous 2023 events.
+- **Evidence today: CONFIRMED (partly).** Plain Claude Opus and Fable, with no tools, answered 16 of 18 gold questions in our blind analyst test (plain Sonnet: 12 of 18). These were famous 2023 events.
 - **Weak assumption:** "A graph gives higher accuracy on every question."
 - **Redesign:**
   - Report results per question type. The graph must win on temporal, multi-hop and unanswerable questions, where vector search is weak.

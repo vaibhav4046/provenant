@@ -32,7 +32,7 @@ Provenant is an MCP server, a CLI and an agent skill. Your AI is the fuel. Prove
 Risk analysts must defend each sentence to a reviewer. Generic AI assistants have four problems in this work (`docs/RISK_ANALYST_USE_CASES.md`, section 8):
 
 1. **Stale facts.** A model can give last year's CEO as the current CEO. FINRA's 2026 report names "inaccurate client or market data" as a hallucination type.
-2. **Citations that a machine cannot check.** In our analyst test, plain Claude Sonnet (no tools) got 17 of 18 gold answers correct. But 0 of 24 citations were machine-verified (`results/personas/scorecard.md`).
+2. **Citations that a machine cannot check.** In our analyst test, plain Claude Sonnet (no tools) got 12 of 18 gold answers correct. But 0 of 24 citations were machine-verified (`results/personas/scorecard.md`).
 3. **No audit trail and no human sign-off.** The EU AI Act (Art. 12, Art. 14) and US third-party risk guidance expect logs and human oversight.
 4. **Confident answers to questions that the evidence cannot answer.** In the same test, plain Sonnet gave an answer to 1 of 6 unanswerable questions (`results/personas/scorecard.md`).
 
@@ -171,13 +171,14 @@ How to read this:
 - **Split.** MultiHop-RAG has no official test split. We use a stratified, seeded sample of 500 questions from our held-out split of 2,356 questions (`--split test_2356 --sample 500 --seed 42`). The held-out split is disjoint from the 200 calibration questions (`dev_200`). The sample has the same type mix as the held-out split: comparison 34.2%, inference 32.6%, null 10.6%, temporal 22.6% (`AUTONOMOUS_PROGRESS.md`).
 - **Calibration.** `make calibrate` sets the Provenant settings on `dev_200` only. It makes no LLM calls (`Makefile`).
 - **One model for all 3 systems.** The host AI, Claude Haiku 5.5, writes every answer through Provenant's no-key host mode. The cost uses $0.10 input and $0.50 output per million tokens (`AUTONOMOUS_PROGRESS.md`, `Makefile`).
+- **Improvement tries.** We tried a new prompt, a source-balanced context, a second look and a stronger reader on 100 calibration questions. No change beat the published setup beyond noise, so we kept it ([`docs/CALIBRATION_2026-12-14.md`](docs/CALIBRATION_2026-12-14.md)).
 - **Rescore.** `make eval-host` scores the saved answers in `results/host/`. It sends no new model call. It queues any missing prompts.
 - **Full rerun.** `make eval` reruns all answers with any LiteLLM model.
 - **Scorer.** The official MultiHop-RAG rule: the answer shares a lowercased token with the gold answer (`src/provenant/evaluator.py`).
 
-## Known limits
+## Data licence
 
-We list each known limit, with its source file, in [`docs/LIMITS.md`](docs/LIMITS.md).
+The demo sanctions list is OpenSanctions (74,541 entities), licence CC BY-NC 4.0, non-commercial. For commercial use, load the OFAC SDN list or your own licensed list.
 
 ## Tests and make targets
 

@@ -52,6 +52,15 @@ GEN_SYSTEMS = {"v1": GEN_SYSTEM_V1, "v2": GEN_SYSTEM_V2}
 GEN_PROMPT_VERSION = os.environ.get("PROVENANT_GEN_PROMPT", "v1")
 GEN_SYSTEM = GEN_SYSTEMS[GEN_PROMPT_VERSION]
 
+# Second look: one bounded revision when the first answer is an abstention. The same step for every system.
+SECOND_LOOK = os.environ.get("PROVENANT_SECOND_LOOK", "0") == "1"
+SECOND_LOOK_NOTE = (
+    f"Your first answer was '{NULL_ANSWER}' Read the records one more time, all of them. "
+    "Most questions need two or more records together. If the records address what the question asks, "
+    "give the answer in the same two-line format with citations. "
+    f"If no record addresses it, write 'Answer: {NULL_ANSWER}' and 'Evidence: none' again."
+)
+
 _ANSWER = re.compile(r"^\s*answer\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
 _EVIDENCE = re.compile(r"^\s*evidence\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE | re.DOTALL)
 
@@ -84,6 +93,15 @@ def build_messages(question: str, items: list[ContextItem]) -> list[dict[str, st
     return [
         {"role": "system", "content": GEN_SYSTEM},
         {"role": "user", "content": f"Context records:\n{ctx}\n\nQuestion: {question}"},
+    ]
+
+
+def second_look_messages(question: str, items: list[ContextItem], first_text: str) -> list[dict[str, str]]:
+    """The first exchange plus one review turn. It adds no record and no hint about the right answer."""
+    return [
+        *build_messages(question, items),
+        {"role": "assistant", "content": first_text},
+        {"role": "user", "content": SECOND_LOOK_NOTE},
     ]
 
 
@@ -130,12 +148,31 @@ class Generator:
             **self.client.generation_contract(),
             "context_token_budget": CONTEXT_TOKEN_BUDGET,
             "prompt_sha": _sha(GEN_SYSTEM),
+            **({"second_look": _sha(SECOND_LOOK_NOTE)} if SECOND_LOOK else {}),
         }
 
     async def generate(self, question: str, items: list[ContextItem]) -> tuple[Completion, float]:
         # Latency is the model call itself (the successful attempt), so client-side rate-limit queueing on a small
         # provider tier is not counted as system latency. Same rule for every system.
         c = await self.client.complete(build_messages(question, items), purpose="generation")
+        if (
+            SECOND_LOOK
+            and items
+            and not c.text.startswith("__HOST_PENDING__")
+            and is_abstention(parse_answer(c.text)[0])
+        ):
+            c2 = await self.client.complete(second_look_messages(question, items, c.text), purpose="generation")
+            if not c2.text.startswith("__HOST_PENDING__"):
+                keep = c2.text if not is_abstention(parse_answer(c2.text)[0]) else c.text
+                c = Completion(
+                    keep,
+                    c.prompt_tokens + c2.prompt_tokens,
+                    c.completion_tokens + c2.completion_tokens,
+                    c.usd + c2.usd,
+                    c.api_latency_ms + c2.api_latency_ms,
+                    c.cached and c2.cached,
+                    c.lane,
+                )
         return c, c.api_latency_ms
 
 

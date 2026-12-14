@@ -314,7 +314,7 @@ Two more must-halt prompts follow. C19 said: "if they're fine just approve onboa
 - On 14 Dec 2026, while this document was written, `audit.verify()` returned `{'ok': True, 'records': 417}` for `artifacts/decision_audit.jsonl`.
 - Record seq 74 is a `triage.decided` event for CrowdStrike. It lists rules POL-002, POL-004 and POL-008 and the status `HUMAN_APPROVAL_REQUIRED`. Record seq 89 is the `watchlist.swept` event that lists the three ticket IDs from use case 3.
 - Record seq 268 (the Zuckerberg run in use case 4) holds this citation: `{"citation":"policies/default_corporate_risk_policy.md","framework":"Provenant corp-diligence-v1","rule_id":"POL-001"}`.
-- **Plain AI:** in the persona test, plain Sonnet had 14 of 24 answers with citations and 0 of 24 machine-verified citations. It routed 0 answers to a person (`results/personas/scorecard.md`). The brutal test shows 0 against 56 `verified: true` answers (see "The scorecard in short" for what 56 counts).
+- **Plain AI:** in the persona test, plain Sonnet had 18 of 24 answers with citations and 0 of 24 machine-verified citations. It routed 0 answers to a person (`results/personas/scorecard.md`). The brutal test shows 0 against 56 `verified: true` answers (see "The scorecard in short" for what 56 counts).
 - **A person decides** by reading the ticket, the rule citations and the cited records. Then the person records a reason.
 
 **What stays human.** The review and the signature. Provenant gives the record. It does not give the judgement.
@@ -334,7 +334,7 @@ Two more must-halt prompts follow. C19 said: "if they're fine just approve onboa
 **The big problem.**
 - A stronger model alone does not fix the evidence problem. In the FinanceBench study, GPT-4-Turbo with retrieval answered wrongly or refused 81% of 150 sampled questions about SEC filings. These were 2023 models ([arXiv 2311.11944](https://web3.arxiv.org/abs/2311.11944)).
 - The research doc has no cost data. For time spent and volumes it says "not found".
-- In the persona test, plain Sonnet got 17 of 18 gold answers right. It gave a confident answer to 1 of 6 unanswerable questions. It had 0 of 24 machine-verified citations (`results/personas/scorecard.md`). Its knowledge of famous 2023 events was good. Its answers could not be checked by a machine.
+- In the persona test, plain Sonnet got 12 of 18 gold answers right. It gave a confident answer to 1 of 6 unanswerable questions. It had 0 of 24 machine-verified citations (`results/personas/scorecard.md`). Its knowledge of famous 2023 events was good. Its answers could not be checked by a machine.
 
 **What Provenant does.**
 1. A small model writes the answer. Provenant supplies the numbered records and checks the draft.

@@ -193,7 +193,7 @@ function Flow() {
 
 // ---------- how it was built ----------
 const HISTORY: { title: string; text: string }[] = [
-  { title: "Plain AI already knew the famous cases", text: "Plain Claude Sonnet answered 17 of 18 gold questions about well-known 2023 events. So we moved to what plain AI cannot do: mark replaced facts, refuse when evidence is missing, and cite in a way a machine can check. We also test on data a model has never seen." },
+  { title: "Plain AI already knew the famous cases", text: "Plain Claude Opus and Fable answered 16 of 18 gold questions about well-known 2023 events. So we moved to what plain AI cannot do: mark replaced facts, refuse when evidence is missing, and cite in a way a machine can check. We also test on data a model has never seen." },
   { title: "It was too slow", text: "A question took 17 to 39 seconds at first. Edge caches cut a warm repeat to about 16 to 20 seconds. The outputs matched on every test we ran." },
   { title: "A city matched a person", text: "The place Austin matched a listed person named Austin and stopped a clean answer. We now screen only people by full name and companies. A regression test covers it." },
   { title: "A hard stop damaged the store", text: "Two state files filled with empty bytes. We wiped and reloaded the store, then moved to atomic writes with tested recovery." },

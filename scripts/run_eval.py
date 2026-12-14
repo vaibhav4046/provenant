@@ -141,7 +141,9 @@ async def run_paired(
         nonlocal stopped, done
         pending = []
         for n in systems:
-            hit = stores[n].get(q.qid, fps[n]) or finalize_host(parked[n].get(q.qid, fps[n]), router.client)
+            hit = stores[n].get(q.qid, fps[n]) or await finalize_host(
+                parked[n].get(q.qid, fps[n]), router.client, q.query
+            )
             if hit is not None:
                 if stores[n].get(q.qid, fps[n]) is None:
                     stores[n].put(fps[n], hit)
@@ -203,16 +205,25 @@ async def run_paired(
     return {n: [out[n][q.qid] for q in questions if q.qid in out[n]] for n in systems}, stopped
 
 
-def finalize_host(parked: SystemAnswer | None, client: LLMClient) -> SystemAnswer | None:
+async def finalize_host(parked: SystemAnswer | None, client: LLMClient, question: str = "") -> SystemAnswer | None:
     """A parked host-mode answer plus the host AI's text -> the scored answer, with no second retrieval."""
     if parked is None:
         return None
-    text = client.host_answer(parked.response[len(HOST_PENDING) :])
+    raw = parked.response
+    text = client.host_answer(raw[len(HOST_PENDING) :]) if raw.startswith(HOST_PENDING) else raw
     if text is None:
         return None
     short, evidence = parse_answer(text)
     abstained = is_abstention(short)
-    ct = count_tokens(text)
+    pt, ct = parked.usage.prompt_tokens, count_tokens(text)
+    if generator.SECOND_LOOK and abstained and parked.context and question:  # one bounded revision, every system
+        c = await client.complete(generator.second_look_messages(question, parked.context, text), purpose="generation")
+        if c.text.startswith(HOST_PENDING):
+            return None  # the review prompt is queued; the next run scores it
+        pt, ct = pt + c.prompt_tokens, ct + count_tokens(c.text)
+        short2, evidence2 = parse_answer(c.text)
+        if not is_abstention(short2):
+            text, short, evidence, abstained = c.text, short2, evidence2, False
     return parked.model_copy(
         update={
             "answer": short,
@@ -221,7 +232,7 @@ def finalize_host(parked: SystemAnswer | None, client: LLMClient) -> SystemAnswe
             "abstain_reason": "generator" if abstained else None,
             "citations": citation_report(evidence, parked.context, abstained),
             "usage": parked.usage.model_copy(
-                update={"completion_tokens": ct, "usd": client.price.cost(parked.usage.prompt_tokens, ct)}
+                update={"prompt_tokens": pt, "completion_tokens": ct, "usd": client.price.cost(pt, ct)}
             ),
         }
     )
@@ -298,6 +309,7 @@ async def main() -> int:
     ap.add_argument(
         "--reuse-retrieval-from", default=None, help="prompt version whose parked retrieval to reuse, e.g. v1"
     )
+    ap.add_argument("--reuse-model", default=None, help="model of the run whose parked retrieval to reuse")
     args = ap.parse_args()
     seed_everything()
     s = get_settings()
@@ -334,10 +346,13 @@ async def main() -> int:
         print(f"lanes: {[(ln.name, ln.model) for ln in client.lanes]}")
         reuse = None
         if args.reuse_retrieval_from:
-            current = generator.GEN_SYSTEM
-            generator.GEN_SYSTEM = generator.GEN_SYSTEMS[args.reuse_retrieval_from]
+            current, look = generator.GEN_SYSTEM, generator.SECOND_LOOK
+            generator.GEN_SYSTEM, generator.SECOND_LOOK = generator.GEN_SYSTEMS[args.reuse_retrieval_from], False
+            model = client.model
+            client.model = args.reuse_model or model  # retrieval does not depend on the answering model
             reuse = {name: system_fingerprint(system, s) for name, system in systems.items()}
-            generator.GEN_SYSTEM = current
+            client.model = model
+            generator.GEN_SYSTEM, generator.SECOND_LOOK = current, look
         got_all, stopped = await run_paired(systems, stores, fps, questions, router, args.concurrency, reuse)
         for name, got in got_all.items():
             if stopped or len(got) < len(questions):
