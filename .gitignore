@@ -16,7 +16,6 @@ web/dist/
 web/*.tsbuildinfo
 provenant-src.tar.gz
 provenant.bundle
-artifacts/extractions.jsonl
 artifacts/dlq.jsonl
 artifacts/*.sqlite
 artifacts/chunks.jsonl

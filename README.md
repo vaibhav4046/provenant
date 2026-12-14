@@ -187,6 +187,8 @@ How to read this:
 | `make health` | Early-warning signals from `docs/PREMORTEM.md`. Exit 2 if a limit is broken. |
 | `make up` / `make down` | Starts or stops HydraDB (Docker, or a native `graph-node`). |
 | `make data`, `make ingest`, `make calibrate` | Gets the dataset, builds the graph, sets the settings on `dev_200`. |
+
+**Rerun the benchmark from a fresh clone.** `make data` gets the dataset. `make ingest` reads the saved extractions in `artifacts/extractions.jsonl`, so it calls no LLM. `make eval-host` then rescores the saved Claude answers in `results/host/`. It needs HydraDB running (`docker compose up -d`) and a few minutes of local embedding work. A new answer needs your AI: `make eval-host` queues each missing prompt in `results/host/pending.jsonl`.
 | `make eval-host`, `make eval`, `make eval-smoke` | Benchmark: rescore host answers, full rerun, quick run on `dev_200`. |
 | `make mcp`, `make api`, `make ui` | MCP server on stdio, FastAPI on :8000, dashboard on :5173. |
 | `make load-sanctions`, `make sweep`, `make scale-test` | Sanctions index, watchlist sweep, synthetic scale test. |

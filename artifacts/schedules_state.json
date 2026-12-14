@@ -19,10 +19,10 @@
   "next_run": "2026-12-15T07:00:00Z"
  },
  "vault_sync": {
-  "last_output": "{\"export\": {\"vault\": \"D:\\\\provenant-vault\", \"decisions\": 442, \"files_written\": 0}, \"memory_in\": {\"waiting\": \"the graph rejected the last import; trying again later\"}, \"needs_attention\": true}",
-  "last_run": "2026-12-14T16:23:44Z",
+  "last_output": "{\"export\": {\"vault\": \"D:\\\\provenant-vault\", \"decisions\": 442, \"files_written\": 0}, \"memory_in\": {\"error\": \"StoreError: HydraDB query failed: {neo4j_code: Neo.DatabaseError.General.UnknownError} {message: internal query execution error} {gql_status: 50N42} {gql_status_description: error: general processing exception - \"}, \"needs_attention\": true}",
+  "last_run": "2026-12-14T16:34:36Z",
   "last_status": "attention",
-  "next_run": "2026-12-14T16:28:44Z"
+  "next_run": "2026-12-14T16:39:36Z"
  },
  "watchlist_sweep": {
   "next_run": "2026-12-15T06:00:00Z"
