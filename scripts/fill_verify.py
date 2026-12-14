@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ["README.md", "GTM.md", "docs/X_ARTICLE_DRAFT.md", "video/BRIEF_AND_SCRIPT.md"]
+DOCS = ["README.md", "GTM.md", "docs/X_ARTICLE.md", "video/BRIEF_AND_SCRIPT.md"]
 PLACEHOLDER = re.compile(r"\[VERIFY: ([^\]]+)\]")
 
 

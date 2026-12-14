@@ -83,7 +83,7 @@ Early warning: fewer than 2 design partners by the end of Q1 2027 (`docs/PREMORT
 1. **Open-source credibility first.**
    - Publish the benchmark harness, the split file and the saved host answers. Anyone can rescore with `make eval-host` or rerun with `make eval` (`docs/PREMORTEM.md`, cause 2).
    - Send fixes upstream. We filed [hydra-db/selfgraph#1496](https://github.com/hydra-db/selfgraph/issues/1496) and [hydra-db/selfgraph#1497](https://github.com/hydra-db/selfgraph/issues/1497).
-2. **Content.** The X article (`docs/X_ARTICLE_DRAFT.md`) and the launch film (`video/BRIEF_AND_SCRIPT.md`). Both use only measured numbers.
+2. **Content.** The X article (`docs/X_ARTICLE.md`) and the launch film (`video/BRIEF_AND_SCRIPT.md`). Both use only measured numbers.
 3. **Land with seats. Expand with watchlists.** Monitoring is a recurring task that a partner can measure.
 
 ## 8. Risks
