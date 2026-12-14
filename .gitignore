@@ -46,15 +46,14 @@ scratch_oss/
 scratch_runs/
 .agents/
 skills-lock.json
-results/host/parked/
-results/host/waves/
 *.log
 web/tsconfig.tsbuildinfo
 video/.rtmp/
 video/film*/frames/
 video/film*/renders/
 video/**/.cache/
-results/host/
+results/host/pending.jsonl
+results/host/waves/
 video/capture/_rec/
 video/film/assets/capture/*_raw.mp4
 video/film-v/

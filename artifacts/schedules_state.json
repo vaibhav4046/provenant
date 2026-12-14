@@ -1,16 +1,16 @@
 {
  "audit_check": {
   "last_output": "{\n  \"ok\": true,\n  \"records\": 1125,\n  \"head\": \"c333af5370f9728600aa78de0bfd6a1f1d4198097045c80b093258be122afeee\"\n}",
-  "last_run": "2026-12-14T15:23:21Z",
+  "last_run": "2026-12-14T16:23:22Z",
   "last_status": "ok",
-  "next_run": "2026-12-14T16:23:21Z"
+  "next_run": "2026-12-14T17:23:22Z"
  },
  "health_check": {
   "enabled": true,
-  "last_output": "         191952.0 (limit 15000)  analysts stop using a tool slower than ~15 s per question\n  BREACH citation_fail_pct              20.5 (limit 20)  host model or packet drifting: drafts cite records that do not exist\n  BREACH escalation_pct                 97.2 (limit 50)  alert fatigue: if most answers need sign-off, reviewers rubber-stamp\n  ok     false_positive_close_pct       None (limit 30)  rules too noisy: reviewers close escalations as false positives\n  ok     abstain_pct                     1.5 (limit 60)  graph coverage gap: the corpus no longer matches what users ask\n  ok     oldest_pending_ticket_h         6.2 (limit 24)  human bottleneck: decisions wait longer than a working day",
-  "last_run": "2026-12-14T15:09:23Z",
+  "last_output": "         191952.0 (limit 15000)  analysts stop using a tool slower than ~15 s per question\n  BREACH citation_fail_pct              20.5 (limit 20)  host model or packet drifting: drafts cite records that do not exist\n  BREACH escalation_pct                 97.2 (limit 50)  alert fatigue: if most answers need sign-off, reviewers rubber-stamp\n  ok     false_positive_close_pct       None (limit 30)  rules too noisy: reviewers close escalations as false positives\n  ok     abstain_pct                     1.5 (limit 60)  graph coverage gap: the corpus no longer matches what users ask\n  ok     oldest_pending_ticket_h         7.2 (limit 24)  human bottleneck: decisions wait longer than a working day",
+  "last_run": "2026-12-14T16:09:44Z",
   "last_status": "attention",
-  "next_run": "2026-12-14T16:09:23Z"
+  "next_run": "2026-12-14T17:09:44Z"
  },
  "lessons": {
   "next_run": "2026-12-15T06:30:00Z"
@@ -20,9 +20,9 @@
  },
  "vault_sync": {
   "last_output": "{\"export\": {\"vault\": \"D:\\\\provenant-vault\", \"decisions\": 442, \"files_written\": 0}, \"memory_in\": {\"waiting\": \"the graph rejected the last import; trying again later\"}, \"needs_attention\": true}",
-  "last_run": "2026-12-14T15:56:45Z",
+  "last_run": "2026-12-14T16:23:44Z",
   "last_status": "attention",
-  "next_run": "2026-12-14T16:01:45Z"
+  "next_run": "2026-12-14T16:28:44Z"
  },
  "watchlist_sweep": {
   "next_run": "2026-12-15T06:00:00Z"
