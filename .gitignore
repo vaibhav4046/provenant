@@ -66,3 +66,7 @@ video/**/.hyperframes/
 video/capture/live_cli/task_*.jsonl
 !video/capture/live_cli/task_*.public.jsonl
 video/capture/live_cli/*.log
+artifacts/*.db-wal
+artifacts/*.db-shm
+video/capture/_rec*/
+video/out/
