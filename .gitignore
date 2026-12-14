@@ -63,3 +63,6 @@ artifacts/*.corrupt
 video/**/.hyperframes/
 **/CLAUDE.md
 **/AGENTS.md
+video/capture/live_cli/task_*.jsonl
+!video/capture/live_cli/task_*.public.jsonl
+video/capture/live_cli/*.log

@@ -1,0 +1,9 @@
+{
+ "started_unix": 1797285231.1387472,
+ "wall_seconds": 165.7,
+ "tasks": {
+  "vendor": "I am a third-party risk analyst. Did Okta report a security breach in late 2023, and what was affected? Get the evidence with provenant_prepare_evidence, write a short answer that cites each claim as [n], then check it with provenant_verify_and_commit. Tell me the answer, the citation check result, and whether a person must sign.",
+  "leadership": "I am a risk analyst. According to the records, who was the CEO of OpenAI on 18 November 2023, and who is the CEO after 21 November 2023? Get the evidence with provenant_prepare_evidence, write a short answer that cites each claim as [n], then check it with provenant_verify_and_commit. Tell me the answer, the citation check result, and whether a person must sign.",
+  "payee": "I am a payments analyst. A new payee named Farah Exchange asks for a wire. Screen the name with provenant_screen_entity. Tell me what it found and whether a person must decide."
+ }
+}

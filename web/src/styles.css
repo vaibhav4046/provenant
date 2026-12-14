@@ -211,8 +211,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--blue); width: 
 .dock-host:hover { color: var(--ink); background: var(--glass); }
 .dock-host .mark { transition: transform 220ms var(--spring), color var(--fast); }
 .dock-host:active { transform: scale(0.98); }
-.dock-host[aria-selected="true"] { color: var(--ink); background: var(--glass-3); }
-.dock-host[aria-selected="true"] .mark { color: var(--blue-h); }
+.dock-host:hover .mark { color: color-mix(in oklab, var(--brand, var(--blue-h)) 75%, var(--ink)); }
+.dock-host[aria-selected="true"] { color: var(--ink); background: color-mix(in oklab, var(--brand, var(--blue-h)) 12%, var(--glass-3)); box-shadow: inset 2px 0 0 var(--brand, var(--blue-h)); }
+.dock-host[aria-selected="true"] .mark { color: var(--brand, var(--blue-h)); transform: scale(1.12); }
 .dock-swap { display: flex; flex-direction: column; gap: 0.9rem; animation: swap 240ms var(--out-expo) both; }
 .dock-panel { padding: 1.1rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
 .snippet { margin: 0; border-radius: var(--r-md); border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.55); overflow: hidden; }

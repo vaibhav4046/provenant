@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { CopyButton } from "../ui";
 import { ClaudeMark, CopilotMark, CursorMark, OllamaMark, OpenAIMark, SparkleMark } from "./logos";
 
@@ -19,6 +19,8 @@ interface Host {
   id: string;
   label: string;
   Mark: (p: { size?: number }) => JSX.Element;
+  /** Brand colour of the mark, shown on the selected and hovered tab. */
+  brand?: string;
   json: Snippet[];
   install: Snippet[];
 }
@@ -74,6 +76,16 @@ const MODES: { id: ModeId; label: string }[] = [
   { id: "prompt", label: "Paste a prompt" },
 ];
 
+// Brand colours (each is the owner's public brand colour, readable on the dark dock).
+const BRAND = new Map<Host["Mark"], string>([
+  [ClaudeMark, "#D97757"],
+  [OpenAIMark, "#10A37F"],
+  [CursorMark, "#F4F4F5"],
+  [SparkleMark, "#8AB4F8"],
+  [CopilotMark, "#A371F7"],
+  [OllamaMark, "#FFFFFF"],
+]);
+
 export function ConnectDock() {
   const [hostId, setHostId] = useState(HOSTS[1].id);
   const [mode, setMode] = useState<ModeId>("install");
@@ -113,6 +125,7 @@ export function ConnectDock() {
               aria-controls="dock-panel"
               tabIndex={h.id === hostId ? 0 : -1}
               className="dock-host"
+              style={{ "--brand": h.brand ?? BRAND.get(h.Mark) } as CSSProperties}
               onClick={() => setHostId(h.id)}
             >
               <h.Mark />
