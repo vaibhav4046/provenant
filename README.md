@@ -27,7 +27,8 @@ Three real sessions run at the same time (real run, 166 s, shown faster; `video/
 
 The other two answers wait as tickets. A person must sign each one.
 
-- [Launch film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4).
+- [Launch reel, 38 s](docs/media/provenant_launch.mp4) ([vertical cut](docs/media/provenant_launch_9x16.mp4)): the numbers in 38 seconds.
+- [Demo film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4): the full walk-through with the real Claude Code session.
 - Live site: <https://provenant-theta.vercel.app>.
 
 ## What it is

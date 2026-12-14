@@ -26,4 +26,5 @@ Provenant minus vector RAG: +7.0 points (95% CI +2.6 to +11.4). Against reranked
 
 - Code: https://github.com/vaibhav4046/provenant
 - Site: https://provenant-theta.vercel.app
+- Launch reel (38 s): https://github.com/vaibhav4046/provenant/raw/main/docs/media/provenant_launch.mp4
 - Demo film (73 s): https://github.com/vaibhav4046/provenant/blob/main/docs/media/provenant_demo.mp4
