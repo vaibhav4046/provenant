@@ -130,7 +130,7 @@ How to read this:
 - Provenant is better than plain vector RAG. The interval does not include zero.
 - Provenant and a reranked vector RAG are tied on accuracy. The interval includes zero.
 - Provenant finds the right evidence more often (hit@4 78.7%, against 58.6% and 70.3%).
-- Provenant is slower. One question takes about 117 s on our test machine, against 22 s for rerank.
+- Provenant is slower. One question takes about 117 s on our test machine, against 22 s for rerank. That figure comes from 24 questions in parallel. One question at a time, on an idle machine, 10 random test questions took a median of 38.8 s (range 9.3 s to 140.3 s, first question cold). Each question reads the graph hop by hop. The time buys the checked path and the audit record. A risk analyst waits for a person to sign anyway.
 - All 3 systems answer "Insufficient information" on many answerable questions, because the host AI follows a strict rule: one unsupported clause means no answer. Provenant does this 177 times, plain vector RAG 216 times and reranked RAG 172 times (`results/metrics.json`, `over_abstained_on_answerable`).
 
 ### Same questions, different models
