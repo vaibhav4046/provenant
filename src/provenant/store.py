@@ -141,15 +141,34 @@ class Store:
 
     # tickets ----------------------------------------------------------------------------------------------
     def open_ticket(
-        self, bundle_id: str | None, tier: str, rules: list[str], summary: str, data: dict[str, Any]
+        self,
+        bundle_id: str | None,
+        tier: str,
+        rules: list[str],
+        summary: str,
+        data: dict[str, Any],
+        supersede: bool = False,
     ) -> str:
+        """Open a ticket. With supersede, a revised draft replaces the earlier pending ticket of the same bundle.
+
+        A watchlist sweep opens one ticket for each rule on one bundle, so it does not use supersede.
+        """
         tid = "TKT-" + uuid.uuid4().hex[:10].upper()
         data = {**data, "tenant": data.get("tenant") or current_tenant()}
-        self._x(
-            "INSERT INTO tickets (id, created, status, bundle_id, risk_tier, rules, summary, data) "
-            "VALUES (?,?,?,?,?,?,?,?)",
-            (tid, time.time(), "PENDING", bundle_id, tier, json.dumps(rules), summary[:500], json.dumps(data)),
-        )
+        now = time.time()
+        with self._lock:
+            if bundle_id and supersede:  # one ticket for each question, not one for each draft
+                self._db.execute(
+                    "UPDATE tickets SET status='VOID', disposition='VOID_SUPERSEDED', reviewer='system', "
+                    "rationale=?, decided=? WHERE bundle_id=? AND status='PENDING'",
+                    (f"Superseded by {tid}: a revised draft for the same evidence bundle.", now, bundle_id),
+                )
+            self._db.execute(
+                "INSERT INTO tickets (id, created, status, bundle_id, risk_tier, rules, summary, data) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (tid, now, "PENDING", bundle_id, tier, json.dumps(rules), summary[:500], json.dumps(data)),
+            )
+            self._db.commit()
         return tid
 
     @staticmethod
@@ -160,8 +179,9 @@ class Store:
         return t
 
     @staticmethod
-    def _where(status: str | None, tenant: str | None, risk: str | None = None, rule: str | None = None,
-               q: str | None = None) -> tuple[str, list[Any]]:
+    def _where(
+        status: str | None, tenant: str | None, risk: str | None = None, rule: str | None = None, q: str | None = None
+    ) -> tuple[str, list[Any]]:
         parts: list[tuple[str, Any]] = []
         if status:
             parts.append(("status=?", status))
@@ -176,21 +196,33 @@ class Store:
             parts.append(("summary LIKE ? ESCAPE '\\'", f"%{like}%"))
         return (" WHERE " + " AND ".join(p for p, _ in parts) if parts else ""), [a for _, a in parts]
 
-    def tickets(self, status: str | None = "PENDING", limit: int = 100, tenant: str | None = None
-                ) -> list[dict[str, Any]]:
+    def tickets(
+        self, status: str | None = "PENDING", limit: int = 100, tenant: str | None = None
+    ) -> list[dict[str, Any]]:
         where, args = self._where(status, tenant)
-        return [self._ticket(r) for r in
-                self._x(f"SELECT * FROM tickets{where} ORDER BY created DESC LIMIT ?", (*args, limit))]
+        return [
+            self._ticket(r)
+            for r in self._x(f"SELECT * FROM tickets{where} ORDER BY created DESC LIMIT ?", (*args, limit))
+        ]
 
-    def query_tickets(self, status: str | None = "PENDING", risk: str | None = None, rule: str | None = None,
-                      q: str | None = None, tenant: str | None = None, limit: int = 50, offset: int = 0,
-                      oldest_first: bool = False) -> dict[str, Any]:
+    def query_tickets(
+        self,
+        status: str | None = "PENDING",
+        risk: str | None = None,
+        rule: str | None = None,
+        q: str | None = None,
+        tenant: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+        oldest_first: bool = False,
+    ) -> dict[str, Any]:
         """Filtered page plus facet counts. Counts ignore the risk and rule filters, so the chips stay usable."""
         where, args = self._where(status, tenant, risk, rule, q)
         total = self._x(f"SELECT COUNT(*) FROM tickets{where}", tuple(args))[0][0]
         order = "ASC" if oldest_first else "DESC"
-        rows = self._x(f"SELECT * FROM tickets{where} ORDER BY created {order} LIMIT ? OFFSET ?",
-                       (*args, limit, offset))
+        rows = self._x(
+            f"SELECT * FROM tickets{where} ORDER BY created {order} LIMIT ? OFFSET ?", (*args, limit, offset)
+        )
         fw, fargs = self._where(status, tenant, None, None, q)
         by_risk: dict[str, int] = {}
         by_rule: dict[str, int] = {}
@@ -198,8 +230,11 @@ class Store:
             by_risk[r["risk_tier"]] = by_risk.get(r["risk_tier"], 0) + 1
             for rid in json.loads(r["rules"]):
                 by_rule[rid] = by_rule.get(rid, 0) + 1
-        return {"items": [self._ticket(r) for r in rows], "total": total,
-                "counts": {"by_risk": by_risk, "by_rule": by_rule}}
+        return {
+            "items": [self._ticket(r) for r in rows],
+            "total": total,
+            "counts": {"by_risk": by_risk, "by_rule": by_rule},
+        }
 
     def tenants(self) -> dict[str, dict[str, int]]:
         """tenant -> {"notes": memory docs, "waiting": pending tickets}, for tenants the state file knows."""
@@ -251,15 +286,22 @@ class Store:
         sha = self._doc_sha(text)
         if self._x("SELECT 1 FROM memory_docs WHERE sha=?", (sha,)):
             return False
-        self._x("INSERT INTO memory_docs (sha, source, path, title, added, text, tenant) VALUES (?,?,?,?,?,?,?)",
-                (sha, source, path, title, time.time(), text, current_tenant()))
+        self._x(
+            "INSERT INTO memory_docs (sha, source, path, title, added, text, tenant) VALUES (?,?,?,?,?,?,?)",
+            (sha, source, path, title, time.time(), text, current_tenant()),
+        )
         return True
 
     def memory_docs(self, tenant: str | None = None) -> list[dict[str, Any]]:
         where, args = (" WHERE COALESCE(tenant,'default')=?", (tenant,)) if tenant else ("", ())
-        return [dict(r) for r in self._x(
-            "SELECT sha, source, path, title, added, text, COALESCE(tenant,'default') AS tenant "
-            f"FROM memory_docs{where}", args)]
+        return [
+            dict(r)
+            for r in self._x(
+                "SELECT sha, source, path, title, added, text, COALESCE(tenant,'default') AS tenant "
+                f"FROM memory_docs{where}",
+                args,
+            )
+        ]
 
     def job(self, kind: str, target: str) -> str:
         jid = "job_" + uuid.uuid4().hex[:12]
@@ -298,8 +340,18 @@ class Store:
         self._x(
             "INSERT INTO usage (ts, tool, status, ms, packet_tokens, rag_tokens, llm_tokens, cache_hit, compute_tier, "
             "tenant) VALUES (?,?,?,?,?,?,?,?,?,?)",
-            (time.time(), tool, status, ms, packet_tokens, rag_tokens, llm_tokens, int(cache_hit), compute_tier,
-             current_tenant()),
+            (
+                time.time(),
+                tool,
+                status,
+                ms,
+                packet_tokens,
+                rag_tokens,
+                llm_tokens,
+                int(cache_hit),
+                compute_tier,
+                current_tenant(),
+            ),
         )
 
     def usage_summary(self) -> dict[str, Any]:

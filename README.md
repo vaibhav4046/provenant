@@ -15,6 +15,18 @@ Written in ASD-STE100 Simplified Technical English. Each number in this file has
 
 ## Demo
 
+<img src="docs/media/demo_connect.svg" alt="A terminal types: claude mcp add provenant -- provenant-mcp. Then it shows provenant: connected and five tool names." width="800">
+
+Connect Provenant to Claude Code with one line.
+
+<img src="docs/media/demo_async.svg" alt="Three terminal panes replay one real run of three Claude Code sessions. The payee check ends first with: Yes, a person must decide. Halt the wire. The OpenAI CEO question and the Okta breach question each end with a ticket." width="1200">
+
+Three real sessions run at the same time (real run, 166 s, shown faster; `video/capture/live_cli/run_meta.json`). The payee check ends first: halt the wire.
+
+<img src="docs/media/demo_inbox.svg" alt="A list named Needs your OK with two tickets, TKT-3AB254508D and TKT-2CDD4BC84F. The two tickets are CRITICAL and wait for a person." width="800">
+
+The other two answers wait as tickets. A person must sign each one.
+
 - [Launch film, 57 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4).
 - Live site: <https://provenant-theta.vercel.app>.
 

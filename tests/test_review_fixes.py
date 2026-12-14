@@ -155,3 +155,21 @@ def test_generic_phrases_are_not_screened():
 
     assert _is_generic_phrase("Big Tech") and _is_generic_phrase("The Company")
     assert not _is_generic_phrase("Tech Mahindra") and not _is_generic_phrase("Binance")
+
+
+def test_a_revised_draft_supersedes_the_earlier_ticket_of_the_same_bundle(tmp_path):
+    from provenant.store import Store
+
+    s = Store(tmp_path / "s.db")
+    first = s.open_ticket("bnd_1", "HIGH", ["POL-006"], "q -> draft 1", {"question": "q"})
+    other = s.open_ticket("bnd_2", "HIGH", ["POL-006"], "other question", {"question": "o"})
+    second = s.open_ticket("bnd_1", "HIGH", ["POL-006"], "q -> draft 2", {"question": "q"}, supersede=True)
+    pending = {t["id"] for t in s.tickets("PENDING")}
+    assert pending == {other, second}
+    old = next(t for t in s.tickets(None) if t["id"] == first)
+    assert old["status"] == "VOID" and second in (old.get("rationale") or "")
+    assert s.open_ticket(None, "HIGH", ["X"], "no bundle", {}) != s.open_ticket(None, "HIGH", ["X"], "no bundle", {})
+    assert len(s.tickets("PENDING")) == 4
+    # a sweep opens one ticket for each rule on one bundle: no supersede, all stay
+    sweep = [s.open_ticket("bnd_w", "HIGH", [r], f"Watchlist {r}", {}) for r in ("POL-002", "POL-004", "POL-008")]
+    assert set(sweep) <= {t["id"] for t in s.tickets("PENDING")}

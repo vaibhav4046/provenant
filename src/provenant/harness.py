@@ -586,7 +586,8 @@ class Harness:
                 dec.risk_tier,
                 list(dec.triggered_rules) or ["REVISION_CAP"],
                 f"{b['question']} -> {short[:200]}",
-                {
+                supersede=True,
+                data={
                     "question": b["question"],
                     "draft": draft,
                     "decision": dec.to_dict(),
