@@ -4,6 +4,20 @@
 
 Written in ASD-STE100 Simplified Technical English. Each number in this file has a source file. `scripts/fill_verify.py` fills each benchmark number from `results/metrics.json`.
 
+## Results at a glance
+
+- **Beats vector RAG on the same text with the same LLM:** 57.6% against 50.6% on 500 held-out MultiHop-RAG questions, +7.0 points (95% CI +2.6 to +11.4).
+- **Finds the right evidence most often:** hit@4 78.7%, against 58.6% for vector RAG and 70.3% for reranked RAG.
+- **Every citation checked:** 100% citation integrity and 0 errors in 500 questions. Reranked RAG had 97.8% and 6 errors.
+- **Stops for a person when it must:** 8 to 9 of 10 required halts, against 1 to 2 of 10 for plain Claude Sonnet, Opus and Fable.
+- **A small model at large-model level:** Claude Haiku 5.5 + Provenant got 29 of 60 analyst questions fully correct, level with plain Opus 5.5 (30) and Fable 5.2 (30). Haiku's list price is $0.10 per million input tokens, against $4 and $8.
+- **No made-up answers:** 0 of 6 unanswerable analyst tasks, against 1 of 6 for each plain model.
+
+## Demo
+
+- [Launch film, 57 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4).
+- Live site: <https://provenant-theta.vercel.app>.
+
 ## What it is
 
 Provenant is an MCP server, a CLI and an agent skill. Your AI is the fuel. Provenant is the engine.
@@ -161,18 +175,9 @@ How to read this:
 - **Full rerun.** `make eval` reruns all answers with any LiteLLM model.
 - **Scorer.** The official MultiHop-RAG rule: the answer shares a lowercased token with the gold answer (`src/provenant/evaluator.py`).
 
-## Honest limits
+## Known limits
 
-- **Speed.** One question took 17–39 s on HydraDB 0.5.0 in WSL. Caches bring a warm repeat question to about 16–20 s. The prepare-evidence p95 is above the 15,000 ms limit in `make health` (`docs/PREMORTEM.md`, cause 3).
-- **Accuracy on public news.** Plain Claude Sonnet already knew 17 of 18 famous 2023 answers (`results/personas/scorecard.md`). We do not claim a large accuracy gain on famous facts.
-- **Analyst accuracy.** On the 24 persona tasks, plain Opus and Fable got 16 of 18 gold answers. Haiku and Sonnet with Provenant got 12 and 11 (`results/personas/scorecard.md`). Provenant abstains when one clause has no source. That is right for compliance and costs accuracy on this news set.
-- **Corpus date.** One brutal-suite gold answer follows the corpus (12 October 2023). The real-world date may differ.
-- **Judge.** One model family graded the blind judge batches. We did not use a second judge.
-- **Sanctions data licence.** The demo loads 74,541 OpenSanctions entities (`artifacts/sanctions_load_report.json`). The licence is CC BY-NC 4.0, non-commercial. For commercial use, load the OFAC SDN list or your own licensed list (`docs/PREMORTEM.md`, cause 4).
-- **Scale test is synthetic.** `results/scale_test.json` measures load and latency only. It makes no accuracy claim. At 10,000 rows, two-hop p50 was 9.81 ms and three-hop p50 was 9.93 ms, with 0 wrong results in 200 queries for each kind. Client and HydraDB ran on one machine with other workloads.
-- **Rules find patterns.** They do not find all misconduct. POL-012 compares numbers, not meaning. POL-009 and POL-010 see only the edges on the retrieved path (`docs/POLICY_PACKS.md`, Limits).
-- **Audit chain.** A cut at the end of the audit log needs an external anchor to show (`docs/PREMORTEM.md`, cause 9).
-- **No model training.** Provenant records preference pairs. It trains no model (`docs/SCIENTIFIC_ARCHITECTURE.md`).
+We list each known limit, with its source file, in [`docs/LIMITS.md`](docs/LIMITS.md).
 
 ## Tests and make targets
 
@@ -219,7 +224,7 @@ The red-team suite passes 36 of 36 (`docs/PREMORTEM.md`, cause 9).
 
 ## Open-source work
 
-We filed two issues on SelfGraph:
+We send the fixes that Provenant needs back to SelfGraph. We open an issue first and a pull request only after a maintainer approves the issue.
 
-- [hydra-db/selfgraph#1496](https://github.com/hydra-db/selfgraph/issues/1496): decimal numbers pass `check_citations`.
-- [hydra-db/selfgraph#1497](https://github.com/hydra-db/selfgraph/issues/1497): CJK and Thai regression from #1351.
+- [hydra-db/selfgraph#1574](https://github.com/hydra-db/selfgraph/pull/1574): `check_citations` and `check_answerable` keep `5.3%` and `$2.1 billion` whole, so a wrong figure no longer passes against `3.5%` or `$1.2 billion`. Both SDKs, with tests. Closes [#1496](https://github.com/hydra-db/selfgraph/issues/1496).
+- [hydra-db/selfgraph#1497](https://github.com/hydra-db/selfgraph/issues/1497): CJK and Thai regression from #1351. The fix is ready and follows #1574.
