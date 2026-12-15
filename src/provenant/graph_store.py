@@ -575,19 +575,6 @@ async def check_answerable_fast(
             matched = {e.id for e in entities if any(sg_ret._fold(n).strip() == folded for n in (e.name, *e.aliases))}
         else:
             matched = {e.id for e in entities if words and any(sg_ret._covers(words, n) for n in (e.name, *e.aliases))}
-        # Alias fallback: a term like "Hill" matches "Tyreek Hill" when every term word is in the name.
-        # It never overrides an exact match, and it needs one word of 5+ letters to stay conservative.
-        if not matched and words and any(len(wd) >= 5 for wd in words):
-            wanted = set(words)
-            matched = {
-                e.id
-                for e in entities
-                if any(
-                    wanted <= set(sg_ret._word_runs(sg_ret._fold(n)))
-                    for n in (e.name, *e.aliases)
-                    if sg_ret._fold(n).strip()
-                )
-            }
         if not matched:
             # Term could be schema/relation/property or 1+ hop entity: run exact full check (warm cache still helps)
             return await graph.check_answerable(question, terms=terms, as_of=as_of, depth=depth)
