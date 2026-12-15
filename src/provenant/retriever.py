@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -67,6 +68,24 @@ def _nlp():  # type: ignore[no-untyped-def]
 
 
 _TERM_LABELS = {"PERSON", "ORG", "GPE", "LOC", "PRODUCT", "EVENT", "WORK_OF_ART", "FAC", "NORP", "LAW"}
+_SPAN_SPLIT = re.compile(r",\s*|\s+(?:&|and)\s+", re.IGNORECASE)
+_POSSESSIVE = re.compile(r"['’]s\b")
+
+
+def _span_names(raw: str) -> list[str]:
+    """The names one NER span spells: a possessive ending is dropped and joined names are split apart.
+
+    "Sam Bankman-Fried's" -> ["Sam Bankman-Fried"]; "Fortune, TechCrunch" -> ["Fortune", "TechCrunch"].
+    """
+    text = " ".join(_POSSESSIVE.sub(" ", raw).split()).strip(" '\"“”‘’.,?;:-")
+    names = []
+    for part in _SPAN_SPLIT.split(text):
+        part = part.strip(" '\"“”‘’.,?;:-")
+        if part.lower().startswith("the "):
+            part = part[4:]
+        if len(part) > 1:
+            names.append(part)
+    return names
 
 
 def question_terms(query: str) -> list[str] | None:
@@ -75,11 +94,7 @@ def question_terms(query: str) -> list[str] | None:
     terms = []
     for e in doc.ents:
         if e.label_ in _TERM_LABELS:
-            t = " ".join(e.text.split()).strip(" '\"“”‘’.,?")
-            if t.lower().startswith("the "):
-                t = t[4:]
-            if len(t) > 1:
-                terms.append(t)
+            terms.extend(_span_names(e.text))
     return list(dict.fromkeys(terms)) or None
 
 
