@@ -1,0 +1,7 @@
+Your AI answers fast. But it cannot show the link between two documents, or the fact that changed last month. When records are missing, it guesses.
+That guess costs money. False alarms. Hours per case. Closed platforms with high fees.
+Meet Provenant. It runs on HydraDB and SelfGraph. It connects to the AI you already use over MCP: OpenCode, Claude, Copilot, or ChatGPT. One config line. No extra API key.
+We tested it live, in one take. Opus alone missed three sanctions matches. Haiku with Provenant caught all three, refused to guess on missing court records, and locked two tickets.
+You can run your own. Clone the repo. Start HydraDB with make up. Load the graph with make ingest. Then add Provenant to your AI with one MCP line, call provenant_check_sources, and ask your first question.
+On MultiHop-RAG, with the same Claude Haiku, Provenant found the right articles seventy-eight point eight percent of the time. Vector RAG found them fifty-eight point six percent. Accuracy was fifty-seven point six against fifty point six.
+Every number reruns with make eval. Vector RAG guesses. Provenant proves it.

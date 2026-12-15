@@ -1,0 +1,922 @@
+[
+ {
+  "word": "Your",
+  "start_s": 0.058,
+  "end_s": 0.279
+ },
+ {
+  "word": "AI",
+  "start_s": 0.348,
+  "end_s": 0.801
+ },
+ {
+  "word": "answers",
+  "start_s": 0.917,
+  "end_s": 1.335
+ },
+ {
+  "word": "fast.",
+  "start_s": 1.393,
+  "end_s": 1.962
+ },
+ {
+  "word": "But",
+  "start_s": 2.345,
+  "end_s": 2.485
+ },
+ {
+  "word": "it",
+  "start_s": 2.519,
+  "end_s": 2.589
+ },
+ {
+  "word": "cannot",
+  "start_s": 2.635,
+  "end_s": 2.914
+ },
+ {
+  "word": "show",
+  "start_s": 2.972,
+  "end_s": 3.158
+ },
+ {
+  "word": "the",
+  "start_s": 3.216,
+  "end_s": 3.286
+ },
+ {
+  "word": "link",
+  "start_s": 3.355,
+  "end_s": 3.564
+ },
+ {
+  "word": "between",
+  "start_s": 3.622,
+  "end_s": 3.924
+ },
+ {
+  "word": "two",
+  "start_s": 3.982,
+  "end_s": 4.156
+ },
+ {
+  "word": "documents,",
+  "start_s": 4.226,
+  "end_s": 4.83
+ },
+ {
+  "word": "or",
+  "start_s": 4.946,
+  "end_s": 5.085
+ },
+ {
+  "word": "the",
+  "start_s": 5.143,
+  "end_s": 5.213
+ },
+ {
+  "word": "fact",
+  "start_s": 5.259,
+  "end_s": 5.48
+ },
+ {
+  "word": "that",
+  "start_s": 5.515,
+  "end_s": 5.631
+ },
+ {
+  "word": "changed",
+  "start_s": 5.677,
+  "end_s": 6.037
+ },
+ {
+  "word": "last",
+  "start_s": 6.095,
+  "end_s": 6.339
+ },
+ {
+  "word": "month.",
+  "start_s": 6.409,
+  "end_s": 6.908
+ },
+ {
+  "word": "When",
+  "start_s": 7.349,
+  "end_s": 7.546
+ },
+ {
+  "word": "records",
+  "start_s": 7.616,
+  "end_s": 7.988
+ },
+ {
+  "word": "are",
+  "start_s": 8.022,
+  "end_s": 8.092
+ },
+ {
+  "word": "missing,",
+  "start_s": 8.127,
+  "end_s": 8.475
+ },
+ {
+  "word": "it",
+  "start_s": 8.51,
+  "end_s": 8.615
+ },
+ {
+  "word": "guesses.",
+  "start_s": 8.673,
+  "end_s": 9.334
+ },
+ {
+  "word": "That",
+  "start_s": 9.659,
+  "end_s": 9.868
+ },
+ {
+  "word": "guess",
+  "start_s": 9.938,
+  "end_s": 10.182
+ },
+ {
+  "word": "costs",
+  "start_s": 10.251,
+  "end_s": 10.599
+ },
+ {
+  "word": "money.",
+  "start_s": 10.681,
+  "end_s": 11.157
+ },
+ {
+  "word": "False",
+  "start_s": 11.366,
+  "end_s": 11.644
+ },
+ {
+  "word": "alarms.",
+  "start_s": 11.668,
+  "end_s": 12.12
+ },
+ {
+  "word": "Hours",
+  "start_s": 12.155,
+  "end_s": 12.504
+ },
+ {
+  "word": "per",
+  "start_s": 12.573,
+  "end_s": 12.736
+ },
+ {
+  "word": "case.",
+  "start_s": 12.805,
+  "end_s": 13.351
+ },
+ {
+  "word": "Closed",
+  "start_s": 13.595,
+  "end_s": 13.943
+ },
+ {
+  "word": "platforms",
+  "start_s": 14.001,
+  "end_s": 14.5
+ },
+ {
+  "word": "with",
+  "start_s": 14.547,
+  "end_s": 14.675
+ },
+ {
+  "word": "high",
+  "start_s": 14.733,
+  "end_s": 14.918
+ },
+ {
+  "word": "fees.",
+  "start_s": 14.976,
+  "end_s": 15.36
+ },
+ {
+  "word": "Meet",
+  "start_s": 15.441,
+  "end_s": 15.65
+ },
+ {
+  "word": "Provenant.",
+  "start_s": 15.708,
+  "end_s": 16.358
+ },
+ {
+  "word": "It",
+  "start_s": 16.741,
+  "end_s": 16.869
+ },
+ {
+  "word": "runs",
+  "start_s": 16.927,
+  "end_s": 17.148
+ },
+ {
+  "word": "on",
+  "start_s": 17.194,
+  "end_s": 17.275
+ },
+ {
+  "word": "HydraDB",
+  "start_s": 17.345,
+  "end_s": 17.983
+ },
+ {
+  "word": "and",
+  "start_s": 18.1,
+  "end_s": 18.216
+ },
+ {
+  "word": "SelfGraph.",
+  "start_s": 18.285,
+  "end_s": 19.086
+ },
+ {
+  "word": "It",
+  "start_s": 19.47,
+  "end_s": 19.597
+ },
+ {
+  "word": "connects",
+  "start_s": 19.655,
+  "end_s": 19.969
+ },
+ {
+  "word": "to",
+  "start_s": 20.004,
+  "end_s": 20.073
+ },
+ {
+  "word": "the",
+  "start_s": 20.131,
+  "end_s": 20.213
+ },
+ {
+  "word": "AI",
+  "start_s": 20.282,
+  "end_s": 20.642
+ },
+ {
+  "word": "you",
+  "start_s": 20.735,
+  "end_s": 20.839
+ },
+ {
+  "word": "already",
+  "start_s": 20.921,
+  "end_s": 21.339
+ },
+ {
+  "word": "use",
+  "start_s": 21.432,
+  "end_s": 21.699
+ },
+ {
+  "word": "over",
+  "start_s": 21.745,
+  "end_s": 21.931
+ },
+ {
+  "word": "MCP:",
+  "start_s": 22.0,
+  "end_s": 22.802
+ },
+ {
+  "word": "OpenCode,",
+  "start_s": 22.918,
+  "end_s": 23.777
+ },
+ {
+  "word": "Claude,",
+  "start_s": 23.951,
+  "end_s": 24.508
+ },
+ {
+  "word": "Copilot,",
+  "start_s": 24.601,
+  "end_s": 25.228
+ },
+ {
+  "word": "or",
+  "start_s": 25.274,
+  "end_s": 25.391
+ },
+ {
+  "word": "ChatGPT.",
+  "start_s": 25.437,
+  "end_s": 26.552
+ },
+ {
+  "word": "One",
+  "start_s": 26.993,
+  "end_s": 27.225
+ },
+ {
+  "word": "config",
+  "start_s": 27.26,
+  "end_s": 27.655
+ },
+ {
+  "word": "line.",
+  "start_s": 27.724,
+  "end_s": 28.107
+ },
+ {
+  "word": "No",
+  "start_s": 28.351,
+  "end_s": 28.514
+ },
+ {
+  "word": "extra",
+  "start_s": 28.584,
+  "end_s": 28.862
+ },
+ {
+  "word": "API",
+  "start_s": 28.92,
+  "end_s": 29.373
+ },
+ {
+  "word": "key.",
+  "start_s": 29.489,
+  "end_s": 29.907
+ },
+ {
+  "word": "We",
+  "start_s": 30.151,
+  "end_s": 30.29
+ },
+ {
+  "word": "tested",
+  "start_s": 30.348,
+  "end_s": 30.708
+ },
+ {
+  "word": "it",
+  "start_s": 30.755,
+  "end_s": 30.824
+ },
+ {
+  "word": "live,",
+  "start_s": 30.882,
+  "end_s": 31.289
+ },
+ {
+  "word": "in",
+  "start_s": 31.335,
+  "end_s": 31.463
+ },
+ {
+  "word": "one",
+  "start_s": 31.544,
+  "end_s": 31.718
+ },
+ {
+  "word": "take.",
+  "start_s": 31.753,
+  "end_s": 32.241
+ },
+ {
+  "word": "Opus",
+  "start_s": 32.566,
+  "end_s": 32.914
+ },
+ {
+  "word": "alone",
+  "start_s": 32.972,
+  "end_s": 33.39
+ },
+ {
+  "word": "missed",
+  "start_s": 33.506,
+  "end_s": 33.785
+ },
+ {
+  "word": "three",
+  "start_s": 33.82,
+  "end_s": 34.064
+ },
+ {
+  "word": "sanctions",
+  "start_s": 34.122,
+  "end_s": 34.563
+ },
+ {
+  "word": "matches.",
+  "start_s": 34.621,
+  "end_s": 35.19
+ },
+ {
+  "word": "Haiku",
+  "start_s": 35.468,
+  "end_s": 35.817
+ },
+ {
+  "word": "with",
+  "start_s": 35.886,
+  "end_s": 36.002
+ },
+ {
+  "word": "Provenant",
+  "start_s": 36.049,
+  "end_s": 36.444
+ },
+ {
+  "word": "caught",
+  "start_s": 36.513,
+  "end_s": 36.757
+ },
+ {
+  "word": "all",
+  "start_s": 36.792,
+  "end_s": 36.908
+ },
+ {
+  "word": "three,",
+  "start_s": 36.966,
+  "end_s": 37.442
+ },
+ {
+  "word": "refused",
+  "start_s": 37.57,
+  "end_s": 37.988
+ },
+ {
+  "word": "to",
+  "start_s": 38.023,
+  "end_s": 38.069
+ },
+ {
+  "word": "guess",
+  "start_s": 38.139,
+  "end_s": 38.394
+ },
+ {
+  "word": "on",
+  "start_s": 38.452,
+  "end_s": 38.522
+ },
+ {
+  "word": "missing",
+  "start_s": 38.58,
+  "end_s": 38.882
+ },
+ {
+  "word": "court",
+  "start_s": 38.94,
+  "end_s": 39.16
+ },
+ {
+  "word": "records,",
+  "start_s": 39.218,
+  "end_s": 39.741
+ },
+ {
+  "word": "and",
+  "start_s": 39.834,
+  "end_s": 39.973
+ },
+ {
+  "word": "locked",
+  "start_s": 40.043,
+  "end_s": 40.275
+ },
+ {
+  "word": "two",
+  "start_s": 40.321,
+  "end_s": 40.484
+ },
+ {
+  "word": "tickets.",
+  "start_s": 40.542,
+  "end_s": 41.18
+ },
+ {
+  "word": "You",
+  "start_s": 41.784,
+  "end_s": 41.9
+ },
+ {
+  "word": "can",
+  "start_s": 41.947,
+  "end_s": 42.051
+ },
+ {
+  "word": "run",
+  "start_s": 42.109,
+  "end_s": 42.249
+ },
+ {
+  "word": "your",
+  "start_s": 42.295,
+  "end_s": 42.434
+ },
+ {
+  "word": "own.",
+  "start_s": 42.492,
+  "end_s": 42.887
+ },
+ {
+  "word": "Clone",
+  "start_s": 43.398,
+  "end_s": 43.7
+ },
+ {
+  "word": "the",
+  "start_s": 43.735,
+  "end_s": 43.804
+ },
+ {
+  "word": "repo.",
+  "start_s": 43.862,
+  "end_s": 44.454
+ },
+ {
+  "word": "Start",
+  "start_s": 44.629,
+  "end_s": 44.942
+ },
+ {
+  "word": "HydraDB",
+  "start_s": 45.0,
+  "end_s": 45.708
+ },
+ {
+  "word": "with",
+  "start_s": 45.824,
+  "end_s": 45.975
+ },
+ {
+  "word": "make",
+  "start_s": 46.022,
+  "end_s": 46.242
+ },
+ {
+  "word": "up.",
+  "start_s": 46.289,
+  "end_s": 46.591
+ },
+ {
+  "word": "Load",
+  "start_s": 47.032,
+  "end_s": 47.276
+ },
+ {
+  "word": "the",
+  "start_s": 47.322,
+  "end_s": 47.392
+ },
+ {
+  "word": "graph",
+  "start_s": 47.438,
+  "end_s": 47.763
+ },
+ {
+  "word": "with",
+  "start_s": 47.81,
+  "end_s": 47.949
+ },
+ {
+  "word": "make",
+  "start_s": 47.996,
+  "end_s": 48.239
+ },
+ {
+  "word": "ingest.",
+  "start_s": 48.286,
+  "end_s": 49.017
+ },
+ {
+  "word": "Then",
+  "start_s": 49.342,
+  "end_s": 49.54
+ },
+ {
+  "word": "add",
+  "start_s": 49.609,
+  "end_s": 49.76
+ },
+ {
+  "word": "Provenant",
+  "start_s": 49.818,
+  "end_s": 50.213
+ },
+ {
+  "word": "to",
+  "start_s": 50.259,
+  "end_s": 50.318
+ },
+ {
+  "word": "your",
+  "start_s": 50.387,
+  "end_s": 50.515
+ },
+ {
+  "word": "AI",
+  "start_s": 50.573,
+  "end_s": 51.014
+ },
+ {
+  "word": "with",
+  "start_s": 51.084,
+  "end_s": 51.246
+ },
+ {
+  "word": "one",
+  "start_s": 51.316,
+  "end_s": 51.513
+ },
+ {
+  "word": "MCP",
+  "start_s": 51.56,
+  "end_s": 52.047
+ },
+ {
+  "word": "line,",
+  "start_s": 52.198,
+  "end_s": 52.616
+ },
+ {
+  "word": "call",
+  "start_s": 52.825,
+  "end_s": 53.081
+ },
+ {
+  "word": "provenant_check_sources,",
+  "start_s": 53.162,
+  "end_s": 54.381
+ },
+ {
+  "word": "and",
+  "start_s": 54.405,
+  "end_s": 54.532
+ },
+ {
+  "word": "ask",
+  "start_s": 54.59,
+  "end_s": 54.799
+ },
+ {
+  "word": "your",
+  "start_s": 54.834,
+  "end_s": 54.95
+ },
+ {
+  "word": "first",
+  "start_s": 55.008,
+  "end_s": 55.287
+ },
+ {
+  "word": "question.",
+  "start_s": 55.345,
+  "end_s": 55.96
+ },
+ {
+  "word": "On",
+  "start_s": 56.285,
+  "end_s": 56.46
+ },
+ {
+  "word": "MultiHop-RAG,",
+  "start_s": 56.518,
+  "end_s": 57.423
+ },
+ {
+  "word": "with",
+  "start_s": 57.516,
+  "end_s": 57.667
+ },
+ {
+  "word": "the",
+  "start_s": 57.702,
+  "end_s": 57.771
+ },
+ {
+  "word": "same",
+  "start_s": 57.806,
+  "end_s": 58.027
+ },
+ {
+  "word": "Claude",
+  "start_s": 58.062,
+  "end_s": 58.375
+ },
+ {
+  "word": "Haiku,",
+  "start_s": 58.41,
+  "end_s": 59.014
+ },
+ {
+  "word": "Provenant",
+  "start_s": 59.165,
+  "end_s": 59.594
+ },
+ {
+  "word": "found",
+  "start_s": 59.664,
+  "end_s": 59.896
+ },
+ {
+  "word": "the",
+  "start_s": 59.942,
+  "end_s": 60.012
+ },
+ {
+  "word": "right",
+  "start_s": 60.059,
+  "end_s": 60.268
+ },
+ {
+  "word": "articles",
+  "start_s": 60.326,
+  "end_s": 60.825
+ },
+ {
+  "word": "seventy-eight",
+  "start_s": 60.941,
+  "end_s": 61.545
+ },
+ {
+  "word": "point",
+  "start_s": 61.579,
+  "end_s": 61.8
+ },
+ {
+  "word": "eight",
+  "start_s": 61.87,
+  "end_s": 62.056
+ },
+ {
+  "word": "percent",
+  "start_s": 62.09,
+  "end_s": 62.439
+ },
+ {
+  "word": "of",
+  "start_s": 62.485,
+  "end_s": 62.543
+ },
+ {
+  "word": "the",
+  "start_s": 62.578,
+  "end_s": 62.648
+ },
+ {
+  "word": "time.",
+  "start_s": 62.706,
+  "end_s": 63.205
+ },
+ {
+  "word": "Vector",
+  "start_s": 63.716,
+  "end_s": 64.18
+ },
+ {
+  "word": "RAG",
+  "start_s": 64.331,
+  "end_s": 67.28
+ },
+ {
+  "word": "found",
+  "start_s": 67.431,
+  "end_s": 67.686
+ },
+ {
+  "word": "them",
+  "start_s": 67.733,
+  "end_s": 67.86
+ },
+ {
+  "word": "fifty-eight",
+  "start_s": 67.93,
+  "end_s": 68.429
+ },
+ {
+  "word": "point",
+  "start_s": 68.464,
+  "end_s": 68.673
+ },
+ {
+  "word": "six",
+  "start_s": 68.731,
+  "end_s": 68.929
+ },
+ {
+  "word": "percent.",
+  "start_s": 68.987,
+  "end_s": 69.59
+ },
+ {
+  "word": "Accuracy",
+  "start_s": 70.194,
+  "end_s": 70.775
+ },
+ {
+  "word": "was",
+  "start_s": 70.844,
+  "end_s": 70.96
+ },
+ {
+  "word": "fifty-seven",
+  "start_s": 71.03,
+  "end_s": 71.599
+ },
+ {
+  "word": "point",
+  "start_s": 71.657,
+  "end_s": 71.866
+ },
+ {
+  "word": "six",
+  "start_s": 71.935,
+  "end_s": 72.237
+ },
+ {
+  "word": "against",
+  "start_s": 72.33,
+  "end_s": 72.632
+ },
+ {
+  "word": "fifty",
+  "start_s": 72.678,
+  "end_s": 72.957
+ },
+ {
+  "word": "point",
+  "start_s": 73.003,
+  "end_s": 73.201
+ },
+ {
+  "word": "six.",
+  "start_s": 73.27,
+  "end_s": 73.781
+ },
+ {
+  "word": "Every",
+  "start_s": 74.292,
+  "end_s": 74.571
+ },
+ {
+  "word": "number",
+  "start_s": 74.64,
+  "end_s": 74.896
+ },
+ {
+  "word": "reruns",
+  "start_s": 74.977,
+  "end_s": 75.453
+ },
+ {
+  "word": "with",
+  "start_s": 75.488,
+  "end_s": 75.627
+ },
+ {
+  "word": "make",
+  "start_s": 75.674,
+  "end_s": 75.883
+ },
+ {
+  "word": "eval.",
+  "start_s": 75.929,
+  "end_s": 76.521
+ },
+ {
+  "word": "Vector",
+  "start_s": 77.032,
+  "end_s": 77.415
+ },
+ {
+  "word": "RAG",
+  "start_s": 77.473,
+  "end_s": 77.671
+ },
+ {
+  "word": "guesses.",
+  "start_s": 77.717,
+  "end_s": 78.298
+ },
+ {
+  "word": "Provenant",
+  "start_s": 78.576,
+  "end_s": 79.006
+ },
+ {
+  "word": "proves",
+  "start_s": 79.075,
+  "end_s": 79.366
+ },
+ {
+  "word": "it.",
+  "start_s": 79.424,
+  "end_s": 79.702
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "anchors": [
+  {
+   "index": 0,
+   "start_s": 0.058,
+   "opening": "Your"
+  },
+  {
+   "index": 1,
+   "start_s": 9.659,
+   "opening": "That"
+  },
+  {
+   "index": 2,
+   "start_s": 15.441,
+   "opening": "Meet"
+  },
+  {
+   "index": 3,
+   "start_s": 30.151,
+   "opening": "We"
+  },
+  {
+   "index": 4,
+   "start_s": 41.784,
+   "opening": "You"
+  },
+  {
+   "index": 5,
+   "start_s": 56.285,
+   "opening": "On"
+  },
+  {
+   "index": 6,
+   "start_s": 74.292,
+   "opening": "Every"
+  }
+ ],
+ "total_s": 82.202
+}

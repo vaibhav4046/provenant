@@ -58,7 +58,8 @@ Claude Haiku 5.5, lane `host/claude-haiku-5-5`. Temperature 0. Max 512 output to
 **How long does `make eval` take, and which API keys does it need?**
 
 - Keys: no Provenant API key. You need HydraDB running (`make up`) and one generation lane. Either the host lane (no LLM API key) or a provider key for your model (for example `GROQ_API_KEY` or `OPENROUTER_API_KEY` in `.env`).
-- Time: retrieval dominates. Provenant p50 is 117 s per question under 24-way load. The full 500-question, 3-system run takes hours. The answering waves alone spanned about five hours on 14 December 2026. A spot check (`--sample 20`) takes minutes.
+- Time: retrieval dominates. Provenant p50 is 117 s per question under 24-way load. The full 500-question, 3-system run takes hours. The answering waves alone spanned about five hours on 14 December 2026.
+- Fast paths: `make eval-smoke` runs all systems on the 200-question dev split. `scripts/run_eval.py --sample 20 --seed 7` gives a spot check in minutes.
 
 **Reproducibility**
 
@@ -68,14 +69,22 @@ Yes. `make eval` runs `scripts/run_eval.py` on the frozen split and writes `resu
 
 **Who pays for this, and roughly how much?**
 
-- Buyer: mid-market PE/VC diligence teams, M&A advisories, and third-party risk teams (5 to 50 analysts). The economic buyer is the managing partner, VP of risk, or chief compliance officer.
-- Team Diligence Pod: $299 per seat per month, or $2,500 per month for 10 seats.
-- Enterprise: $5,000+ per month with managed connectors.
-- These prices are a model from `GTM.md`. They are not signed revenue.
+- The buyer: mid-market PE/VC diligence teams, M&A advisories, and third-party risk teams, 5 to 50 analysts. The economic buyer is the managing partner, the VP of risk, or the chief compliance officer. The champion is an L2 diligence associate who stitches timelines by hand today.
+- The pain has a price. A missed sanction is a regulatory breach. A stale fact can sink a deal. Public list prices show the market already pays: AlphaSense is widely quoted at $45k to $125k a year, Vectara lists $100k to $500k a year, and Hebbia estimates run $3k to $15k per seat a year. Harvey averages several hundred dollars per user per month.
+- Our price: Team Diligence Pod at $299 per seat per month, or $2,500 per month for 10 seats. Enterprise is $5,000+ per month with managed connectors. That is 1% to 5% of the legacy platforms, and it plugs into the Claude, Copilot, or ChatGPT licence the firm already pays for.
+- The wedge: zero Provenant API key. The firm keeps its own model and its own data.
+- Honest label: these prices are a model in `GTM.md`. Revenue is zero. No buyer has signed yet.
 
 **Did you talk to anyone in this industry? What did they say?**
 
-No. We did not interview or close named customers. We validated the problem against 54 public, sourced items in `docs/PROBLEM_EVIDENCE.md` and competitor pages in `docs/MOAT.md`. We also ran a live test: naked Claude Opus missed 3 of 3 sanctions matches, while Haiku with Provenant caught and held all 3.
+No named customer interviews yet. We did not invent any. What we did instead:
+
+- We collected 54 public, sourced problem items across five analyst personas (`docs/PROBLEM_EVIDENCE.md`).
+- We read competitor product and pricing pages for the comparison in `docs/MOAT.md`.
+- We ran the live test: naked Claude Opus missed 3 of 3 sanctions matches, while Haiku with Provenant caught and held all 3.
+- We built and shipped the product: GitHub repo, Vercel site, MCP server, 74,541 OpenSanctions entities.
+
+The next step is 10 design-partner calls. We will report what they say, not what we hope they say.
 
 **Link to your social post tagging HydraDB**
 
