@@ -1,12 +1,23 @@
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { CopyButton } from "../ui";
-import { ClaudeMark, CopilotMark, CursorMark, OllamaMark, OpenAIMark, SparkleMark } from "./logos";
+import { ClaudeMark, CopilotMark, CursorMark, OllamaMark, OpenAIMark, OpenCodeMark, SparkleMark } from "./logos";
 
 /** Set this when the repository is public. While it holds the OWNER placeholder, no install link is shown anywhere. */
 export const REPO_RAW = "https://github.com/OWNER/provenant/raw/main";
 const REPO_READY = !REPO_RAW.includes("OWNER");
 
 const VSCODE_JSON = JSON.stringify({ servers: { provenant: { type: "stdio", command: "provenant-mcp", args: [] } } }, null, 2);
+const OPENCODE_JSON = JSON.stringify({
+  mcp: {
+    servers: {
+      provenant: {
+        type: "local",
+        command: ["provenant-mcp"],
+        cwd: "/absolute/path/to/provenant",
+      },
+    },
+  },
+}, null, 2);
 const MCP_JSON = JSON.stringify({ mcpServers: { provenant: { command: "provenant-mcp", args: [] } } }, null, 2);
 const SKILL_SH = `curl -fsSL ${REPO_RAW}/skill/provenant/install.sh | sh`;
 const SKILL_PS = `irm ${REPO_RAW}/skill/provenant/install.ps1 | iex`;
@@ -58,6 +69,13 @@ const HOSTS: Host[] = [
     ],
     install: skill,
   },
+  {
+    id: "opencode",
+    label: "OpenCode",
+    Mark: OpenCodeMark,
+    json: [{ caption: "OpenCode: ~/.config/opencode/opencode.json", code: OPENCODE_JSON }],
+    install: [],
+  },
   { id: "antigravity", label: "Antigravity / Gemini", Mark: SparkleMark, json: json("Add to your config"), install: skill },
   { id: "copilot", label: "Copilot", Mark: CopilotMark,
     json: [{ caption: "VS Code: .vscode/mcp.json (Copilot agent mode)", code: VSCODE_JSON }], install: skill },
@@ -84,6 +102,7 @@ const BRAND = new Map<Host["Mark"], string>([
   [SparkleMark, "#8AB4F8"],
   [CopilotMark, "#A371F7"],
   [OllamaMark, "#FFFFFF"],
+  [OpenCodeMark, "#94A3B8"],
 ]);
 
 export function ConnectDock() {

@@ -1,0 +1,8 @@
+{
+  "default": {
+    "enabled": [
+      "uk_smcr"
+    ]
+  },
+  "tenants": {}
+}

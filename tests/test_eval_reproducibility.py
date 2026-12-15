@@ -147,4 +147,6 @@ def test_committed_metrics_are_complete_and_in_sync_with_report() -> None:
             assert 0 <= m["official"] <= 1 and m["n"] > 0
     traces_path = RESULTS / "failure_traces.json"
     traces = json.loads(traces_path.read_text()) if traces_path.exists() else []
-    assert (RESULTS / "report.md").read_text() == render(metrics, traces), "report.md is stale: re-run run_eval"
+    # The report contains UTF-8 characters (e.g. Δ). Windows defaults to cp1252, which corrupts the read.
+    saved = (RESULTS / "report.md").read_text(encoding="utf-8")
+    assert saved == render(metrics, traces), "report.md is stale: re-run run_eval"

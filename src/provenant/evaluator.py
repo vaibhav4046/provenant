@@ -151,6 +151,9 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "recall": round(rc, 4),
         "f1": round(2 * p * rc / (p + rc), 4) if p + rc else 0.0,
         "abstained": sum(r["abstained"] for r in rows),
+        "zero_token_gate_abstentions": sum(
+            1 for r in rows if r["abstained"] and int(r.get("prompt_tokens") or 0) == 0
+        ),
         "over_abstained_on_answerable": fp,
     }
     ret = [r for r in rows if "retrieval" in r]
@@ -169,6 +172,7 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
     lat = [r["latency_ms"] for r in rows]
     out["latency_ms"] = {
+        "mean": round(_mean(lat), 1),
         "p50": round(percentile(lat, 0.5), 1),
         "p95": round(percentile(lat, 0.95), 1),
         "retrieval_p50": round(percentile([r["retrieval_ms"] for r in rows], 0.5), 1),

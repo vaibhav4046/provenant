@@ -1,0 +1,58 @@
+[
+ {
+  "name": "slam",
+  "at_s": 0.146
+ },
+ {
+  "name": "cut_snap",
+  "at_s": 3.146
+ },
+ {
+  "name": "slam",
+  "at_s": 12.067
+ },
+ {
+  "name": "cut_snap",
+  "at_s": 13.917
+ },
+ {
+  "name": "cut_snap",
+  "at_s": 15.217
+ },
+ {
+  "name": "scan_sweep",
+  "at_s": 17.617
+ },
+ {
+  "name": "ui_click",
+  "at_s": 25.331
+ },
+ {
+  "name": "node_ping",
+  "at_s": 26.631
+ },
+ {
+  "name": "lock_thud",
+  "at_s": 46.594
+ },
+ {
+  "name": "node_ping",
+  "at_s": 58.402
+ },
+ {
+  "name": "verify_chime",
+  "at_s": 67.802
+ },
+ {
+  "name": "cut_snap",
+  "at_s": 94.651
+ },
+ {
+  "name": "ui_click",
+  "at_s": 103.635
+ },
+ {
+  "name": "verify_chime",
+  "at_s": 111.337
+ }
+]

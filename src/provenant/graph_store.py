@@ -14,8 +14,12 @@ All values travel as parameters, never string-formatted into Cypher (no injectio
 from __future__ import annotations
 
 import asyncio
+import heapq
+import itertools
+import operator
+import os
 import re
-from collections.abc import AsyncIterator, Iterable
+from collections.abc import AsyncIterator, Callable, Iterable
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -43,7 +47,7 @@ def check_health(settings: Settings | None = None, timeout_s: float = 2.0) -> bo
 
 
 _SEEK_PAGE = 1000
-_SEEK_CONCURRENCY = 16
+_SEEK_CONCURRENCY = 48
 _EDGE_CACHE_MAX = 200_000  # entity edge lists kept between writes
 _WRITE_CYPHER = re.compile(r"\b(CREATE|MERGE|SET|DELETE|REMOVE|DETACH)\b", re.I)
 
@@ -64,6 +68,25 @@ def name_terms(name: str, aliases: list[str] | tuple[str, ...] = ()) -> set[str]
     return {t for t in terms if t}
 
 
+def _perf_on(name: str) -> bool:
+    return os.environ.get(name, "1") != "0"
+
+
+def _edge_sort_key(ob: str) -> Callable[[dict], tuple[str, ...]]:
+    def key(e: dict) -> tuple[str, ...]:
+        pr = e.get("props") or {}
+        rev = pr.get("revision")
+        return (
+            str(pr.get(ob, "")),
+            f"{rev:020d}" if isinstance(rev, int) else str(rev or ""),
+            str(e.get("from_id")),
+            str(e.get("to_id")),
+            str(e.get("type")),
+        )
+
+    return key
+
+
 class SeekingHydraDBStore(HydraDBStore):
     """HydraDBStore whose `property IN $list` node lookups run as one index seek per value.
 
@@ -78,16 +101,49 @@ class SeekingHydraDBStore(HydraDBStore):
 
     def __init__(self, *a: Any, **k: Any) -> None:
         super().__init__(*a, **k)
-        self._edge_cache: dict[tuple, list[dict]] = {}
+        self._epoch: int = 0
+        self._edge_cache: dict[tuple, list[Any]] = {}
+        self._node_cache: dict[tuple, dict | None] = {}
+        self._token_cache: dict[tuple, list[str]] = {}
+        self._nonempty_labels: dict[tuple[str, str], bool] = {}
+        self._adj_cache: dict[tuple[str, int, str], list[Any]] = {}
+        self._chunk_cache: dict[tuple[str, int, str], list[tuple[str, str, str]]] = {}
+        self._seek_gate = asyncio.Semaphore(_SEEK_CONCURRENCY)
+        self._clear_hooks: list[Callable[[], None]] = []
+
+    @property
+    def epoch(self) -> int:
+        return self._epoch
+
+    def _clear_caches(self) -> None:
+        self._epoch += 1
+        self._edge_cache.clear()
+        self._node_cache.clear()
+        self._token_cache.clear()
+        self._nonempty_labels.clear()
+        self._adj_cache.clear()
+        self._chunk_cache.clear()
+        for hook in self._clear_hooks:
+            hook()
 
     async def _write(self, *a: Any, **k: Any) -> Any:
-        self._edge_cache.clear()  # any write may change an edge list
+        self._clear_caches()  # any write may change nodes or edge lists
         return await super()._write(*a, **k)
 
     async def _run(self, query: str, *a: Any, **k: Any) -> Any:
         if _WRITE_CYPHER.search(query):  # some SelfGraph writes (deletes, merges) go through _run
-            self._edge_cache.clear()
+            self._clear_caches()
         return await super()._run(query, *a, **k)
+
+    async def _label_exists(self, ns: str, label: str) -> bool:
+        if not _perf_on("PROVENANT_PERF_EMPTY_LABELS"):
+            return True
+        ck = (ns, label)
+        if (hit := self._nonempty_labels.get(ck)) is not None:
+            return hit
+        exists = bool(await HydraDBStore.match_nodes(self, ns, label, limit=1))
+        self._nonempty_labels[ck] = exists
+        return exists
 
     @property
     def seed_candidates(self) -> Any:
@@ -103,18 +159,29 @@ class SeekingHydraDBStore(HydraDBStore):
         words = sorted({t for term in terms for t in (term, *_stems([term])) if t})
         if not words:
             return []
-        gate = asyncio.Semaphore(_SEEK_CONCURRENCY)
+        use_node_cache = _perf_on("PROVENANT_PERF_NODE_CACHE")
+        gate = self._seek_gate if _perf_on("PROVENANT_PERF_EDGE_OPT") else asyncio.Semaphore(_SEEK_CONCURRENCY)
 
         async def seek(word: str) -> list[str]:
+            ck = (ns, self._epoch, word)
+            if use_node_cache and (hit := self._token_cache.get(ck)) is not None:
+                return hit
             async with gate:
                 rows = await HydraDBStore.match_nodes(
                     self, ns, NAME_TOKEN_LABEL, equals={"token": word}, limit=SEED_LIMIT_PER_TERM
                 )
-            return [str(r["eid"]) for r in rows]
+            eids = [str(r["eid"]) for r in rows]
+            if use_node_cache:
+                if len(self._token_cache) >= _EDGE_CACHE_MAX:
+                    self._token_cache.clear()
+                self._token_cache[ck] = eids
+            return eids
 
         ids = sorted({eid for part in await asyncio.gather(*(seek(w) for w in words)) for eid in part})
         if not ids:
             return []
+        if use_node_cache:
+            return await self.match_nodes(ns, L_ENTITY, any_of={"id": ids}, limit=len(ids))
         return await HydraDBStore.match_nodes(self, ns, L_ENTITY, any_of={"id": ids}, limit=len(ids))
 
     async def match_nodes(
@@ -129,18 +196,55 @@ class SeekingHydraDBStore(HydraDBStore):
         limit: int = 1000,
         id_gt: str | None = None,
     ) -> list[dict]:
+        if not await self._label_exists(ns, label):
+            return []
         lists = dict(any_of or {})
+        if (
+            _perf_on("PROVENANT_PERF_NODE_CACHE")
+            and order_by == "id"
+            and id_gt is None
+            and len(lists) == 1
+            and "id" in lists
+            and not (set(lists) & set(equals or {}))
+        ):
+            ids = list(dict.fromkeys(lists["id"]))
+            if not ids:
+                return []
+            shape = repr(sorted((equals or {}).items()))
+            cached: list[dict] = []
+            missing: list[str] = []
+            for eid in ids:
+                ck = ("id", ns, self._epoch, label, shape, str(eid))
+                if ck in self._node_cache:
+                    if (hit := self._node_cache[ck]) is not None:
+                        cached.append(hit)
+                else:
+                    missing.append(str(eid))
+            if missing:
+                fetched = await HydraDBStore.match_nodes(
+                    self, ns, label, equals=equals, any_of={"id": missing}, limit=len(missing)
+                )
+                by_id = {str(d["id"]): d for d in fetched}
+                if len(self._node_cache) + len(missing) >= _EDGE_CACHE_MAX:
+                    self._node_cache.clear()
+                for eid in missing:
+                    row = by_id.get(eid)
+                    self._node_cache[("id", ns, self._epoch, label, shape, eid)] = row
+                    if row is not None:
+                        cached.append(row)
+            cached.sort(key=lambda d: str(d["id"]))
+            return cached[skip : skip + limit]
         if order_by != "id" or id_gt is not None or len(lists) != 1 or "id" in lists or set(lists) & set(equals or {}):
             return await super().match_nodes(
                 ns, label, equals=equals, any_of=any_of, order_by=order_by, skip=skip, limit=limit, id_gt=id_gt
             )
         ((key, values),) = lists.items()
-        gate = asyncio.Semaphore(_SEEK_CONCURRENCY)
+        gate = self._seek_gate if _perf_on("PROVENANT_PERF_EDGE_OPT") else asyncio.Semaphore(_SEEK_CONCURRENCY)
 
         shape = repr(sorted((equals or {}).items()))
 
         async def seek(value: Any) -> list[dict]:
-            ck = ("node", ns, label, key, repr(value), shape)
+            ck = ("node", ns, self._epoch, label, key, repr(value), shape)
             if (hit := self._edge_cache.get(ck)) is not None:
                 return hit
             out: list[dict] = []
@@ -167,9 +271,15 @@ class SeekingHydraDBStore(HydraDBStore):
         by scanning all relationships, which exceeded the 30 s query limit on the MultiHop-RAG graph even though
         Provenant stores no profiles. The emptiness probe is a one-row index walk of the label.
         """
-        anchored = any(kw.get(k) is not None for k in ("from_id", "to_id", "from_in", "to_in"))
-        if not anchored and not await HydraDBStore.match_nodes(self, ns, from_label, limit=1):
-            return []
+        if _perf_on("PROVENANT_PERF_EMPTY_LABELS"):
+            if not await self._label_exists(ns, from_label):
+                return []
+            if (to_label := kw.get("to_label")) is not None and not await self._label_exists(ns, to_label):
+                return []
+        else:
+            anchored = any(kw.get(k) is not None for k in ("from_id", "to_id", "from_in", "to_in"))
+            if not anchored and not await HydraDBStore.match_nodes(self, ns, from_label, limit=1):
+                return []
         side = next((k for k in ("from_in", "to_in") if kw.get(k) is not None), None)
         if (
             side is None
@@ -189,17 +299,27 @@ class SeekingHydraDBStore(HydraDBStore):
         next write (the graph does not change between writes; any write clears the cache).
         """
         ids = list(dict.fromkeys(kw[side]))
+        if not ids:
+            return []
         skip, limit = int(kw.get("skip") or 0), int(kw.get("limit") or 1000)
         one = "from_id" if side == "from_in" else "to_id"
         base = {k: v for k, v in kw.items() if k not in ("from_in", "to_in", "from_id", "to_id", "skip", "limit")}
-        gate = asyncio.Semaphore(_SEEK_CONCURRENCY)
-
+        edge_opt = _perf_on("PROVENANT_PERF_EDGE_OPT")
+        gate = self._seek_gate if edge_opt else asyncio.Semaphore(_SEEK_CONCURRENCY)
+        ob = "id" if kw.get("order_by", "id") == "id" else kw["order_by"]
+        key = _edge_sort_key(ob)
         shape = repr(sorted(base.items()))
 
-        async def seek(eid: str) -> list[dict]:
-            ck = (ns, from_label, one, eid, shape)
-            if (hit := self._edge_cache.get(ck)) is not None:
-                return hit
+        async def seek(eid: str) -> list[tuple[tuple[str, ...], dict]]:
+            ck = (
+                ("s", ns, self._epoch, from_label, one, eid, shape)
+                if edge_opt
+                else (ns, self._epoch, from_label, one, eid, shape)
+            )
+            if edge_opt and (hit := self._edge_cache.get(ck)) is not None:
+                return hit  # type: ignore[return-value]
+            if not edge_opt and (hit_raw := self._edge_cache.get(ck)) is not None:
+                return [(key(e), e) for e in hit_raw]
             out: list[dict] = []
             complete = False
             async with gate:
@@ -211,27 +331,31 @@ class SeekingHydraDBStore(HydraDBStore):
                     if len(page) < _SEEK_PAGE:
                         complete = True
                         break
+            if not edge_opt:
+                if complete:
+                    if len(self._edge_cache) >= _EDGE_CACHE_MAX:
+                        self._edge_cache.clear()
+                    self._edge_cache[ck] = out
+                return [(key(e), e) for e in out]
+            keyed = sorted(((key(e), e) for e in out), key=operator.itemgetter(0))
             if complete:  # only a whole edge list is reusable for another skip/limit
                 if len(self._edge_cache) >= _EDGE_CACHE_MAX:
                     self._edge_cache.clear()  # ponytail: wholesale reset, LRU if hit rate ever matters
-                self._edge_cache[ck] = out
-            return out
+                self._edge_cache[ck] = keyed  # type: ignore[assignment]
+            return keyed
 
-        ob = "id" if kw.get("order_by", "id") == "id" else kw["order_by"]
-
-        def key(e: dict) -> tuple[str, ...]:
-            pr = e.get("props") or {}
-            rev = pr.get("revision")
-            return (
-                str(pr.get(ob, "")),
-                f"{rev:020d}" if isinstance(rev, int) else str(rev or ""),
-                str(e.get("from_id")),
-                str(e.get("to_id")),
-                str(e.get("type")),
+        parts = await asyncio.gather(*(seek(i) for i in ids))
+        if not edge_opt:
+            merged = sorted((e for part in parts for _, e in part), key=key)
+            return merged[skip : skip + limit]
+        if len(parts) == 1:
+            return [e for _, e in parts[0][skip : skip + limit]]
+        return [
+            e
+            for _, e in itertools.islice(
+                heapq.merge(*(p for p in parts if p), key=operator.itemgetter(0)), skip, skip + limit
             )
-
-        merged = sorted((e for part in await asyncio.gather(*(seek(i) for i in ids)) for e in part), key=key)
-        return merged[skip : skip + limit]
+        ]
 
 
 def make_store(settings: Settings | None = None) -> HydraDBStore:
@@ -405,3 +529,121 @@ async def source_of_versions(graph: SelfGraph, version_ids: list[str]) -> dict[s
 def version_of_chunk(chunk_id: str) -> str:
     """'sv:abc:chunk:3' -> 'sv:abc'."""
     return chunk_id.split(":chunk:")[0]
+
+
+async def check_answerable_fast(
+    graph: SelfGraph,
+    question: str,
+    *,
+    terms: list[str] | None,
+    depth: int,
+    as_of: Any = None,
+) -> Any:
+    """Cached BFS answerability that mirrors SelfGraph reachability exactly.
+
+    Uses an epoch-keyed adjacency cache and reuses fetched neighborhoods in `retrieve()`.
+    Falls back to `graph.check_answerable` whenever a term is missing from seeds, a non-hub
+    path cannot be proved, `as_of` is set, or the name index is inactive. The reach test
+    mirrors `selfgraph.retrieval._reaches`: a hub may start or end a path but never be an
+    intermediate node, and a path spans at most `depth` hops.
+    """
+    store = getattr(graph, "store", None)
+    if (
+        as_of is not None
+        or not isinstance(store, SeekingHydraDBStore)
+        or not store.name_index_ready
+        or not terms
+        or not _perf_on("PROVENANT_PERF_FAST_ANSWERABLE")
+    ):
+        return await graph.check_answerable(question, terms=terms, as_of=as_of, depth=depth)
+
+    import selfgraph.retrieval as sg_ret
+    from selfgraph.models import AnswerabilityReport, TermCoverage
+
+    ns = graph.namespace
+    found, _, _ = await sg_ret._seed(graph, ns, " ".join([question, *terms]), sg_ret._MAX_POOL, "bm25", None, None)
+    entities = [e for e, _ in found if not e.placeholder]
+    linked: dict[str, set[str]] = {}
+    coverage: list[TermCoverage] = []
+
+    for term in terms:
+        folded = sg_ret._fold(term).strip()
+        runs = sg_ret._word_runs(folded)
+        words = [t for t in runs if t not in sg_ret._STOPWORDS]
+        exact = len(folded) == 1 or (bool(runs) and not words)
+        if exact:
+            matched = {e.id for e in entities if any(sg_ret._fold(n).strip() == folded for n in (e.name, *e.aliases))}
+        else:
+            matched = {e.id for e in entities if words and any(sg_ret._covers(words, n) for n in (e.name, *e.aliases))}
+        if not matched:
+            # Term could be schema/relation/property or 1+ hop entity: run exact full check (warm cache still helps)
+            return await graph.check_answerable(question, terms=terms, as_of=as_of, depth=depth)
+        linked[term] = matched
+        coverage.append(
+            TermCoverage(term=term, status="entity", matches=sorted(matched)[: sg_ret._MAX_MATCHES], certified=False)
+        )
+
+    pairs = [(a, b) for i, a in enumerate(linked) for b in list(linked)[i + 1 :]]
+    if not pairs:
+        return AnswerabilityReport(
+            question=question,
+            verdict="answerable",
+            terms=coverage,
+            missing=[],
+            connected=True,
+            hub_only=[],
+            truncated=True,
+        )
+
+    epoch = store.epoch
+
+    async def get_adj(node_ids: Iterable[str]) -> dict[str, list[Any]]:
+        req = list(dict.fromkeys(node_ids))
+        missing_ids = [nid for nid in req if (ns, epoch, nid) not in store._adj_cache]
+        if missing_ids:
+            fetched = await sg_ret._neighbors(graph, ns, missing_ids, None)
+            if len(store._adj_cache) + len(missing_ids) >= _EDGE_CACHE_MAX:
+                store._adj_cache.clear()
+            for nid, rels in fetched.items():
+                store._adj_cache[(ns, epoch, nid)] = rels
+        return {nid: store._adj_cache.get((ns, epoch, nid), []) for nid in req}
+
+    async def reaches_non_hub(start_set: set[str], goal_set: set[str]) -> bool:
+        """Mirror `selfgraph.retrieval._reaches` over cached adjacency lists."""
+        if start_set & goal_set:
+            return True
+        seen = set(start_set)
+        level = list(start_set)
+        for _ in range(depth):
+            if not level:
+                return False
+            adj_map = await get_adj(level)
+            following: list[str] = []
+            for node in level:
+                rels = adj_map.get(node, ())
+                if len(rels) >= sg_ret.HUB_DEGREE and node not in start_set:
+                    continue
+                for rel in rels:
+                    other = rel.to_entity if rel.from_entity == node else rel.from_entity
+                    if other in goal_set:
+                        return True
+                    if other not in seen:
+                        seen.add(other)
+                        following.append(other)
+            level = following
+        return False
+
+    for a, b in pairs:
+        if not await reaches_non_hub(linked[a], linked[b]):
+            # Could be disconnected, hub-only, or boundary degree difference: verify via exact SelfGraph path.
+            return await graph.check_answerable(question, terms=terms, as_of=as_of, depth=depth)
+
+    return AnswerabilityReport(
+        question=question,
+        verdict="answerable",
+        terms=coverage,
+        missing=[],
+        connected=True,
+        hub_only=[],
+        truncated=True,
+    )

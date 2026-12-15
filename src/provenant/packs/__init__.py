@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import ai_output, conduct, data_protection, risk_data, sanctions_aml, vendors
+from . import ai_output, conduct, data_protection, enterprise_risk, risk_data, sanctions_aml, vendors
 from .base import Pack
 
 PACKS: tuple[Pack, ...] = (
@@ -16,4 +16,5 @@ PACKS: tuple[Pack, ...] = (
     ai_output.AI_TRANSPARENCY,
     conduct.INTERNAL_CONTROL,
     conduct.UK_SMCR,
+    *enterprise_risk.ENTERPRISE_PACKS,
 )

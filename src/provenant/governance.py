@@ -269,6 +269,14 @@ def _triggers(ev: Evidence) -> list[Trigger]:
         if (kw := _kw_hit(rule.keywords, blob)) is not None:
             out.append(Trigger(rule.rule_id, rule.severity, f"evidence mentions '{kw}'"))
             continue
+        if rule.draft_keywords and ev.draft and (dkw := _kw_hit(rule.draft_keywords, ev.draft.lower())) is not None:
+            out.append(Trigger(rule.rule_id, rule.severity, f"draft mentions '{dkw}'"))
+            continue
+        if rule.regex:
+            hay = f"{blob}\n{ev.draft}"
+            if m := re.search(rule.regex, hay, re.I):
+                out.append(Trigger(rule.rule_id, rule.severity, f"pattern matched '{m.group(0)[:60]}'"))
+                continue
         if rule.any_superseded and any_retired:
             out.append(Trigger(rule.rule_id, rule.severity, "superseded edge on reasoning path"))
     out = [Trigger(t.rule_id, t.severity, t.reason, _RULE_PACK.get(t.rule_id, "custom")) for t in out]
@@ -321,36 +329,126 @@ def decide(ev: Evidence, mode: Mode = "standard") -> GovernanceDecision:
 
 _FIELD = re.compile(r"^\s*-\s*\*\*(?P<k>[^*]+):\*\*\s*(?P<v>.+)$", re.M)
 MAX_POLICY_BYTES = 100_000
+MAX_REGEX_LEN = 240
 
 
 class PolicyError(ValueError):
     pass
 
 
+def _validate_rule_fields(
+    *,
+    rid: str,
+    title: str,
+    sev: str,
+    rels: frozenset[str],
+    kws: tuple[str, ...],
+    draft_kws: tuple[str, ...] = (),
+    regex: str = "",
+    framework: str = "Tenant policy upload",
+    citation: str = "uploaded policy file",
+    bypass: str = "",
+) -> Rule:
+    rid = re.sub(r"[`\s]", "", rid)
+    if not re.fullmatch(r"POL-\d{3}", rid):
+        raise PolicyError(f"rule without a valid 'Rule ID' (POL-NNN): {title[:60]!r}")
+    if rid == "POL-006":
+        raise PolicyError("POL-006 is built in and cannot be overridden")
+    if "allowed" in bypass.lower():
+        raise PolicyError(f"{rid}: Turbo Mode bypass ALLOWED is not permitted; every rule hard-locks")
+    sev_u = re.sub(r"[`\s]", "", sev or "HIGH").upper()
+    if sev_u not in _TIER_RANK or sev_u == "LOW":
+        raise PolicyError(f"{rid}: severity must be MEDIUM, HIGH or CRITICAL")
+    rx = regex.strip()
+    if len(rx) > MAX_REGEX_LEN:
+        raise PolicyError(f"{rid}: regex over {MAX_REGEX_LEN} characters")
+    if rx:
+        try:
+            re.compile(rx, re.I)
+        except re.error as exc:
+            raise PolicyError(f"{rid}: invalid regex ({exc})") from exc
+    if not (rels or kws or draft_kws or rx):
+        raise PolicyError(f"{rid}: define at least one relation, keyword, draft keyword, or regex")
+    return Rule(
+        rid,
+        title.strip() or rid,
+        sev_u,  # type: ignore[arg-type]
+        rels,
+        kws,
+        framework=framework.strip() or "Tenant policy upload",
+        citation=citation.strip() or "uploaded policy file",
+        draft_keywords=draft_kws,
+        regex=rx,
+    )
+
+
+def _split_terms(raw: Any) -> tuple[str, ...]:
+    if isinstance(raw, list | tuple):
+        items = [str(x).strip(" `").lower().replace("_", " ") for x in raw]
+    else:
+        items = [x.strip(" `").lower().replace("_", " ") for x in str(raw or "").split(",")]
+    return tuple(x for x in items if x and x != "*")
+
+
 def parse_policy(text: str) -> list[Rule]:
     if len(text.encode("utf-8")) > MAX_POLICY_BYTES:
         raise PolicyError("policy file over 100 KB")
-    rules: list[Rule] = []
+    stripped = text.lstrip()
+    if stripped.startswith("{") or stripped.startswith("["):
+        try:
+            raw = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            raise PolicyError(f"invalid policy JSON: {exc}") from exc
+        entries = raw.get("rules", []) if isinstance(raw, dict) else raw
+        if isinstance(raw, dict) and "rule_id" in raw and not entries:
+            entries = [raw]
+        if not isinstance(entries, list) or not entries:
+            raise PolicyError("policy JSON must contain a non-empty 'rules' list")
+        rules: list[Rule] = []
+        for item in entries:
+            if not isinstance(item, dict):
+                raise PolicyError("each rule in JSON must be an object")
+            rels_raw = item.get("relations") or item.get("relation_types") or ()
+            if isinstance(rels_raw, str):
+                rels = frozenset(x.strip(" `").upper() for x in rels_raw.split(",") if x.strip(" `*"))
+            else:
+                rels = frozenset(str(x).strip(" `").upper() for x in rels_raw if str(x).strip(" `*"))
+            rules.append(
+                _validate_rule_fields(
+                    rid=str(item.get("rule_id", "")),
+                    title=str(item.get("title", "")),
+                    sev=str(item.get("severity", "HIGH")),
+                    rels=rels,
+                    kws=_split_terms(item.get("keywords")),
+                    draft_kws=_split_terms(item.get("draft_keywords")),
+                    regex=str(item.get("regex", "")),
+                    framework=str(item.get("framework", "Tenant custom rule")),
+                    citation=str(item.get("citation", "custom JSON rule")),
+                    bypass="allowed" if item.get("turbo_bypass") else "",
+                )
+            )
+        return rules
+    rules = []
     for block in re.split(r"^##\s+Rule\s+", text, flags=re.M)[1:]:
         title = block.splitlines()[0].split(":", 1)[-1].strip()
         f = {m["k"].strip().lower(): m["v"].strip() for m in _FIELD.finditer(block)}
-        rid = re.sub(r"[`\s]", "", f.get("rule id", ""))
-        if not re.fullmatch(r"POL-\d{3}", rid):
-            raise PolicyError(f"rule without a valid 'Rule ID' (POL-NNN): {title[:60]!r}")
-        if rid == "POL-006":
-            raise PolicyError("POL-006 is built in and cannot be overridden")
-        if "allowed" in f.get("turbo mode bypass", "").lower():
-            raise PolicyError(f"{rid}: Turbo Mode bypass ALLOWED is not permitted; every rule hard-locks")
-        sev = re.sub(r"[`\s]", "", f.get("severity", "HIGH")).upper()
-        if sev not in _TIER_RANK or sev == "LOW":
-            raise PolicyError(f"{rid}: severity must be MEDIUM, HIGH or CRITICAL")
         rels = frozenset(x.strip(" `").upper() for x in f.get("relation types", "").split(",") if x.strip(" `*"))
-        kws = tuple(
-            x.strip(" `").lower().replace("_", " ")
-            for x in (f.get("keywords", "") + "," + f.get("event subtypes", "")).split(",")
-            if x.strip(" `*")
+        kws = _split_terms(f.get("keywords", "") + "," + f.get("event subtypes", ""))
+        dkws = _split_terms(f.get("draft keywords", ""))
+        rules.append(
+            _validate_rule_fields(
+                rid=f.get("rule id", ""),
+                title=title,
+                sev=f.get("severity", "HIGH"),
+                rels=rels,
+                kws=kws,
+                draft_kws=dkws,
+                regex=f.get("regex", ""),
+                framework=f.get("framework", "Tenant policy upload"),
+                citation=f.get("citation", "uploaded policy file"),
+                bypass=f.get("turbo mode bypass", ""),
+            )
         )
-        rules.append(Rule(rid, title, sev, rels, kws))  # type: ignore[arg-type]
     if not rules:
         raise PolicyError("no '## Rule' sections found")
     return rules
@@ -359,9 +457,93 @@ def parse_policy(text: str) -> list[Rule]:
 def load_custom_rules(folder: Path) -> tuple[Rule, ...]:
     builtin = set(_RULES_BY_ID)  # every built-in id: a custom upload can never shadow a built-in or pack rule
     out: list[Rule] = []
-    for p in sorted(folder.glob("*.md")) if folder.exists() else []:
+    if not folder.exists():
+        return ()
+    files = sorted([*folder.glob("*.md"), *folder.glob("*.json")])
+    for p in files:
         out += [r for r in parse_policy(p.read_text(encoding="utf-8")) if r.rule_id not in builtin]
     return tuple(out)
+
+
+def set_pack_enabled(
+    pack_id: str, enabled: bool, tenant: str = "default", path: Path = PACK_CONFIG_FILE
+) -> dict[str, Any]:
+    """Enable or disable a non-core policy pack for a tenant and persist to `policies/packs.json`."""
+    known = {p.pack_id for p in PACKS}
+    if pack_id not in known:
+        raise PolicyError(f"unknown policy pack: {pack_id}")
+    if pack_id == "core" and not enabled:
+        raise PolicyError("the core pack (POL-001..006) can not be disabled")
+    cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    cfg.setdefault("default", {})
+    cfg.setdefault("tenants", {})
+    section = cfg["default"] if tenant == "default" else cfg["tenants"].setdefault(tenant, {})
+    en = [x for x in section.get("enabled", []) if x != pack_id]
+    dis = [x for x in section.get("disabled", []) if x != pack_id]
+    is_default_on = next(p.default_on for p in PACKS if p.pack_id == pack_id)
+    if enabled:
+        if not is_default_on:
+            en.append(pack_id)
+    else:
+        dis.append(pack_id)
+    if en:
+        section["enabled"] = en
+    else:
+        section.pop("enabled", None)
+    if dis:
+        section["disabled"] = dis
+    else:
+        section.pop("disabled", None)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    return pack_settings(tenant, path)
+
+
+def rule_to_dict(r: Rule) -> dict[str, Any]:
+    return {
+        "rule_id": r.rule_id,
+        "title": r.title,
+        "severity": r.severity,
+        "pack": r.pack,
+        "framework": r.framework,
+        "citation": r.citation,
+        "keywords": list(r.keywords),
+        "draft_keywords": list(r.draft_keywords),
+        "relations": sorted(r.relations),
+        "regex": r.regex,
+    }
+
+
+def simulate_policies(
+    *,
+    question: str = "",
+    evidence_text: str = "",
+    draft: str = "",
+    relations: list[str] | tuple[str, ...] = (),
+    sanctions_hits: list[dict[str, Any]] | tuple[dict[str, Any], ...] = (),
+    mode: Mode = "turbo",
+    tenant: str = "default",
+    custom_rules: tuple[Rule, ...] = (),
+) -> dict[str, Any]:
+    """Run the deterministic rule engine on ad-hoc evidence/draft inputs without touching HydraDB or an LLM."""
+    settings = pack_settings(tenant)
+    edges = [{"rel": str(r).strip().upper(), "current": True} for r in relations if str(r).strip()]
+    recs = [{"n": 1, "kind": "passage", "id": "sim-1", "text": evidence_text, "source": "simulator"}]
+    ev = Evidence(
+        answerability={"verdict": "answerable"},
+        edges=edges,
+        texts=[evidence_text] if evidence_text else [],
+        citations={"ok": True, "cited": [1]} if draft else {"ok": True},
+        custom_rules=custom_rules,
+        draft=draft,
+        question=question or "Risk simulation check",
+        records=recs if evidence_text else (),
+        sanctions_hits=sanctions_hits,
+        **settings,
+    )
+    dec = decide(ev, mode)
+    directive = "PROCEED_AUTONOMOUSLY" if dec.action == "AUTO_CLEARED" else "HALT_FOR_HUMAN_DECISION"
+    return {"decision": dec.to_dict(), "execution_directive": directive, "llm_tokens_used": 0}
 
 
 if __name__ == "__main__":  # smallest self-check: python -m provenant.governance

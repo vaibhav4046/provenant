@@ -39,6 +39,8 @@ class Rule:
     check: Callable[[Evidence, list[Trigger]], str | None] | None = field(default=None, compare=False)
     needs_prior: bool = False
     url: str = ""  # official text the citation was read from
+    draft_keywords: tuple[str, ...] = ()
+    regex: str = ""
 
 
 @dataclass(frozen=True)

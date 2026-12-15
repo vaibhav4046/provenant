@@ -41,7 +41,8 @@ from .governance import Evidence, PolicyError, Rule, decide, load_custom_rules, 
 from .prompt_contract import build_packet, check_steps
 from .retriever import ProvenantSystem, question_terms
 from .schema import FUNCTIONAL_RELATIONS
-from .store import DISPOSITIONS, Store
+from .ste_linter import lint_ste100
+from .store import DISPOSITIONS, Store, current_tenant
 from .systems import ContextItem
 from .tokens import count_tokens
 
@@ -372,7 +373,7 @@ class Harness:
                     question=q,
                     records=_records(items),
                     sanctions_hits=hits,
-                    **pack_settings(),
+                    **pack_settings(current_tenant()),
                 ),
                 mode,  # type: ignore[arg-type]
             )
@@ -522,7 +523,12 @@ class Harness:
 
     # verify + commit --------------------------------------------------------------------------------------
     def verify_and_commit(
-        self, bundle_id: str, draft_answer: str, requesting_agent: str = "host_ai", challenger_objections: str = ""
+        self,
+        bundle_id: str,
+        draft_answer: str,
+        requesting_agent: str = "host_ai",
+        challenger_objections: str = "",
+        raw_draft: str | None = None,
     ) -> dict[str, Any]:
         t0 = time.perf_counter()
         b = self.store.get_bundle(str(bundle_id))
@@ -544,6 +550,10 @@ class Harness:
         steps = check_steps(draft, {it.n for it in items})
         if steps["ungrounded_steps"]:  # graph-constrained reasoning: every PathTrace/TemporalCheck cites a record
             rep = {**rep, "ok": False, "issues": "ungrounded_step: " + "; ".join(steps["ungrounded_steps"][:3])}
+        ste = lint_ste100(draft, source_text=raw_draft)
+        dropped = [e for e in ste.errors if e.code.startswith("DROPPED_")]
+        if dropped:
+            rep = {**rep, "ok": False, "issues": "ste_invariant: " + "; ".join(e.message for e in dropped)}
         kept = filter_objections(
             challenger_objections,
             {it.n for it in items},
@@ -563,7 +573,7 @@ class Harness:
                 question=b["question"],
                 records=b["items"],
                 sanctions_hits=b.get("sanctions_hits") or (),
-                **pack_settings(),
+                **pack_settings(current_tenant()),
             )
         dec = decide(ev, mode)  # type: ignore[arg-type]
         superseded = sum(1 for e in b["edges"] if not e.get("current", True))
@@ -576,6 +586,12 @@ class Harness:
             "compute_tier": tier,
             "revision": revisions,
             "challenger_objections_kept": kept,
+            "ste_lint": {
+                "ok": ste.ok,
+                "errors": [e.code for e in ste.errors],
+                "warnings": len(ste.warnings),
+                "max_sentence_words": ste.max_sentence_words,
+            },
             "llm_tokens_used": 0,
         }
         over_cap = revisions > MAX_REVISIONS
@@ -829,17 +845,17 @@ class Harness:
             "audit_record_hash": rec["record_hash"],
         }
 
-    def ingest_policy(self, markdown: str, filename: str = "custom_policy.md", actor: str = "admin") -> dict[str, Any]:
-        rules = parse_policy(markdown)  # raises PolicyError (POL-006 override, bypass ALLOWED, >100 KB)
+    def ingest_policy(self, content: str, filename: str = "custom_policy.md", actor: str = "admin") -> dict[str, Any]:
+        rules = parse_policy(content)  # raises PolicyError (POL-006 override, bypass ALLOWED, >100 KB)
         CUSTOM_POLICY_DIR.mkdir(parents=True, exist_ok=True)
         safe = re.sub(r"[^A-Za-z0-9_.-]", "_", Path(filename).name) or "custom_policy.md"
-        if not safe.endswith(".md"):
+        if not safe.endswith((".md", ".json")):
             safe += ".md"
-        digest = hashlib.sha256(markdown.encode()).hexdigest()
+        digest = hashlib.sha256(content.encode()).hexdigest()
         dest = CUSTOM_POLICY_DIR / safe
         changed = not dest.exists() or hashlib.sha256(dest.read_bytes()).hexdigest() != digest
         if changed:
-            dest.write_bytes(markdown.encode("utf-8"))
+            dest.write_bytes(content.encode("utf-8"))
             self.store.bump("policy")
         audit.append(
             "policy.ingested",

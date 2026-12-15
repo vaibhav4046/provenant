@@ -1,0 +1,32 @@
+{
+  "source_files": {
+    "metrics": "results/metrics.json (split test_2356_sample500_seed42)",
+    "ingest": "artifacts/ingest_report_proofgraph.json",
+    "sanctions": "artifacts/sanctions_load_report.json"
+  },
+  "n_questions": 500,
+  "hit4_provenant": 78.8,
+  "hit4_rerank": 70.3,
+  "hit4_vector": 58.6,
+  "acc_provenant": 57.6,
+  "acc_rerank": 56.8,
+  "acc_vector": 50.6,
+  "latency_provenant_s": 117,
+  "latency_rerank_s": 22.3,
+  "latency_vector_s": 0.26,
+  "cost_provenant_usd": 0.000345,
+  "seek_before_ms": 400,
+  "seek_after_ms": 4,
+  "news_entities": 21576,
+  "sanctions_entities": 74541,
+  "articles_count": 609,
+  "hit4_delta_pts": 20.1,
+  "raw": {
+    "hit4_provenant": 0.7875,
+    "hit4_rerank": 0.7025,
+    "hit4_vector": 0.5861,
+    "acc_provenant": 0.576,
+    "acc_rerank": 0.568,
+    "acc_vector": 0.506
+  }
+}

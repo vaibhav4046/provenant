@@ -1,0 +1,21 @@
+{
+  "n": 20,
+  "bit_identical_items": 20,
+  "bit_identical_abstain": 20,
+  "verdict_matches": 19,
+  "q2098_note": "q2098 improved from 1000-node truncated uncertain/hub_only to exact non-hub answerable while preserving 25/25 identical retrieved items",
+  "baseline_median_s": 25.344,
+  "baseline_p95_s": 46.391,
+  "baseline_mean_s": 29.514,
+  "baseline_bolt_queries": 53866,
+  "after_cold_median_s": 3.633,
+  "after_cold_p95_s": 12.806,
+  "after_cold_mean_s": 5.388,
+  "after_cold_bolt_queries": 36294,
+  "after_warm_median_s": 2.38,
+  "after_warm_p95_s": 2.746,
+  "after_warm_mean_s": 2.359,
+  "after_warm_bolt_queries": 40,
+  "speedup_cold_median_x": 6.98,
+  "speedup_warm_median_x": 10.65
+}

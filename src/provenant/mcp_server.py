@@ -31,7 +31,7 @@ from .config import get_settings
 from .dataset import Question
 from .factory import build_systems
 from .generator import GEN_SYSTEM, build_messages, citation_report, fit_budget, is_abstention, parse_answer
-from .governance import PolicyError, list_packs
+from .governance import PolicyError, list_packs, set_pack_enabled, simulate_policies
 from .graph_store import check_health, open_graph
 from .harness import Harness, HarnessError, a2a_envelope_check, redact
 from .llm import strip_thoughts
@@ -380,10 +380,49 @@ async def provenant_review_next(ctx: Context[Any, _State]) -> dict[str, Any]:
 def provenant_ingest_policy(
     policy_markdown: str, ctx: Context[Any, _State], filename: str = "custom_policy.md"
 ) -> dict[str, Any]:
-    """[MUTATION, AUDIT_LOGGED] Add company rules (markdown '## Rule POL-1xx' sections). Every rule hard-locks;
-    POL-006 cannot be overridden; 100 KB max. Bumps the policy epoch so no stale cached decision is reused."""
+    """[MUTATION, AUDIT_LOGGED] Add company rules (markdown '## Rule POL-1xx' or structured JSON). Every rule
+    hard-locks; POL-006 cannot be overridden; 100 KB max. Bumps policy epoch so no stale cached decision is reused."""
     try:
         return _h(ctx).ingest_policy(policy_markdown, filename, actor="mcp_client")
+    except Exception as exc:  # noqa: BLE001
+        return _err(exc)
+
+
+@server.tool()
+def provenant_toggle_policy_pack(pack_id: str, enabled: bool, ctx: Context[Any, _State]) -> dict[str, Any]:
+    """[MUTATION, AUDIT_LOGGED] Dynamically enable or disable a regulatory policy pack (e.g. cyber_security,
+    financial_credit, bribery_corruption, esg_labor_human_rights, uk_smcr). The core pack cannot be disabled."""
+    try:
+        h = _h(ctx)
+        tenant = current_tenant()
+        ps = set_pack_enabled(pack_id, enabled, tenant=tenant)
+        epoch = h.store.bump("policy")
+        audit.append("policy.pack_toggled", "mcp_client", {"tenant": tenant, "pack_id": pack_id, "enabled": enabled})
+        return {"pack_id": pack_id, "enabled": enabled, "policy_epoch": epoch, "packs": list_packs(ps["packs"])}
+    except Exception as exc:  # noqa: BLE001
+        return _err(exc)
+
+
+@server.tool()
+def provenant_test_policy(
+    evidence_text: str,
+    ctx: Context[Any, _State],
+    draft: str = "",
+    relations: list[str] | None = None,
+    question: str = "",
+) -> dict[str, Any]:
+    """[READ_ONLY] 0 LLM tokens. Dry-run all active built-in packs (POL-001..050) and custom rules against
+    sample evidence, graph relations, or draft wording to verify which rules trigger and why."""
+    try:
+        h = _h(ctx)
+        return simulate_policies(
+            question=question,
+            evidence_text=evidence_text,
+            draft=draft,
+            relations=relations or (),
+            tenant=current_tenant(),
+            custom_rules=h.rules(),
+        )
     except Exception as exc:  # noqa: BLE001
         return _err(exc)
 

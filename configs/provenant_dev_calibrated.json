@@ -1,0 +1,13 @@
+{
+  "strategy": "ppr",
+  "depth": 2,
+  "k": 20,
+  "max_nodes": 200,
+  "answerable_depth": 3,
+  "abstain_verdicts": ["not_answerable"],
+  "question_terms": "ner",
+  "order": "source_balanced",
+  "candidate_budget_x": 1.5,
+  "include_graph_bridges": true,
+  "calibrated_on": "splits/dev_200.json (fp=37c367153448aba1 dev_acc=0.720 vs baseline 0.670)"
+}

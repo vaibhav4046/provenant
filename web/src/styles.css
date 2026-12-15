@@ -550,9 +550,29 @@ h2 .live-dot { margin-left: 0.55rem; vertical-align: 3px; }
 .dispose .btn { align-self: flex-start; margin-top: 0.3rem; }
 .rules { list-style: none; margin: 0; padding: 0; }
 .rules li { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 0.4rem 0.9rem; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--line-soft); }
+.rule-meta { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .rule-title { font-size: 0.9rem; }
 .rule-sev { font-size: 0.75rem; color: var(--ink-3); }
 .lock { grid-column: 2 / -1; font-size: 0.75rem; color: #fecaca; }
+.pol-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.75rem; }
+.pol-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pol-search { width: 100%; margin-bottom: 0.9rem; }
+.pack-list { display: flex; flex-direction: column; gap: 0.65rem; }
+.pack-card { border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 0.75rem 0.9rem; background: rgba(0, 0, 0, 0.28); }
+.pack-card.is-off { opacity: 0.68; }
+.pack-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.pack-toggle-body { display: flex; flex-direction: column; gap: 0.15rem; text-align: left; background: transparent; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+.pack-actions { display: flex; align-items: center; gap: 0.5rem; flex: none; }
+.pol-right { display: flex; flex-direction: column; gap: 1.1rem; }
+.pol-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.pol-form { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.4rem; }
+.pol-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--ink-2); }
+.pol-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.pol-files { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+.chip-x { background: transparent; border: 0; color: inherit; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0 0 0 0.35rem; }
+.sim-out { margin-top: 0.85rem; padding: 0.8rem 0.9rem; border-radius: var(--r-sm); border: 1px solid var(--line); background: rgba(59, 130, 246, 0.08); }
+.sim-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.45rem; }
+.sim-reasons { margin: 0; padding-left: 1.1rem; font-size: 0.84rem; color: var(--ink-2); display: grid; gap: 0.25rem; }
 .drop { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; padding: 1.4rem; border-radius: var(--r-md); border: 1px dashed var(--line); background: rgba(0, 0, 0, 0.3); cursor: pointer; transition: border-color var(--fast), background-color var(--fast); }
 .drop:hover, .drop:focus-within { border-color: var(--blue); background: var(--glass); }
 .drop:focus-within { outline: 2px solid var(--blue-h); outline-offset: 2px; }

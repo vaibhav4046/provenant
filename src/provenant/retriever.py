@@ -28,7 +28,7 @@ from selfgraph.errors import StoreError
 from .config import get_settings
 from .dataset import NULL_ANSWER, Question
 from .generator import CONTEXT_TOKEN_BUDGET, Generator, citation_report, fit_budget, is_abstention, parse_answer
-from .graph_store import edges_around, source_of_versions, version_of_chunk
+from .graph_store import SeekingHydraDBStore, check_answerable_fast, edges_around, source_of_versions, version_of_chunk
 from .systems import ContextItem, SystemAnswer, Usage, empty_question_answer
 
 
@@ -43,6 +43,7 @@ class ProvenantConfig(BaseModel):
     question_terms: Literal["auto", "ner"] = "ner"
     order: Literal["selfgraph", "passages_first", "source_balanced"] = "passages_first"
     candidate_budget_x: float = Field(1.5, ge=1.0, le=6.0)
+    include_graph_bridges: bool = False
     calibrated_on: str = "default (not yet calibrated)"
 
 
@@ -93,6 +94,113 @@ class Manifest:
         self.versions: dict[str, str] = data["source_versions"]
 
 
+_SELFGRAPH_HOOKED = False
+_REL_CACHE: dict[int, tuple[dict[str, Any], Any]] = {}
+_REL_CACHE_MAX = 200_000
+
+
+def _install_perf_caches(graph: SelfGraph) -> None:
+    """Memoize pure SelfGraph tokenization and relation decoding across queries without altering results."""
+    global _SELFGRAPH_HOOKED
+    store = getattr(graph, "store", None)
+    if isinstance(store, SeekingHydraDBStore) and _REL_CACHE.clear not in store._clear_hooks:
+        store._clear_hooks.append(_REL_CACHE.clear)
+    if _SELFGRAPH_HOOKED:
+        return
+    import selfgraph._ops as sg_ops
+    import selfgraph.retrieval as sg_ret
+    import selfgraph.terms as sg_terms
+
+    orig_stem = sg_terms.stem
+    orig_code_words = sg_ret._code_words
+    orig_token_list = sg_ret._token_list
+    orig_relation_of = sg_ops._relation_of
+    orig_neighbors = sg_ret._neighbors
+    orig_chunk_texts = sg_ret._chunk_texts
+
+    stem_cached = lru_cache(maxsize=65536)(orig_stem)
+    code_cached = lru_cache(maxsize=65536)(orig_code_words)
+    tok_cache: dict[str, tuple[str, ...]] = {}
+
+    def fast_stem(word: str) -> str:
+        if os.environ.get("PROVENANT_PERF_TOKEN_CACHE", "1") == "0":
+            return orig_stem(word)
+        return stem_cached(word)
+
+    def fast_code_words(text: str) -> str:
+        if os.environ.get("PROVENANT_PERF_TOKEN_CACHE", "1") == "0":
+            return orig_code_words(text)
+        return code_cached(text)
+
+    def fast_token_list(text: str) -> list[str]:
+        if os.environ.get("PROVENANT_PERF_TOKEN_CACHE", "1") == "0":
+            return orig_token_list(text)
+        hit = tok_cache.get(text)
+        if hit is not None:
+            return list(hit)
+        res = orig_token_list(text)
+        if len(tok_cache) >= 65536:
+            tok_cache.clear()
+        tok_cache[text] = tuple(res)
+        return res
+
+    def fast_relation_of(edge: dict[str, Any]) -> Any:
+        if os.environ.get("PROVENANT_PERF_REL_CACHE", "1") == "0":
+            return orig_relation_of(edge)
+        eid = id(edge)
+        hit = _REL_CACHE.get(eid)
+        if hit is not None and hit[0] is edge:
+            return hit[1]
+        rel = orig_relation_of(edge)
+        if len(_REL_CACHE) >= _REL_CACHE_MAX:
+            _REL_CACHE.clear()
+        _REL_CACHE[eid] = (edge, rel)
+        return rel
+
+    async def fast_neighbors(g: SelfGraph, ns: str, nodes: list[str], as_of: Any = None) -> dict[str, list[Any]]:
+        st = getattr(g, "store", None)
+        if (
+            as_of is not None
+            or not isinstance(st, SeekingHydraDBStore)
+            or os.environ.get("PROVENANT_PERF_EDGE_OPT", "1") == "0"
+        ):
+            return await orig_neighbors(g, ns, nodes, as_of)
+        epoch = st.epoch
+        req = list(dict.fromkeys(nodes))
+        missing = [n for n in req if (ns, epoch, n) not in st._adj_cache]
+        if missing:
+            fetched = await orig_neighbors(g, ns, missing, None)
+            if len(st._adj_cache) + len(missing) >= 200_000:
+                st._adj_cache.clear()
+            for nid, rels in fetched.items():
+                st._adj_cache[(ns, epoch, nid)] = rels
+        return {n: st._adj_cache.get((ns, epoch, n), []) for n in req}
+
+    async def fast_chunk_texts(g: SelfGraph, ns: str, versions: list[str]) -> dict[str, list[tuple[str, str, str]]]:
+        st = getattr(g, "store", None)
+        if not isinstance(st, SeekingHydraDBStore) or os.environ.get("PROVENANT_PERF_NODE_CACHE", "1") == "0":
+            return await orig_chunk_texts(g, ns, versions)
+        epoch = st.epoch
+        req = list(dict.fromkeys(versions))
+        missing = [sv for sv in req if (ns, epoch, sv) not in st._chunk_cache]
+        if missing:
+            fetched = await orig_chunk_texts(g, ns, missing)
+            if len(st._chunk_cache) + len(missing) >= 200_000:
+                st._chunk_cache.clear()
+            for sv in missing:
+                st._chunk_cache[(ns, epoch, sv)] = list(fetched.get(sv, []))
+        return {sv: list(st._chunk_cache.get((ns, epoch, sv), [])) for sv in req}
+
+    sg_terms.stem = fast_stem
+    sg_ret.stem = fast_stem
+    sg_ret._code_words = fast_code_words
+    sg_ret._token_list = fast_token_list
+    sg_ret._neighbors = fast_neighbors
+    sg_ret._chunk_texts = fast_chunk_texts
+    sg_ops._relation_of = fast_relation_of
+    _SELFGRAPH_HOOKED = True
+
+
 class ProvenantSystem:
     name = "provenant_hydradb"
 
@@ -108,6 +216,7 @@ class ProvenantSystem:
         self.config = config or load_config()
         s = get_settings()
         self.manifest = manifest or Manifest(s.artifacts_dir / f"manifest_{graph.namespace}.json")
+        _install_perf_caches(graph)
 
     def generation_contract(self) -> dict[str, Any]:
         return self.generator.contract()
@@ -182,6 +291,10 @@ class ProvenantSystem:
             items.sort(key=lambda it: (it.kind != "passage", it.n))
         elif self.config.order == "source_balanced":
             items = self._source_balanced(query, items)
+        if self.config.include_graph_bridges:
+            bridges = [it for it in items if it.kind == "relation"][:6]
+            non_bridges = [it for it in items if it not in bridges]
+            items = bridges + non_bridges
         return items, res
 
     def _source_balanced(self, query: str, items: list[ContextItem]) -> list[ContextItem]:
@@ -236,6 +349,11 @@ class ProvenantSystem:
             ],
         }
 
+    async def check_answerable(self, query: str, *, terms: list[str] | None = None) -> Any:
+        return await check_answerable_fast(
+            self.graph, query, terms=terms, depth=self.config.answerable_depth
+        )
+
     async def answer(self, question: Question, *, include_graph: bool = False) -> SystemAnswer:
         if (blank := empty_question_answer(question, self.name)) is not None:
             return blank
@@ -244,7 +362,7 @@ class ProvenantSystem:
         terms = question_terms(question.query) if cfg.question_terms == "ner" else None
         answerability: dict[str, Any]
         try:
-            rep = await self.graph.check_answerable(question.query, terms=terms, depth=cfg.answerable_depth)
+            rep = await self.check_answerable(question.query, terms=terms)
             answerability = {
                 "verdict": rep.verdict,
                 "missing": rep.missing,

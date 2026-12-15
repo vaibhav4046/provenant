@@ -1,5 +1,28 @@
 {
-  "cro_direct": {"name": "CRO direct", "rules": ["Lead with the risk verdict in one sentence.", "Then at most three cited facts.", "No hedging words; state what is unverified as unverified."]},
-  "board_memo": {"name": "Board memo", "rules": ["Formal tone.", "Context, finding, implication, recommended decision, each cited.", "Name dates for every changed fact."]},
-  "ops_rapid": {"name": "Ops rapid", "rules": ["Max 40 words.", "Verdict first, then the single most important cited fact.", "Flag any superseded fact in capitals: SUPERSEDED."]}
+  "cro_direct": {
+    "name": "CRO direct",
+    "rules": [
+      "Lead with the risk verdict in one sentence. Put warnings and holds first.",
+      "Use active voice, direct verbs, and one exact term per concept.",
+      "Keep descriptions to 25 words max, instructions to 20 words max, and paragraphs to 6 sentences max.",
+      "Never use buzzwords (leverage, utilize, seamless, empower, paradigm, holistic, synergy, delve, facilitate, cutting-edge, next-generation, unlock, revolutionize, epistemic, sub-agentic).",
+      "Keep every [n] citation, exact date, number, identifier, and risk qualifier (if, unless, only, not verified, superseded, insufficient information) intact."
+    ]
+  },
+  "board_memo": {
+    "name": "Board memo",
+    "rules": [
+      "Formal tone.",
+      "Context, finding, implication, recommended decision, each cited.",
+      "Name dates for every changed fact."
+    ]
+  },
+  "ops_rapid": {
+    "name": "Ops rapid",
+    "rules": [
+      "Max 40 words. Verdict and holds first, then the single most important cited fact.",
+      "Use active voice and short sentences (20 words max). Flag any superseded fact in capitals: SUPERSEDED.",
+      "Keep every [n] citation, date, number, and risk qualifier intact."
+    ]
+  }
 }

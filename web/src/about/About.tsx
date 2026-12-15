@@ -194,7 +194,7 @@ function Flow() {
 // ---------- how it was built ----------
 const HISTORY: { title: string; text: string }[] = [
   { title: "Plain AI already knew the famous cases", text: "Plain Claude Opus and Fable answered 16 of 18 gold questions about well-known 2023 events. So we moved to what plain AI cannot do: mark replaced facts, refuse when evidence is missing, and cite in a way a machine can check. We also test on data a model has never seen." },
-  { title: "It was too slow", text: "A question took 17 to 39 seconds at first. Edge caches cut a warm repeat to about 16 to 20 seconds. The outputs matched on every test we ran." },
+  { title: "It was too slow", text: "In a 20-question retrieval probe, a question took 25.3 seconds median cold (29.5 mean, 46.4 p95). Warm repeats took 2.4 seconds median. The retrieved items were identical in all 20." },
   { title: "A city matched a person", text: "The place Austin matched a listed person named Austin and stopped a clean answer. We now screen only people by full name and companies. A regression test covers it." },
   { title: "A hard stop damaged the store", text: "Two state files filled with empty bytes. We wiped and reloaded the store, then moved to atomic writes with tested recovery." },
   { title: "We attacked our own checks", text: "The red-team suite passes 36 of 36. The AI cannot record a decision. A person does that in the dashboard. One limit is known: cutting the end off the audit log needs an outside anchor." },
@@ -215,6 +215,44 @@ function History() {
   );
 }
 
+/** Four short proof sections for the Loom walkthrough. Numbers come from results/metrics.json. */
+function LoomProof() {
+  const items = [
+    {
+      id: "ab-problem",
+      title: "The problem",
+      text: "Flat search finds passages that look similar. It does not join facts across articles. It does not show which fact replaced an old one. When records are missing, a plain AI guesses from memory.",
+    },
+    {
+      id: "ab-cost",
+      title: "The cost",
+      text: "Risk teams lose hours to manual triage. Screening queues carry over 70 percent false positives. A deep check takes two to eight hours of timeline stitching. Large platforms cost 45,000 to over 125,000 dollars a year.",
+    },
+    {
+      id: "ab-evidence",
+      title: "Hard evidence",
+      text: "One live test: Claude Opus alone caught 0 of 3 sanctions. Claude Haiku with Provenant caught 3 of 3, opened two tickets, and refused to guess on missing court records. On 609 articles, Hit@4 was 78.8 percent for Provenant, 70.3 percent for reranked search, and 58.6 percent for vector RAG. Accuracy was 57.6, 56.8, and 50.6 percent.",
+    },
+    {
+      id: "ab-solution",
+      title: "The solution",
+      text: "Connect Provenant to the AI you already pay for. HydraDB stores 609 articles as 21,576 linked entities and 74,541 OpenSanctions records. SelfGraph checks the graph before the AI writes, then verifies every [n] citation. Newer facts retire older facts but keep their dates.",
+    },
+  ];
+  return (
+    <>
+      {items.map((s) => (
+        <section key={s.id} id={s.id} className="lp-section ab-sec" aria-labelledby={s.id}>
+          <div className="lp-section-head" data-reveal>
+            <h2 id={`${s.id}-title`}>{s.title}</h2>
+          </div>
+          <p className="ab-loom-copy">{s.text}</p>
+        </section>
+      ))}
+    </>
+  );
+}
+
 export function About() {
   const root = useRef<HTMLDivElement>(null);
   const ev = useEvidence();
@@ -228,6 +266,7 @@ export function About() {
           <h1>Why Provenant exists</h1>
           <p>The problems below come from published sources. Each figure links to where it came from.</p>
         </header>
+        <LoomProof />
         <section className="lp-section ab-sec" aria-labelledby="ab-wall">
           <h2 id="ab-wall" className="sr-only">
             The evidence

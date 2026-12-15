@@ -1,102 +1,69 @@
 # Provenant go-to-market
 
-Written in ASD-STE100 Simplified Technical English. Each fact has a source file. Prices and market sizes are assumptions, and this file labels them as assumptions. Benchmark numbers come from `results/metrics.json` (`scripts/fill_verify.py`).
+Every benchmark figure comes from `results/metrics.json`, `results/brutal/scorecard.json`, and `results/brutal_redteam_report.md`. We label planned GTM tactics and pricing assumptions explicitly.
 
-## 1. Ideal customer profile (ICP)
+## 1. Beachhead ICP
 
-**Users.** Analysts who must defend each sentence of a memo to a reviewer (`docs/RISK_ANALYST_USE_CASES.md`):
+- **Target segment:** UK and US mid-market PE/VC diligence, M&A advisory, and TPRM teams (5 to 50 analysts).
+- **Current stack:** Teams already paying for Claude, ChatGPT, or Copilot plus Obsidian, Notion, GitHub, or deal-room folders.
+- **Economic buyer:** Managing Partner, VP of Risk, or Chief Compliance Officer owning regulatory and investment-committee sign-off.
+- **Internal champion:** L2 Diligence Associate or Risk Analyst spending 2 to 8 hours per multi-hop counterparty check.
+- **Core pain:** Manual alert triage and timeline checks across documents (`69%` verify AI results by hand; `docs/PROBLEM_EVIDENCE.md`).
+- **Core fear:** Signing off a deal or vendor after an unflagged lawsuit, acquisition, or CEO change.
+- **Core suspicion:** Teams distrust black-box AI wrappers that send private deal data to another third-party SaaS model.
+- **Enemy:** Flat vector RAG (misses entity links and superseded facts) plus `$100k+` legacy platforms.
 
-- third-party and vendor risk (TPRM) analysts
-- KYC, KYB and AML due-diligence analysts (adverse media, sanctions, PEP)
-- compliance L1 alert-triage analysts
-- credit analysts who cover companies and counterparties
-- M&A and transaction-diligence teams
+## 2. Value proposition and positioning
 
-**Buyer.** The Head of Risk or the Head of Compliance. This person owns the budget and the audit findings (`docs/PREMORTEM.md`, cause 8).
+**Verify multi-hop counterparty risk against a graph—directly inside the AI you already pay for.**
 
-**Champion.** An analyst who got a wrong answer from a chat assistant, for example a CEO who left last quarter.
+- Plug Provenant (`HydraDB + SelfGraph`) into Claude, ChatGPT, Copilot, or Ollama over MCP with zero Provenant LLM keys.
+- Provenant beats plain vector RAG by `+7.0` accuracy points (`57.6%` vs `50.6%`, 95% CI `+2.6` to `+11.4`).
+- Provenant finds the right articles at `78.8%` hit@4 vs `58.6%` for vector RAG (`70.3%` reranked).
+- Provenant checks `100.0%` of citations (`0` errors in `500` questions) and enforces `POL-001`–`POL-050` risk holds automatically.
 
-## 2. The pain
+## 3. Pricing and unit economics
 
-Sources: `docs/RISK_ANALYST_USE_CASES.md` (sections 1, 7 and 8), `results/personas/scorecard.md`.
+Measured benchmark cost is `$0.00034` per query (`results/metrics.json`) using Claude Haiku (`$0.10/M` input, `$0.50/M` output). In MCP mode, Provenant calls `0` LLMs (`$0` Provenant inference spend) and caps evidence packets at `1,500` tokens. Unanswerable queries stop before generation at `0` LLM tokens (`0/6` unanswerable hallucinations in `results/personas/scorecard.md`).
 
-1. **Stale facts look current.** CEOs change, companies merge, lawsuits close. FINRA's 2026 oversight report names "inaccurate client or market data" as a hallucination type.
-2. **Multi-hop links are missed.** Example TPRM question: "Is any owner or parent of this vendor on a sanctions list?". The answer needs facts from several documents, joined on entities.
-3. **Citations cannot be checked.** In our analyst test, plain Claude Sonnet (no tools) got 12 of 18 gold answers correct. But 0 of 24 citations were machine-verified.
-4. **No record and no named human.** An examiner must see why an alert was closed. The EU AI Act (Art. 12, Art. 14), FINRA 2026 and OCC Bulletin 2023-17 expect logs, monitoring records and human oversight.
-5. **Answers without evidence.** Plain Sonnet gave an answer to 1 of 6 questions that the evidence could not answer.
+Packaging tiers (planned assumptions; zero paying customers yet):
 
-The plain AI was correct on famous facts. Thus we do not sell "more accuracy" on public news. We sell proof: checked citations, superseded facts, abstention, human sign-off and an audit chain (`docs/PREMORTEM.md`, cause 1).
-
-## 3. Wedge
-
-**"Proof for each answer from the AI that you already use."**
-
-- Analysts already use Claude, Copilot, Codex or a different assistant. Provenant does not replace that AI. It connects over MCP or a CLI with no LLM API key (`README.md`).
-- Provenant sends no data to an LLM provider. This can make the security review easier.
-- **First workflow: vendor and counterparty change monitoring.** The question is "What changed about this company since the last review?". The TPRM guidance expects ongoing monitoring of critical vendors (`docs/RISK_ANALYST_USE_CASES.md`, section 1). Provenant already has the parts:
-  - `make sweep` runs a watchlist sweep and reports only new adverse findings.
-  - Superseded edges and `as_of` reads show what changed and when.
-  - POL-011 fires on an event for a vendor on the tenant's critical list (`docs/POLICY_PACKS.md`).
-- **Second workflow: L1 alert triage.** `provenant_triage_alert` clears subjects with no adverse path at 0 LLM tokens. It sends rule hits to the Decision Inbox (`src/provenant/mcp_server.py`).
-- Expand to full memo drafting after the partner trusts the first workflow.
-
-## 4. Proof points
-
-| Claim | Status | Source |
+| Tier | Planned price | What it includes |
 |---|---|---|
-| Accuracy vs vector RAG, by question type | `57.6%`, `50.6%` | `results/report.md` |
-| Abstention on unanswerable questions | `0.37` | `results/metrics.json` |
-| Citations that resolve to real evidence | `100.0%` | `results/metrics.json` |
-| Cost per question in the benchmark | `$0.00034` | `results/metrics.json` |
-| Analyst test, with Provenant | `22/24` | `results/personas/scorecard.md` |
-| Analyst test, plain Sonnet | 17/18 gold correct, 0/24 machine-verified citations | `results/personas/scorecard.md` |
-| Sanctions index | 74,541 entities in HydraDB (CC BY-NC 4.0, non-commercial) | `artifacts/sanctions_load_report.json` |
-| 17 rules with framework citations | done | `docs/POLICY_PACKS.md` |
-| Red-team suite | 36 of 36 pass | `docs/PREMORTEM.md`, cause 9 |
-| Provenant's own LLM spend in MCP mode | none: the customer's AI writes the answer | `src/provenant/mcp_server.py` |
+| Local OSS / Solo | Free | Self-hosted HydraDB, `provenant-mcp`, CLI, Obsidian/GitHub sync, `POL-001`–`POL-050`, SHA-256 audit log |
+| Team Diligence Pod | `$299`/seat/mo or `$2,500`/mo (10 seats) | Shared Decision Inbox, custom `POL-1xx` packs, Turbo auto-clear, air-gapped Docker deploy |
+| Enterprise Sovereign | `$5,000+`/mo | S3/Azure/Slack/Notion connectors, licensed sanctions feeds, offline DPO export from `preference_pairs.jsonl` |
 
-## 5. Pricing (assumptions to test)
+**Illustrative 20-to-1 Maker-Checker Pod ROI (model assumption, not measured customer data):**
 
-All prices here are assumptions. No customer has confirmed them (`docs/PREMORTEM.md`, cause 8).
+| Workflow model | Manual L1/L2 hours/week | Tool / seat cost | Audit evidence |
+|---|---|---|---|
+| Baseline (20 analysts checking by hand) | High manual triage | Existing AI seats only | Unverified chat logs |
+| 19 AI-assisted makers + 1 Decision Lead + Provenant Pod | AI drafts from fenced packets; lead signs tickets only | `$2,500`/mo pod + `$0.00034`/query | `100%` checked citations + SHA-256 chain |
 
-- **Open-source core: free.** MCP server, CLI, skill, HydraDB graph, rules, audit chain. This is the distribution channel.
-- **Team: $49 per seat per month (assumption).** Shared Decision Inbox with sign-off roles, custom policy packs, SSO, hosted memory sync.
-- **Regulated or VPC: annual licence (assumption).** Audit export, retention controls, on-premises HydraDB.
-- **Commercial sanctions data.** The demo uses OpenSanctions (non-commercial licence). A paid plan must use the OFAC SDN list or the customer's licensed list (`docs/PREMORTEM.md`, cause 4).
+## 4. Phase 1: First 10 customers (design-partner playbook)
 
-## 6. Design-partner plan
+We target `10` founding design partners through warm founder, investor, and risk-lead networks with zero ad spend.
 
-Goal: five design partners. Each partner has one measured workflow. We build no more features before we have them (`docs/PREMORTEM.md`, cause 8).
+1. **Run discovery first.** Load one anonymized deal-room or vendor watchlist folder live with the team.
+2. **Measure one metric.** Track weekly reviewer citation corrections and time spent checking superseded facts.
+3. **Require licensed lists for production.** Demo data uses OpenSanctions (`74,541` entities, `CC BY-NC 4.0`); paid pilots load OFAC SDN.
+4. **Convert on verified evidence.** Deliver `make verify-audit` chain output, then propose a paid Team Pod pilot.
 
-1. **Find.** Contact TPRM, KYB and compliance teams at banks and fintechs. Start with the Head of Risk or Compliance, not the analyst.
-2. **Scope.** Agree on one workflow: vendor change monitoring or L1 alert triage. Agree on one metric before the pilot starts, for example corrections that the reviewer makes to memos each week.
-3. **Set up.** Load the partner's own documents and watchlist. Use the partner's licensed sanctions list. Connect the AI that the partner already uses.
-4. **Run.** The analyst uses the Provenant loop. A named person decides each ticket in the Decision Inbox. `make health` tracks escalation rate, false-positive closes and latency.
-5. **Measure.** Compare the metric with the baseline. Give the partner the audit chain and `make verify-audit` output.
-6. **Convert.** Offer the Team or Regulated plan. Record the reason if the partner does not pay.
+## 5. Phase 2: Customers 11 to 100 (zero-ad outreach)
 
-Early warning: fewer than 2 design partners by the end of Q1 2027 (`docs/PREMORTEM.md`, signals table).
+Three repeatable, non-spam outbound loops:
 
-## 7. Motion
+1. **Social warmup then feedback DM.** Engage on risk leaders' posts first, then ask for blunt feedback on one open-source fix.
+2. **Value-first risk tear-down.** Run Provenant on public filings for a prospect's vendor and send a 1-page timeline brief.
+3. **Dual-stakeholder Loom outreach.** Send a 90-second video comparing vector RAG vs Provenant's path and `POL-001` hold to two firm leaders.
 
-1. **Open-source credibility first.**
-   - Publish the benchmark harness, the split file and the saved host answers. Anyone can rescore with `make eval-host` or rerun with `make eval` (`docs/PREMORTEM.md`, cause 2).
-   - Send fixes upstream. We filed [hydra-db/selfgraph#1496](https://github.com/hydra-db/selfgraph/issues/1496) and [hydra-db/selfgraph#1497](https://github.com/hydra-db/selfgraph/issues/1497).
-2. **Content.** The X article (`docs/X_ARTICLE.md`) and the launch film (`video/BRIEF_AND_SCRIPT.md`). Both use only measured numbers.
-3. **Land with seats. Expand with watchlists.** Monitoring is a recurring task that a partner can measure.
+## 6. Living landing page and feedback loop
 
-## 8. Risks
+We treat `/` (connect dock and proof cards) as a live validation surface for host demand across Claude, Copilot, and Ollama. Design-partner objections feed directly into `policies/`, `skill/provenant/`, and weekly copy updates.
 
-The full list, with evidence and warning signals, is in [docs/PREMORTEM.md](docs/PREMORTEM.md). The main risks for go-to-market:
+## 7. Phase 3: Scaling past 100 customers
 
-| Risk | Status | What we do |
-|---|---|---|
-| The graph does not beat RAG where it counts (cause 1) | Confirmed in part | Report per question type. Lead with superseded facts, abstention and checked citations. Test on data that the model has not seen. |
-| Nobody can rerun the numbers (cause 2) | Open | Ship saved prompts and answers. Keep the API rerun path. |
-| Too slow to use (cause 3) | Confirmed | Caches are in place. Next: upstream the seek fix and run HydraDB natively. |
-| A data licence blocks the sale (cause 4) | Confirmed | Use OFAC SDN or the customer's licensed list for paid use. |
-| Alert fatigue or missed risk (cause 5) | Confirmed once, fixed | Measure rule precision. A person signs each HIGH and CRITICAL finding. |
-| MCP hosts change and the install breaks (cause 7) | Confirmed risk | The CLI gives the same loop. Per-host configs are in `skill/provenant/configs/`. |
-| Nobody pays (cause 8) | Open | Sell to the budget owner on audit evidence. Get five design partners first. |
-| Claims go past the evidence (cause 10) | Confirmed risk | Each public number comes from `results/`. All text follows ASD-STE100. |
+1. **Story-led proof library.** Publish real before/after diligence case studies once partners sign off on public naming.
+2. **Onboarding-embedded referrals.** Offer 1 credited month to both teams after 30 days of verified audit-chain usage.
+3. **Pain-first public tear-downs.** Share weekly public examples where vector RAG misses superseded facts, while customer `preference_pairs.jsonl` builds local DPO alignment.

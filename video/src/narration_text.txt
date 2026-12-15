@@ -1,0 +1,7 @@
+Standard AI guesses on company risk. Flat vector search misses cross-document links, misses facts that changed last month, and answers from memory when records do not exist.
+That blind spot burns real money. Over seventy percent false alarms. Two to eight hours per case. Legacy platforms charging forty-five to one hundred twenty-five thousand dollars a year.
+Meet Provenant. Built on HydraDB and SelfGraph, it plugs straight into OpenCode, Claude, ChatGPT, or Copilot via MCP. One connection. Zero extra API keys.
+We proved it live in one take. On five real checks, Claude Opus alone missed all three sanctions matches and named zero checkable sources. Cheap Claude Haiku running Provenant caught all three OpenSanctions lists, refused to guess on missing court records, and locked two approval tickets.
+Inside OpenCode, Provenant walks twenty-one thousand connected news entities and seventy-four thousand OpenSanctions records in HydraDB. When a fact changes, older edges retire with full date history. SelfGraph stops unlinked questions at zero tokens, checks every citation, and locks high-risk hits in the Decision Inbox with a verified SHA-256 audit log.
+On MultiHop-RAG using the exact same Claude Haiku model, Provenant hit seventy-eight point eight percent Hit at Four, twenty points above Vector RAG, beat both baselines on accuracy at 57 point 6 percent versus 50 point 6 percent, and cut graph seeks from four hundred milliseconds to four.
+Clone the repo and run make eval. Every number reruns cleanly. Vector RAG guesses. Provenant proves it.

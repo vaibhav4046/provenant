@@ -7,7 +7,7 @@ HYDRADB_MODE ?= $(shell docker info >/dev/null 2>&1 && docker image inspect ghcr
 SPLIT ?= dev_200
 SYSTEMS ?= vector_rag,vector_rerank_rag,provenant_hydradb
 
-.PHONY: help install up down probe data ingest ingest-mini calibrate eval-smoke eval test test-unit lint ui api mcp verify-audit test-security test-brutal export-dpo health eval-host
+.PHONY: help install up down probe data ingest ingest-mini calibrate eval-smoke eval charts test test-unit lint lint-copy ui api mcp demo verify-audit test-security test-brutal export-dpo health eval-host
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -61,6 +61,9 @@ eval-host: ## no-API-key benchmark: rescore the saved host-AI answers (results/h
 	$(HOST_ENV) $(PY) scripts/run_eval.py $(HOST_ARGS)
 	$(PY) scripts/host_batches.py --size 25
 
+charts: ## regenerate SVG/PNG charts directly from results/metrics.json
+	$(PY) scripts/plot_benchmark.py
+
 test-unit: ## tests that need neither HydraDB nor the dataset
 	$(PY) -m pytest -q -m "not hydradb and not dataset"
 
@@ -71,6 +74,9 @@ lint: ## ruff + mypy
 	$(PY) -m ruff check src scripts tests
 	$(PY) -m mypy src
 
+lint-copy: ## 80% ASD-STE100 check on public docs
+	$(PY) src/provenant/ste_linter.py README.md GTM.md docs/X_ARTICLE_DRAFT.md docs/ENGINEERING_NOTES.md
+
 api: ## FastAPI backend on :8000
 	$(PY) -m uvicorn provenant.api.server:app --host 127.0.0.1 --port 8000
 
@@ -79,6 +85,11 @@ ui: ## Vite dev server on :5173 (proxies /api to :8000)
 
 mcp: ## zero-API-key MCP server over stdio (host AI = the model)
 	$(PY) -m provenant.mcp_server
+
+demo: ## launch FastAPI (:8000) and Vite UI (:5173) together
+	@echo "API: http://127.0.0.1:8000  |  UI: http://127.0.0.1:5173  |  MCP: provenant-mcp"
+	$(PY) -m uvicorn provenant.api.server:app --host 127.0.0.1 --port 8000 & \
+	(cd web && npm install && npm run dev)
 
 verify-audit: ## recompute the SHA-256 hash chain of artifacts/decision_audit.jsonl
 	$(PY) -m provenant.audit

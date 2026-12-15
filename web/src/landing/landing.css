@@ -173,6 +173,9 @@
 /* ---------- wordmark lens, premium finish ---------- */
 .lp .wordmark { font-size: clamp(2.4rem, 15.4vw, 14.4rem); }
 
+.wm-wrap { position: relative; display: inline-block; }
+.lp .wordmark { position: relative; z-index: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   .lp-card, .lp-clip-video, .lp-head, .lp-nav { transition-duration: 1ms; }
 }

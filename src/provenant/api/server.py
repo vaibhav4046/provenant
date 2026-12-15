@@ -153,7 +153,17 @@ from fastapi.responses import JSONResponse, PlainTextResponse  # noqa: E402
 from .. import audit as _audit  # noqa: E402
 from .. import memory as _memory  # noqa: E402
 from .. import vault as _vault  # noqa: E402
-from ..governance import BUILTIN_RULES, PolicyError, list_packs, load_custom_rules  # noqa: E402
+from ..governance import (  # noqa: E402
+    BUILTIN_RULES,
+    PolicyError,
+    list_packs,
+    load_custom_rules,
+    pack_settings,
+    parse_policy,
+    rule_to_dict,
+    set_pack_enabled,
+    simulate_policies,
+)
 from ..harness import (  # noqa: E402
     _AI_REVIEWER,
     CUSTOM_POLICY_DIR,
@@ -532,18 +542,92 @@ async def entity(name: str, format: str = "card") -> dict[str, Any]:
     return to_jsonld(card) if format == "jsonld" else card
 
 
+class PackToggleIn(BaseModel):
+    pack_id: str = Field(min_length=1, max_length=64)
+    enabled: bool
+
+
+class CustomRuleIn(BaseModel):
+    rule_id: str = Field(min_length=7, max_length=12)
+    title: str = Field(min_length=1, max_length=200)
+    severity: str = "HIGH"
+    framework: str = "Tenant custom rule"
+    citation: str = "Dynamic policy studio"
+    keywords: list[str] = Field(default_factory=list)
+    draft_keywords: list[str] = Field(default_factory=list)
+    relations: list[str] = Field(default_factory=list)
+    regex: str = ""
+
+
+class SimulateIn(BaseModel):
+    question: str = ""
+    evidence_text: str = ""
+    draft: str = ""
+    relations: list[str] = Field(default_factory=list)
+    mode: str = "turbo"
+
+
+def _save_custom_policy(content: str, filename: str, actor: str = "workbench") -> dict[str, Any]:
+    import hashlib
+    import re
+
+    rules = parse_policy(content)
+    CUSTOM_POLICY_DIR.mkdir(parents=True, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9_.-]", "_", Path(filename).name) or "custom_policy.md"
+    if not safe.endswith((".md", ".json")):
+        safe += ".md"
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    dest = CUSTOM_POLICY_DIR / safe
+    changed = not dest.exists() or hashlib.sha256(dest.read_bytes()).hexdigest() != digest
+    if changed:
+        dest.write_bytes(content.encode("utf-8"))
+        _store().bump("policy")
+    _audit.append(
+        "policy.ingested",
+        actor,
+        {"file": safe, "sha256": digest, "rules": [r.rule_id for r in rules], "changed": changed},
+    )
+    return {
+        "file": safe,
+        "rules": [rule_to_dict(r) for r in rules],
+        "changed": changed,
+        "policy_epoch": _store().epoch("policy"),
+    }
+
+
 @app.get("/api/policies")
 async def policies() -> dict[str, Any]:
+    ps = pack_settings(current_tenant())
+    packs = list_packs(ps["packs"])
     builtin = [
-        {**r, "framework": pk["framework"], "citation": pk["citation"], "pack": pk["id"]}
-        for pk in list_packs()
+        {
+            **r,
+            "framework": r.get("framework") or pk["framework"],
+            "citation": r.get("citation") or pk["citation"],
+            "pack": pk["id"],
+        }
+        for pk in packs
         for r in pk["rules"]
     ]
+    custom = [rule_to_dict(r) for r in _custom_rules()]
+    files = (
+        sorted(p.name for p in [*CUSTOM_POLICY_DIR.glob("*.md"), *CUSTOM_POLICY_DIR.glob("*.json")])
+        if CUSTOM_POLICY_DIR.exists()
+        else []
+    )
     return {
         "builtin": builtin,
-        "packs": list_packs(),
-        "custom": [{"rule_id": r.rule_id, "title": r.title, "severity": r.severity} for r in _custom_rules()],
-        "files": sorted(p.name for p in CUSTOM_POLICY_DIR.glob("*.md")) if CUSTOM_POLICY_DIR.exists() else [],
+        "packs": packs,
+        "custom": custom,
+        "files": files,
+        "total_builtin": len(builtin),
+        "total_custom": len(custom),
+        "policy_epoch": _store().epoch("policy"),
+        "tenant_settings": {
+            "critical_vendors": list(ps["critical_vendors"]),
+            "ict_providers": list(ps["ict_providers"]),
+            "accountable_owner": ps["accountable_owner"],
+        },
     }
 
 
@@ -554,9 +638,65 @@ async def upload_policy(body: UploadIn) -> Any:
     if len(body.content.encode("utf-8")) > 100_000:
         return JSONResponse({"detail": "policy file over 100 KB"}, status_code=413)
     text = body.content
+    target = body.filename
     if body.filename.lower().endswith(".json"):
-        text = json.loads(body.content).get("markdown", "")
-    return _harness().ingest_policy(text, body.filename.rsplit(".", 1)[0] + ".md", actor="workbench")
+        parsed = json.loads(body.content)
+        if isinstance(parsed, dict) and "markdown" in parsed and "rules" not in parsed:
+            text = str(parsed.get("markdown", ""))
+            target = body.filename.rsplit(".", 1)[0] + ".md"
+    else:
+        target = body.filename.rsplit(".", 1)[0] + ".md"
+    return _save_custom_policy(text, target, actor="workbench")
+
+
+@app.post("/api/policies/packs/toggle")
+async def toggle_policy_pack(body: PackToggleIn) -> dict[str, Any]:
+    tenant = current_tenant()
+    ps = set_pack_enabled(body.pack_id, body.enabled, tenant=tenant)
+    epoch = _store().bump("policy")
+    _audit.append(
+        "policy.pack_toggled", "workbench",
+        {"tenant": tenant, "pack_id": body.pack_id, "enabled": body.enabled},
+    )
+    return {"pack_id": body.pack_id, "enabled": body.enabled, "packs": list_packs(ps["packs"]), "policy_epoch": epoch}
+
+
+@app.post("/api/policies/rule")
+async def create_custom_rule(body: CustomRuleIn) -> dict[str, Any]:
+    payload = json.dumps({"rules": [body.model_dump()]}, indent=2)
+    fname = f"rule_{body.rule_id.lower().replace('-', '')}.json"
+    return _save_custom_policy(payload, fname, actor="workbench")
+
+
+@app.delete("/api/policies/custom/{filename}")
+async def delete_custom_policy(filename: str) -> dict[str, Any]:
+    import re
+
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+\.(?:md|json)", filename):
+        raise HTTPException(422, "invalid custom policy filename")
+    if not CUSTOM_POLICY_DIR.exists():
+        raise HTTPException(404, "custom policy file not found")
+    target = (CUSTOM_POLICY_DIR / filename).resolve()
+    if target.parent != CUSTOM_POLICY_DIR.resolve() or not target.exists():
+        raise HTTPException(404, "custom policy file not found")
+    target.unlink()
+    epoch = _store().bump("policy")
+    _audit.append("policy.deleted", "workbench", {"file": filename})
+    return {"deleted": filename, "policy_epoch": epoch}
+
+
+@app.post("/api/policies/simulate")
+async def simulate_policy_check(body: SimulateIn) -> dict[str, Any]:
+    mode = "standard" if body.mode == "standard" else "turbo"
+    return simulate_policies(
+        question=body.question,
+        evidence_text=body.evidence_text,
+        draft=body.draft,
+        relations=body.relations,
+        mode=mode,  # type: ignore[arg-type]
+        tenant=current_tenant(),
+        custom_rules=_custom_rules(),
+    )
 
 
 @app.post("/api/memory/sync")

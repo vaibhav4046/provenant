@@ -1,0 +1,887 @@
+policy_pack:
+  id: "provenant-corporate-risk-dynamic-v2"
+  name: "Provenant Dynamic Corporate Risk & Diligence Policy Pack"
+  version: "2.0.0"
+  schema_version: "1.0"
+  rule_count: 41
+  epistemic_model: "BELNAP_4_VALUED" # TRUE | FALSE | UNKNOWN | CONTRADICTED
+  frameworks:
+    - "OFAC_50_RULE"
+    - "BIS_AFFILIATES_RULE"
+    - "UK_OFSI"
+    - "EU_SANCTIONS"
+    - "BASEL_OPRISK"
+    - "EU_DORA"
+    - "EU_NIS2"
+    - "SOC2_TYPE2"
+    - "ISO_27001"
+    - "FCPA_UKBA"
+    - "UFLPA_CSDDD"
+    - "SEC_PCAOB"
+    - "MA_DILIGENCE"
+
+# Hard invariants enforced by the compiler before runtime (cannot be overridden by presets)
+invariants:
+  forbid_auto_clear_on_unknown_severities: ["CRITICAL", "HIGH"]
+  forbid_auto_clear_on_contradicted: true
+  require_evidence_span_for_all_verdicts: true
+  hash_chain_audit_required: true
+  max_turbo_auto_clear_severity: "LOW"
+
+# Source authority hierarchy used by HydraDB temporal supersession & conflict detection
+authority_hierarchy:
+  10: "COURT_DOCKET_OR_REGULATORY_ORDER"     # SEC/FCA/OFAC enforcement, federal/high court orders
+  9:  "AUDITED_FILING_OR_OFFICIAL_SANCTIONS" # 10-K, 8-K, audited IFRS/GAAP, OpenSanctions official feeds
+  8:  "STATUTORY_CORPORATE_REGISTRY"         # Companies House, Delaware, GLEIF, Beneficial Ownership registries
+  7:  "CERTIFIED_THIRD_PARTY_ATTESTATION"    # SOC 2 Type II, ISO 27001 cert, pen-test report, CISA KEV
+  6:  "EXECUTED_CONTRACT_OR_DATA_ROOM_DOC"   # Signed MSA, DPA, loan agreement, cap table
+  5:  "MANAGEMENT_REPRESENTATION"            # Vendor security questionnaire, CIM, pitch deck
+  4:  "COMPANY_PRESS_RELEASE"                # Official PR, blog announcement
+  2:  "UNVERIFIED_NEWS_OR_SOCIAL"            # Media reports, rumors (can trigger investigation, never clear)
+
+# Default dynamic parameters (overridden per-deal via API context or preset selection)
+context_defaults:
+  deal_value_usd: 500000
+  entity_revenue_usd: 10000000
+  entity_equity_usd: 5000000
+  materiality_pct: 0.05
+  litigation_abs_floor_usd: 250000
+  rpt_materiality_pct: 0.02
+  rpt_abs_floor_usd: 100000
+  min_runway_months: 12
+  max_customer_concentration_pct: 0.30
+  max_coc_arr_exposure_pct: 0.15
+  max_shell_hop_depth: 2
+  max_c_suite_exits_12m: 2
+  jurisdiction_tier: "STANDARD" # LOW_RISK | STANDARD | HIGH_RISK | SANCTIONED
+  handles_pii_or_prod: true
+  is_financial_entity_dora: false
+  default_freshness_days: 180
+
+# One-click dynamic presets: swap risk appetite without editing any rule logic
+presets:
+  MA_DILIGENCE:
+    materiality_pct: 0.03
+    litigation_abs_floor_usd: 100000
+    min_runway_months: 18
+    max_coc_arr_exposure_pct: 0.10
+    default_freshness_days: 90
+  VENDOR_TPRM:
+    materiality_pct: 0.10
+    litigation_abs_floor_usd: 500000
+    min_runway_months: 9
+    handles_pii_or_prod: true
+    default_freshness_days: 180
+  FINTECH_DORA:
+    materiality_pct: 0.03
+    is_financial_entity_dora: true
+    handles_pii_or_prod: true
+    min_runway_months: 18
+    default_freshness_days: 90
+  STRICT_SANCTIONS:
+    max_shell_hop_depth: 1
+    default_freshness_days: 30
+    jurisdiction_tier: "HIGH_RISK"
+
+rules:
+  # ============================================================================
+  # DOMAIN 1: OWNERSHIP, SANCTIONS & AML (UBO-01 .. UBO-06)
+  # ============================================================================
+  - id: "UBO-01"
+    domain: "OWNERSHIP_SANCTIONS"
+    title: "Direct Sanctions, Export Control, or Debarment Match"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["OFAC_50_RULE", "UK_OFSI", "EU_SANCTIONS"]
+    graph_query: "direct_sanctions_hits(target_id, aliases=true)"
+    condition: "derived.direct_sanctions_hit == true"
+    unknown_behavior: "HARD_LOCK"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 7
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 9
+      preferred_sources: ["OFAC_SDN", "UK_OFSI", "EU_FSF", "UN_SC", "OPENSANCTIONS_YENTE"]
+    remediation_playbook:
+      - "Immediately freeze onboarding, payment, or deal progression."
+      - "Export exact entity resolution score, matched identifiers (LEI/DOB/registration), and sanctions list entry."
+      - "Escalate to Sanctions Compliance Officer to verify true vs. false positive against primary issuing list."
+
+  - id: "UBO-02"
+    domain: "OWNERSHIP_SANCTIONS"
+    title: "Aggregated Indirect Sanctioned Ownership (>= 50% Rule)"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["OFAC_50_RULE", "BIS_AFFILIATES_RULE", "UK_OFSI", "EU_SANCTIONS"]
+    graph_query: "compute_effective_ownership(target_id, max_hops=5, sanctioned_only=true)"
+    condition: "derived.aggregated_sanctioned_ownership_pct >= 0.50 or derived.sanctioned_control_flag == true"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["STATUTORY_REGISTRY", "OPENSANCTIONS_YENTE", "CAP_TABLE_VERIFIED"]
+    remediation_playbook:
+      - "Export full multi-hop ownership DAG with edge percentages and path product arithmetic."
+      - "Verify intermediate holding companies against primary corporate registries."
+      - "Block transaction and escalate to Sanctions Counsel for OFAC/OFSI/EU ownership-and-control review."
+
+  - id: "UBO-03"
+    domain: "OWNERSHIP_SANCTIONS"
+    title: "Multi-Hop Layered Shell Structure in Secrecy Jurisdiction"
+    severity: "HIGH"
+    action: "HARD_LOCK"
+    frameworks: ["OFAC_50_RULE", "BASEL_OPRISK", "MA_DILIGENCE"]
+    graph_query: "ownership_chain_metrics(target_id, max_hops=6)"
+    condition: "derived.ownership_hop_depth > ctx.max_shell_hop_depth and (derived.secrecy_jurisdiction_in_chain == true or derived.unidentified_ubo_pct >= 0.25)"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 60
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["STATUTORY_REGISTRY", "GLEIF_LEVEL2", "KYB_FILING"]
+    remediation_playbook:
+      - "Request certified ultimate beneficial ownership (UBO) declaration identifying all natural persons holding >= 10%."
+      - "Require notarized share registers for every intermediate offshore SPV in the ownership path."
+      - "Apply Enhanced Due Diligence (EDD) before clearing."
+
+  - id: "UBO-04"
+    domain: "OWNERSHIP_SANCTIONS"
+    title: "Politically Exposed Person (PEP) or State-Owned Enterprise Control"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["FCPA_UKBA", "EU_SANCTIONS", "BASEL_OPRISK"]
+    graph_query: "pep_and_soe_exposure(target_id, max_hops=3)"
+    condition: "derived.pep_ownership_pct >= 0.10 or derived.pep_board_control == true or derived.soe_ownership_pct >= 0.25"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 60
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["OPENSANCTIONS_PEP", "STATUTORY_REGISTRY", "PUBLIC_DISCLOSURE"]
+    remediation_playbook:
+      - "Document PEP role, jurisdiction corruption tier, and source-of-wealth provenance."
+      - "Obtain anti-bribery/FCPA/UKBA compliance representations and senior compliance sign-off."
+
+  - id: "UBO-05"
+    domain: "OWNERSHIP_SANCTIONS"
+    title: "Nominee Director or High-Frequency Shell Officer Cluster"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["BASEL_OPRISK", "FCPA_UKBA"]
+    graph_query: "officer_network_anomaly(target_id, max_hops=2)"
+    condition: "derived.officer_active_company_count >= 50 or derived.shared_sanctioned_address_cluster == true"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["COMPANIES_HOUSE", "STATUTORY_REGISTRY", "ICIJ_OFFSHORE"]
+    remediation_playbook:
+      - "Verify whether officer is a licensed corporate service provider or an opaque nominee shielding true control."
+      - "Request identity verification of operational executives with bank signatory authority."
+
+  - id: "UBO-06"
+    domain: "OWNERSHIP_SANCTIONS"
+    title: "Pre-Deal Ownership Restructuring or Sudden SPV Transfer"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["OFAC_50_RULE", "MA_DILIGENCE"]
+    graph_query: "recent_ownership_mutations(target_id, lookback_days=90)"
+    condition: "derived.ownership_transfer_pct_90d >= 0.25 and (derived.prior_owner_high_risk == true or derived.spv_newly_incorporated_days <= 180)"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["STATUTORY_REGISTRY", "SHARE_TRANSFER_LEDGER"]
+    remediation_playbook:
+      - "Audit the transfer consideration and commercial rationale to rule out sanctions evasion or asset stripping."
+      - "Screen all former shareholders from the prior 24 months."
+
+  # ============================================================================
+  # DOMAIN 2: FINANCIAL SOLVENCY & ACCOUNTING (FIN-01 .. FIN-06)
+  # ============================================================================
+  - id: "FIN-01"
+    domain: "FINANCIAL_SOLVENCY"
+    title: "Going-Concern Doubt or Qualified / Adverse Audit Opinion"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["SEC_PCAOB", "MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "epistemic.going_concern_flag == 'TRUE' or facts.audit_opinion in ['QUALIFIED', 'ADVERSE', 'DISCLAIMER']"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 9
+      preferred_sources: ["AUDITED_FINANCIALS", "SEC_10K", "COMPANIES_HOUSE_ACCOUNTS"]
+    remediation_playbook:
+      - "Extract exact auditor opinion paragraph and management's going-concern footnote."
+      - "Require bridge-financing proof, parent guarantee, or escrow holdback before proceeding."
+
+  - id: "FIN-02"
+    domain: "FINANCIAL_SOLVENCY"
+    title: "Debt Covenant Breach, Payment Default, or Waiver Dependency"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["SEC_PCAOB", "MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "epistemic.debt_covenant_breach == 'TRUE' or epistemic.debt_waiver_required == 'TRUE' or facts.debt_maturity_wall_12m_usd > facts.unrestricted_cash_usd"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["CREDIT_AGREEMENT", "SEC_10Q_10K", "LENDER_WAIVER_LETTER"]
+    remediation_playbook:
+      - "Review lender waiver expiration dates and acceleration clauses."
+      - "Verify refinancing commitment letters and recalculate pro-forma DSCR/leverage ratios."
+
+  - id: "FIN-03"
+    domain: "FINANCIAL_SOLVENCY"
+    title: "Material Off-Balance-Sheet Liabilities or Undisclosed Guarantees"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["SEC_PCAOB", "MA_DILIGENCE"]
+    graph_query: "entity_guarantees_and_spvs(target_id, max_hops=2)"
+    condition: "facts.off_balance_sheet_liability_usd >= max(ctx.litigation_abs_floor_usd, ctx.entity_equity_usd * ctx.materiality_pct)"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["FINANCIAL_FOOTNOTES", "GUARANTEE_SCHEDULE", "UCC_LIEN_SEARCH"]
+    remediation_playbook:
+      - "Reconcile footnotes on contingencies, VIEs, and cross-guarantees against balance sheet equity."
+      - "Adjust valuation/indemnity caps or require formal release of cross-guarantees at close."
+
+  - id: "FIN-04"
+    domain: "FINANCIAL_SOLVENCY"
+    title: "Dynamic Cash Runway & Burn-Rate Cliff"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "facts.net_monthly_burn_usd > 0 and (facts.unrestricted_cash_usd / facts.net_monthly_burn_usd) < ctx.min_runway_months"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["MANAGEMENT_ACCOUNTS", "BANK_STATEMENT_SUMMARY", "SEC_10Q"]
+    remediation_playbook:
+      - "Verify current-month bank balance and committed undrawn credit facilities."
+      - "Assess operational continuity risk if supplier/target fails to close next financing round."
+
+  - id: "FIN-05"
+    domain: "FINANCIAL_SOLVENCY"
+    title: "Auditor Resignation, Dismissal, or Financial Restatement (24m)"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["SEC_PCAOB", "MA_DILIGENCE"]
+    graph_query: null
+    condition: "epistemic.auditor_resignation_24m == 'TRUE' or epistemic.financial_restatement_24m == 'TRUE' or epistemic.material_weakness_icfr == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 9
+      preferred_sources: ["SEC_8K_ITEM_401", "SEC_8K_ITEM_402", "STATUTORY_FILING"]
+    remediation_playbook:
+      - "Inspect Form 8-K Item 4.01/4.02 (or local equivalent) for auditor disagreement language."
+      - "Commission independent Quality of Earnings (QoE) audit before removing lock."
+
+  - id: "FIN-06"
+    domain: "FINANCIAL_SOLVENCY"
+    title: "Severe Revenue or Single-Customer Concentration"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "facts.top_customer_revenue_pct > ctx.max_customer_concentration_pct or facts.top_3_customers_revenue_pct > 0.60"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["REVENUE_COHORT_SCHEDULE", "SEC_10K_CONCENTRATION_NOTE"]
+    remediation_playbook:
+      - "Review remaining contract term, renewal history, and termination-for-convenience rights of top accounts."
+      - "Run counterfactual simulation modeling loss of top customer on cash runway."
+
+  # ============================================================================
+  # DOMAIN 3: LEGAL, LITIGATION & REGULATORY (LEG-01 .. LEG-05)
+  # ============================================================================
+  - id: "LEG-01"
+    domain: "LEGAL_REGULATORY"
+    title: "Active Material Litigation, Class Action, or Arbitration"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["SEC_PCAOB", "MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: "entity_and_subsidiary_dockets(target_id, max_hops=2)"
+    condition: "facts.active_litigation_claim_usd >= max(ctx.litigation_abs_floor_usd, ctx.entity_revenue_usd * ctx.materiality_pct) or epistemic.class_action_pending == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 60
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 10
+      preferred_sources: ["PACER_COURT_DOCKET", "UK_COURTS_BAILII", "SEC_LEGAL_PROCEEDINGS"]
+    remediation_playbook:
+      - "Obtain outside litigation counsel memo estimating probable loss range and insurance coverage."
+      - "Structure special indemnity or purchase-price escrow covering maximum exposure."
+
+  - id: "LEG-02"
+    domain: "LEGAL_REGULATORY"
+    title: "Regulatory Enforcement Action, Consent Decree, or Debarment"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["BASEL_OPRISK", "SEC_PCAOB", "FCPA_UKBA"]
+    graph_query: null
+    condition: "epistemic.active_regulatory_enforcement == 'TRUE' or epistemic.government_debarment == 'TRUE' or epistemic.license_revocation_threat == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 10
+      preferred_sources: ["SEC_ENFORCEMENT", "FCA_REGISTER", "SAM_GOV_EXCLUSIONS", "WORLD_BANK_DEBARRED"]
+    remediation_playbook:
+      - "Review consent decree remediation milestones and remaining monetary penalty obligations."
+      - "Verify whether active operating licenses remain in good standing."
+
+  - id: "LEG-03"
+    domain: "LEGAL_REGULATORY"
+    title: "Core IP Infringement, Ownership Dispute, or Clean-Room Defect"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "epistemic.core_ip_litigation == 'TRUE' or epistemic.missing_founder_ip_assignment == 'TRUE' or epistemic.copyleft_viral_contamination == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["USPTO_EPO_DOCKET", "PIIA_ASSIGNMENT_RECORDS", "OSS_SCA_AUDIT"]
+    remediation_playbook:
+      - "Obtain confirmatory IP assignment agreements from all founders and key contractors."
+      - "Run clean-room replacement or license remediation for any tainted core IP components."
+
+  - id: "LEG-04"
+    domain: "LEGAL_REGULATORY"
+    title: "Fraud, Bribery, Corruption (FCPA/UKBA), or Whistleblower Probe"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["FCPA_UKBA", "BASEL_OPRISK", "MA_DILIGENCE"]
+    graph_query: null
+    condition: "epistemic.fcpa_ukba_investigation == 'TRUE' or epistemic.substantiated_whistleblower_alert == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 9
+      preferred_sources: ["DOJ_SFO_DISCLOSURE", "INTERNAL_AUDIT_REPORT", "SEC_8K"]
+    remediation_playbook:
+      - "Freeze deal sign-off and initiate forensic anti-corruption investigation."
+      - "Assess successor liability exposure under DOJ FCPA M&A Safe Harbor timelines."
+
+  - id: "LEG-05"
+    domain: "LEGAL_REGULATORY"
+    title: "Unresolved Tax Liens, Payroll Arrears, or Unsatisfied Judgments"
+    severity: "MEDIUM"
+    action: "FLAG_MONITOR"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "facts.unresolved_tax_liens_usd >= max(50000, ctx.entity_revenue_usd * 0.01) or epistemic.payroll_tax_arrears == 'TRUE'"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["UCC_TAX_LIEN_SEARCH", "HMRC_IRS_CLEARANCE"]
+    remediation_playbook:
+      - "Require official tax clearance certificates and proof of lien payoff prior to disbursement."
+
+  # ============================================================================
+  # DOMAIN 4: GOVERNANCE & LEADERSHIP (GOV-01 .. GOV-05)
+  # ============================================================================
+  - id: "GOV-01"
+    domain: "GOVERNANCE_LEADERSHIP"
+    title: "Executive Churn Cluster (C-Suite / CFO / GC / CISO Exits)"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK", "SEC_PCAOB"]
+    graph_query: "executive_turnover_window(target_id, months=12)"
+    condition: "derived.c_suite_exits_12m >= ctx.max_c_suite_exits_12m or derived.cfo_or_gc_exit_6m >= 1"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 60
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["SEC_8K_ITEM_502", "STATUTORY_OFFICER_FILING", "BOARD_MINUTES"]
+    remediation_playbook:
+      - "Conduct back-channel reference checks on departing CFO/GC to rule out undisclosed control or ethics disputes."
+      - "Review severance agreements for non-standard non-disparagement or dispute clauses."
+
+  - id: "GOV-02"
+    domain: "GOVERNANCE_LEADERSHIP"
+    title: "Disqualified Director or Serial Insolvency Officer Network"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["BASEL_OPRISK", "MA_DILIGENCE"]
+    graph_query: "detect_director_contagion(target_id, max_hops=2)"
+    condition: "derived.disqualified_director_present == true or derived.director_prior_insolvencies_5y >= 2"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 60
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["COMPANIES_HOUSE_DISQUALIFIED", "INSOLVENCY_REGISTER", "OPENSANCTIONS_YENTE"]
+    remediation_playbook:
+      - "Export officer contagion graph showing prior dissolved/insolvent entities."
+      - "Require removal of disqualified individuals from board and signatory authority before approval."
+
+  - id: "GOV-03"
+    domain: "GOVERNANCE_LEADERSHIP"
+    title: "Undisclosed or Non-Arm's-Length Related-Party Transactions"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["SEC_PCAOB", "MA_DILIGENCE", "FCPA_UKBA"]
+    graph_query: "related_party_counterparty_overlap(target_id, max_hops=2)"
+    condition: "facts.related_party_tx_usd >= max(ctx.rpt_abs_floor_usd, ctx.entity_revenue_usd * ctx.rpt_materiality_pct) and (facts.rpt_arms_length_verified == false or facts.rpt_disclosed == false)"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["FINANCIAL_FOOTNOTES", "VENDOR_LEDGER_GRAPH", "BOARD_APPROVAL_LOG"]
+    remediation_playbook:
+      - "Cross-check counterparty directors/owners against target executives and family members."
+      - "Require fair-market-value benchmark or termination of conflicted contracts prior to close."
+
+  - id: "GOV-04"
+    domain: "GOVERNANCE_LEADERSHIP"
+    title: "Missing Independent Audit Oversight or Dual-Control Failure"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["BASEL_OPRISK", "SEC_PCAOB"]
+    graph_query: null
+    condition: "ctx.deal_value_usd >= 2000000 and (facts.independent_audit_committee == false or facts.single_signatory_treasury == true)"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["GOVERNANCE_CHARTER", "BOARD_ROSTER", "TREASURY_POLICY"]
+    remediation_playbook:
+      - "Require dual-authorization payment controls and post-close governance covenants."
+
+  - id: "GOV-05"
+    domain: "GOVERNANCE_LEADERSHIP"
+    title: "Critical Key-Person Dependency Without Succession or Lock-In"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "facts.single_key_person_revenue_or_tech_pct >= 0.40 and facts.retention_agreement_signed == false"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["EMPLOYMENT_AGREEMENTS", "ORG_CHART", "CODE_CONTRIBUTION_AUDIT"]
+    remediation_playbook:
+      - "Negotiate multi-year vesting/retention package and documented runbook handover as closing condition."
+
+  # ============================================================================
+  # DOMAIN 5: M&A, CONTRACTS & CHANGE OF CONTROL (MA-01 .. MA-05)
+  # ============================================================================
+  - id: "MA-01"
+    domain: "MA_CONTRACTS"
+    title: "Change-of-Control Termination Trigger Across Material Revenue"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["MA_DILIGENCE"]
+    graph_query: "aggregate_coc_contract_exposure(target_id)"
+    condition: "derived.coc_terminable_arr_pct >= ctx.max_coc_arr_exposure_pct or derived.coc_critical_supplier_trigger == true"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["EXECUTED_CUSTOMER_MSAS", "KEY_SUPPLIER_CONTRACTS"]
+    remediation_playbook:
+      - "Compile exact list of contracts requiring third-party consent prior to change of control."
+      - "Make written consents for top affected accounts an explicit condition precedent to closing."
+
+  - id: "MA-02"
+    domain: "MA_CONTRACTS"
+    title: "Unannounced M&A, Control Shift, or Distressed Spin-Off Signal"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "EU_DORA"]
+    graph_query: null
+    condition: "epistemic.unannounced_ma_or_spinoff_signal == 'TRUE' or epistemic.pe_lbo_leverage_event == 'TRUE'"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 4
+      preferred_sources: ["SEC_13D_FILING", "ANTITRUST_FILING", "VERIFIED_PRESS_RELEASE"]
+    remediation_playbook:
+      - "Request written confirmation of ownership roadmap and post-transaction SLA/pricing continuity."
+      - "Re-run UBO and financial solvency checks against the acquiring parent entity."
+
+  - id: "MA-03"
+    domain: "MA_CONTRACTS"
+    title: "Uncapped Indemnification or Unlimited Consequential Liability"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["MA_DILIGENCE", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "facts.contract_liability_cap_type == 'UNCAPPED' and ctx.deal_value_usd >= 100000"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["EXECUTED_MSA", "ORDER_FORM_REDLINE"]
+    remediation_playbook:
+      - "Redline liability clause to cap direct damages (e.g., 12–24 months fees) and exclude consequential damages."
+      - "Require General Counsel written exception if super-cap applies to data breach or IP indemnity."
+
+  - id: "MA-04"
+    domain: "MA_CONTRACTS"
+    title: "Restrictive Exclusivity, Non-Compete, or MFN Pricing Trap"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE"]
+    graph_query: null
+    condition: "epistemic.broad_non_compete_clause == 'TRUE' or epistemic.mfn_pricing_clause == 'TRUE' or epistemic.territorial_exclusivity_lock == 'TRUE'"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["EXECUTED_CONTRACTS", "DISTRIBUTION_AGREEMENTS"]
+    remediation_playbook:
+      - "Assess whether exclusivity or MFN clauses bind buyer affiliates post-acquisition."
+      - "Negotiate carve-out limiting restriction solely to the standalone target subsidiary."
+
+  - id: "MA-05"
+    domain: "MA_CONTRACTS"
+    title: "Anti-Assignment Clause Blocking Corporate Transfer or Subcontracting"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "EU_DORA"]
+    graph_query: null
+    condition: "epistemic.anti_assignment_blocks_merger == 'TRUE' or (ctx.is_financial_entity_dora == true and facts.dora_exit_transition_clause == false)"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["EXECUTED_MSA", "DORA_ADDENDUM"]
+    remediation_playbook:
+      - "Execute formal assignment consent or mandatory DORA exit-strategy addendum."
+
+  # ============================================================================
+  # DOMAIN 6: CYBER, ICT & OPERATIONAL RESILIENCE / DORA (CYB-01 .. CYB-05)
+  # ============================================================================
+  - id: "CYB-01"
+    domain: "CYBER_ICT_DORA"
+    title: "Unremediated Material Cyber Breach or Ransomware Incident (18m)"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["EU_DORA", "EU_NIS2", "SOC2_TYPE2", "ISO_27001"]
+    graph_query: null
+    condition: "epistemic.material_breach_18m == 'TRUE' and facts.forensic_remediation_verified == false"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 7
+      preferred_sources: ["SEC_8K_ITEM_105", "FORENSIC_IR_REPORT", "REGULATORY_BREACH_NOTICE"]
+    remediation_playbook:
+      - "Obtain independent DFIR root-cause report and verification that persistence/exfiltration vectors are closed."
+      - "Confirm regulatory breach notifications (GDPR/ICO/SEC Item 1.05) were filed within statutory windows."
+
+  - id: "CYB-02"
+    domain: "CYBER_ICT_DORA"
+    title: "Missing or Expired SOC 2 Type II / ISO 27001 Certification"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["SOC2_TYPE2", "ISO_27001", "EU_DORA"]
+    graph_query: null
+    condition: "ctx.handles_pii_or_prod == true and (facts.has_valid_soc2_or_iso27001 == false or facts.security_cert_expired_days > 0 or facts.soc2_unqualified_opinion == false)"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 7
+      preferred_sources: ["SOC2_TYPE2_REPORT", "ISO_27001_CERTIFICATE", "BRIDGE_LETTER"]
+    remediation_playbook:
+      - "Request current SOC 2 Type II report plus bridge letter covering any gap > 90 days."
+      - "Inspect all noted control exceptions and management remediation timelines."
+
+  - id: "CYB-03"
+    domain: "CYBER_ICT_DORA"
+    title: "Critical 4th-Party Sub-Processor Concentration (Single Point of Failure)"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["EU_DORA", "BASEL_OPRISK", "EU_NIS2"]
+    graph_query: "detect_subprocessor_contagion(target_id, max_hops=3)"
+    condition: "(ctx.is_financial_entity_dora == true or ctx.handles_pii_or_prod == true) and (derived.fourth_party_spof_detected == true or derived.unapproved_high_risk_subprocessor == true)"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["DPA_SUBPROCESSOR_LIST", "DORA_REGISTER_OF_INFORMATION"]
+    remediation_playbook:
+      - "Map full 3rd- and 4th-party ICT dependency chain in the DORA Register of Information."
+      - "Validate multi-region failover or documented exit/substitution plan for concentrated sub-processors."
+
+  - id: "CYB-04"
+    domain: "CYBER_ICT_DORA"
+    title: "Exposed Actively Exploited Vulnerability (CISA KEV) or Leaked Credentials"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["EU_DORA", "EU_NIS2", "SOC2_TYPE2"]
+    graph_query: null
+    condition: "facts.exposed_cisa_kev_count > 0 or epistemic.active_prod_credential_leak == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 14
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 7
+      preferred_sources: ["CISA_KEV_SCAN", "EXTERNAL_ASM_REPORT", "PEN_TEST_REPORT"]
+    remediation_playbook:
+      - "Block production integration immediately until KEV patches and credential rotations are verified."
+      - "Require fresh external re-scan proving zero open critical exposures."
+
+  - id: "CYB-05"
+    domain: "CYBER_ICT_DORA"
+    title: "Untested Business Continuity / Disaster Recovery (DORA Resilience Gap)"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["EU_DORA", "ISO_27001", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "(ctx.is_financial_entity_dora == true or ctx.handles_pii_or_prod == true) and (facts.bcp_drp_last_tested_days > 365 or facts.rto_exceeds_sla == true)"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 7
+      preferred_sources: ["DR_TEST_ATTESTATION", "TLPT_SUMMARY", "BCP_POLICY"]
+    remediation_playbook:
+      - "Request most recent DR failover test report with measured RTO/RPO metrics."
+      - "Contractually obligate annual resilience testing and DORA incident-reporting SLAs."
+
+  # ============================================================================
+  # DOMAIN 7: SUPPLY CHAIN, GEOPOLITICAL & ESG (SUP-01 .. SUP-04)
+  # ============================================================================
+  - id: "SUP-01"
+    domain: "SUPPLY_CHAIN_ESG"
+    title: "Single-Source Geopolitical or Export-Control Supply Bottleneck"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["BIS_AFFILIATES_RULE", "BASEL_OPRISK", "MA_DILIGENCE"]
+    graph_query: "supply_chain_geo_concentration(target_id, max_hops=3)"
+    condition: "derived.single_source_restricted_geo_pct >= 0.35 or epistemic.export_control_dual_use_violation == 'TRUE'"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 90
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 6
+      preferred_sources: ["BILL_OF_MATERIALS", "CUSTOMS_IMPORT_LOGS", "BIS_ENTITY_LIST"]
+    remediation_playbook:
+      - "Identify qualified secondary suppliers outside export-restricted jurisdictions."
+      - "Verify EAR/ITAR/EU Dual-Use export classifications and license validity."
+
+  - id: "SUP-02"
+    domain: "SUPPLY_CHAIN_ESG"
+    title: "Forced Labor or Modern Slavery (UFLPA / CSDDD) Tier-N Exposure"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["UFLPA_CSDDD", "BASEL_OPRISK"]
+    graph_query: "tier_n_forced_labor_paths(target_id, max_hops=4)"
+    condition: "derived.uflpa_entity_list_path_found == true or epistemic.forced_labor_customs_detention == 'TRUE'"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 60
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 9
+      preferred_sources: ["UFLPA_ENTITY_LIST", "CBP_WRO_DETENTION", "SUPPLY_CHAIN_TRACEABILITY_AUDIT"]
+    remediation_playbook:
+      - "Halt sourcing immediately on implicated SKUs/facilities to prevent customs seizure."
+      - "Require verifiable chain-of-custody and third-party social compliance audit."
+
+  - id: "SUP-03"
+    domain: "SUPPLY_CHAIN_ESG"
+    title: "Environmental Permit Violation or Material Greenwashing Contradiction"
+    severity: "MEDIUM"
+    action: "SOFT_ESCALATE"
+    frameworks: ["UFLPA_CSDDD", "BASEL_OPRISK"]
+    graph_query: null
+    condition: "epistemic.environmental_enforcement_active == 'TRUE' or epistemic.esg_claim_contradicts_filing == 'TRUE'"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 180
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["EPA_EA_ENFORCEMENT", "SUSTAINABILITY_REPORT", "REGULATORY_PERMIT_FILING"]
+    remediation_playbook:
+      - "Compare public net-zero/ESG marketing claims directly against statutory emissions and permit filings."
+      - "Quantify environmental remediation liabilities before closing."
+
+  - id: "SUP-04"
+    domain: "SUPPLY_CHAIN_ESG"
+    title: "Maritime Sanctions or Shadow-Fleet Logistics Exposure"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["OFAC_50_RULE", "UK_OFSI", "EU_SANCTIONS"]
+    graph_query: "maritime_vessel_sanctions_links(target_id, max_hops=3)"
+    condition: "derived.sanctioned_vessel_or_flag_hop_hit == true or epistemic.ais_dark_voyage_evasion == 'TRUE'"
+    unknown_behavior: "FLAG_MONITOR"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 30
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 8
+      preferred_sources: ["OPENSANCTIONS_MARITIME", "AIS_TELEMETRY_LOG", "BILL_OF_LADING"]
+    remediation_playbook:
+      - "Cross-verify IMO vessel numbers, P&I insurers, and AIS transmission gaps across recent shipments."
+      - "Reject shipments linked to sanctioned vessels or deceptive ship-to-ship transfers."
+
+  # ============================================================================
+  # DOMAIN 8: EPISTEMIC, TEMPORAL & EVIDENCE INTEGRITY (EPI-01 .. EPI-05)
+  # ============================================================================
+  - id: "EPI-01"
+    domain: "EPISTEMIC_INTEGRITY"
+    title: "Belnap Epistemic Contradiction Between Primary Sources"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["BASEL_OPRISK", "SEC_PCAOB", "MA_DILIGENCE"]
+    graph_query: "active_belnap_contradictions(target_id)"
+    condition: "derived.contradicted_fact_count > 0"
+    unknown_behavior: "HARD_LOCK"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 1
+    required_evidence:
+      min_sources: 2
+      min_authority_rank: 5
+      preferred_sources: ["CONFLICTING_PRIMARY_SPANS"]
+    remediation_playbook:
+      - "Display both contradicting evidence spans side-by-side in the Decision Inbox with source authority ranks."
+      - "Require human analyst adjudication or primary-registry verification before clearing."
+
+  - id: "EPI-02"
+    domain: "EPISTEMIC_INTEGRITY"
+    title: "Temporal State Reversal (Newer Authoritative Filing Invalidates Prior Clear)"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["BASEL_OPRISK", "SEC_PCAOB", "EU_DORA"]
+    graph_query: "detect_temporal_reversals(target_id)"
+    condition: "derived.temporal_polarity_reversal_count > 0"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 1
+    required_evidence:
+      min_sources: 2
+      min_authority_rank: 6
+      preferred_sources: ["SUPERSEDED_AND_CURRENT_SPANS"]
+    remediation_playbook:
+      - "Invalidate prior cached Turbo Mode clearance immediately."
+      - "Surface exact timeline diff (old fact date/source vs. superseding authoritative filing) for re-approval."
+
+  - id: "EPI-03"
+    domain: "EPISTEMIC_INTEGRITY"
+    title: "Evidence Staleness Decay Exceeding Rule Freshness SLA"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["EU_DORA", "BASEL_OPRISK", "OFAC_50_RULE"]
+    graph_query: "check_evidence_freshness_sla(target_id)"
+    condition: "derived.stale_critical_or_high_fact_count > 0"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 1
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 5
+      preferred_sources: ["DOCUMENT_TIMESTAMP_METADATA"]
+    remediation_playbook:
+      - "Trigger automated refresh from live registries (OpenSanctions/Companies House/SEC) or issue vendor evidence request."
+      - "Prevent Turbo auto-clear on stale critical/high predicates until fresh proof is ingested."
+
+  - id: "EPI-04"
+    domain: "EPISTEMIC_INTEGRITY"
+    title: "Unanchored / Unverified Claim (Zero Cryptographic Source Span)"
+    severity: "CRITICAL"
+    action: "HARD_LOCK"
+    frameworks: ["BASEL_OPRISK", "SEC_PCAOB"]
+    graph_query: "detect_unanchored_claims(target_id)"
+    condition: "derived.unanchored_claim_count > 0"
+    unknown_behavior: "HARD_LOCK"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 1
+    required_evidence:
+      min_sources: 1
+      min_authority_rank: 1
+      preferred_sources: ["SELFGRAPH_PROVENANCE_INDEX"]
+    remediation_playbook:
+      - "Quarantine any LLM-extracted assertion lacking verifiable doc_id + byte/char span hash."
+      - "Re-run deterministic extraction or mark predicate UNKNOWN rather than hallucinating clearance."
+
+  - id: "EPI-05"
+    domain: "EPISTEMIC_INTEGRITY"
+    title: "Insufficient Graph Coverage on Mandatory Diligence Predicates"
+    severity: "HIGH"
+    action: "SOFT_ESCALATE"
+    frameworks: ["MA_DILIGENCE", "EU_DORA", "OFAC_50_RULE"]
+    graph_query: "mandatory_predicate_coverage(target_id)"
+    condition: "derived.unknown_critical_predicate_count > 0 or derived.graph_coverage_ratio < 0.80"
+    unknown_behavior: "SOFT_ESCALATE"
+    contradiction_behavior: "HARD_LOCK"
+    freshness_sla_days: 1
+    required_evidence:
+      min_sources: 0
+      min_authority_rank: 1
+      preferred_sources: ["REQUIRED_EVIDENCE_CHECKLIST"]
+    remediation_playbook:
+      - "Auto-generate an exact missing-document checklist mapped to the UNKNOWN rule IDs."
+      - "Route to analyst inbox as 'Incomplete Diligence'—never silently treat missing data as 'Low Risk'."

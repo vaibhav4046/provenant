@@ -1,0 +1,17 @@
+{
+ "name": "inbox_v4",
+ "marks": {
+  "start": 3.35,
+  "TKT-3AB254508D": 4.32,
+  "TKT-2CDD4BC84F": 6.87,
+  "end": 9.98
+ },
+ "rows": [
+  "Select: Who was the CEO of OpenAI on 18 November 2023, and who is the CEO after 21 November 2023? -> 18 Nov 2023: Mira Murati, interim CEO [2][3]. After 21 Nov ",
+  "Select: Who was the CEO of OpenAI on 18 November 2023, and who is the CEO after 21 November 2023? -> 18 Nov 2023: Mira Murati (interim CEO) [2][3]. After 21 Nov",
+  "Select: Did Okta report a security breach in late 2023, and what was affected? -> Insufficient information. The records contain no report of an Okta security br",
+  "Select: Did Okta report a security breach in late 2023, and what was affected? -> Insufficient information. Very high Very high risk Stopped. A person must deci",
+  "Select: Watchlist: CrowdStrike graph_adverse_rule POL-002 High High risk A person must review this before it goes out. Watchlist: CrowdStrike graph_adverse_rule",
+  "Select: Watchlist: CrowdStrike graph_adverse_rule POL-004 High High risk A person must review this before it goes out. Watchlist: CrowdStrike graph_adverse_rule"
+ ]
+}

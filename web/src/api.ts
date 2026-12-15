@@ -14,6 +14,8 @@ import type {
   Metrics,
   Mode,
   Policies,
+  PolicyPack,
+  PolicySimulateResult,
   Preset,
   SourcesStatus,
   Ticket,
@@ -121,6 +123,29 @@ export const api = {
   triage: (subject: string, alert_context: string, mode: Mode) =>
     call<TriageResult>("/triage", { subject, alert_context, mode }),
   policies: () => call<Policies>("/policies"),
+  togglePack: (pack_id: string, enabled: boolean) =>
+    call<{ pack_id: string; enabled: boolean; packs: PolicyPack[]; policy_epoch: number }>("/policies/packs/toggle", {
+      pack_id,
+      enabled,
+    }),
+  createRule: (body: {
+    rule_id: string;
+    title: string;
+    severity: string;
+    framework: string;
+    citation: string;
+    keywords: string[];
+    draft_keywords: string[];
+    relations: string[];
+    regex: string;
+  }) => call<{ file: string; rules: Policies["custom"]; changed: boolean; policy_epoch: number }>("/policies/rule", body),
+  deleteCustomPolicy: (filename: string) =>
+    fetch(`/api/policies/custom/${encodeURIComponent(filename)}`, { method: "DELETE" }).then(async (res) => {
+      if (!res.ok) throw new ApiError(res.status, `${res.status} ${res.statusText}`);
+      return (await res.json()) as { deleted: string; policy_epoch: number };
+    }),
+  simulatePolicies: (body: { question?: string; evidence_text: string; draft?: string; relations?: string[]; mode?: Mode }) =>
+    call<PolicySimulateResult>("/policies/simulate", body),
   activity: () => call<Activity>("/activity"),
   runSchedule: (id: string) => call<{ started: boolean }>(`/schedules/${encodeURIComponent(id)}/run`, {}),
   setScheduleEnabled: (id: string, enabled: boolean) =>

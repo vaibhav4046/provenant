@@ -67,13 +67,26 @@ function stateTokens(v?: AuditVerify, p?: Policies, u?: Usage): Tok[] {
   return toks;
 }
 
+// Offline lens feed: only facts that are true in the repo itself, so the circular
+// in-text animation still runs when the API is unreachable (sources in results/metrics.json,
+// artifacts/ingest_report_proofgraph.json and artifacts/sanctions_load_report.json).
+const OFFLINE_TOKS: Tok[] = [
+  { t: "audit chain", tone: 2 }, { t: "SHA-256", tone: 1 },
+  { t: "POL-001", tone: 1 }, { t: "sanctions screening", tone: 0 },
+  { t: "POL-004", tone: 1 }, { t: "superseded facts", tone: 0 },
+  { t: "POL-006", tone: 1 }, { t: "citation check", tone: 0 },
+  { t: "21,576 entities", tone: 0 }, { t: "74,541 OpenSanctions", tone: 0 },
+  { t: "Hit@4 78.8%", tone: 1 }, { t: "accuracy 57.6%", tone: 0 },
+  { t: "make eval", tone: 2 }, { t: "HydraDB + SelfGraph", tone: 0 },
+];
+
 async function loadFeed(): Promise<Feed | null> {
   const [exp, ver, pol, use] = await Promise.allSettled([api.auditExport(), api.audit(), api.policies(), api.usage()]);
   const val = <T,>(r: PromiseSettledResult<T>) => (r.status === "fulfilled" ? r.value : undefined);
   const audit = auditTokens(val(exp) ?? "");
   const rest = stateTokens(val(ver), val(pol), val(use));
   const toks = [...audit.toks, ...rest];
-  if (!toks.length) return null; // API offline: plain white wordmark, no lens
+  if (!toks.length) return { toks: OFFLINE_TOKS }; // API offline: keep the lens with repo facts
   return { toks };
 }
 

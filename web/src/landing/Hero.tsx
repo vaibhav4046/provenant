@@ -62,8 +62,8 @@ export function Hero() {
       <Wordmark />
       <div className="lp-hero-grid">
         <div className="lp-hero-copy">
-          <h2 className="lp-headline">Answers you can show to an auditor.</h2>
-          <p className="lp-lede">Provenant gives your AI numbered evidence, checks every citation, and holds risky answers until a person signs.</p>
+          <h2 className="lp-headline">Check every claim against the graph. Never guess.</h2>
+          <p className="lp-lede">Connect Provenant to Claude, ChatGPT, Copilot, OpenCode, or Ollama in one step. Powered by HydraDB.</p>
           <div className="lp-actions">
             <SgButton href={STATIC_SITE ? REPO_URL : "#/dashboard"} variant="primary" size="lg" icon="arrow">
               {STATIC_SITE ? "View on GitHub" : "Open dashboard"}
@@ -78,6 +78,9 @@ export function Hero() {
               }}
             >
               Connect your AI
+            </SgButton>
+            <SgButton href="#/about" variant="ghost" size="lg" icon="arrow">
+              See evidence
             </SgButton>
           </div>
           <p className="lp-moat">Proof before every answer.</p>

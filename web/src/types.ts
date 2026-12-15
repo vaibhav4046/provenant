@@ -195,12 +195,47 @@ export interface PolicyRule {
   rule_id: string;
   title: string;
   severity: string;
+  pack?: string;
+  framework?: string;
+  citation?: string;
+  checks?: string;
+  url?: string;
+  keywords?: string[];
+  draft_keywords?: string[];
+  relations?: string[];
+  regex?: string;
+}
+
+export interface PolicyPack {
+  id: string;
+  title: string;
+  framework: string;
+  citation: string;
+  enabled: boolean;
+  default_on: boolean;
+  can_disable: boolean;
+  rules: PolicyRule[];
 }
 
 export interface Policies {
   builtin: PolicyRule[];
+  packs?: PolicyPack[];
   custom: PolicyRule[];
   files: string[];
+  total_builtin?: number;
+  total_custom?: number;
+  policy_epoch?: number;
+}
+
+export interface PolicySimulateResult {
+  decision: GovernanceFlags & {
+    mode: string;
+    risk_tier: string;
+    action: string;
+    rule_citations?: { rule_id: string; framework: string; citation: string }[];
+  };
+  execution_directive: string;
+  llm_tokens_used: number;
 }
 
 // GET /api/activity: everything that runs (live jobs, schedules, recent events).

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "provenant": {
+        "type": "local",
+        "command": [
+          "D:\\provenant\\.venv\\Scripts\\python.exe",
+          "-m",
+          "provenant.mcp_server"
+        ],
+        "cwd": "D:\\provenant",
+        "enabled": true
+      }
+    }
+  }
+}

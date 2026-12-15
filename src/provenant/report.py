@@ -22,18 +22,22 @@ def headline_table(metrics: dict[str, Any], split_name: str) -> str:
     if not split:
         return f"_No results for `{split_name}` yet (TBD: run `make eval`)._\n"
     rows = [
-        "| System | Official acc | EM | Token F1 | Abstention F1 | Hits@4 | MRR@10 | Citation integrity "
-        "| p50 / p95 latency | $/query |",
+        "| System | Official acc | EM | Token F1 | Abstention F1 (0-tok gate) | Hits@4 | MRR@10 | Citation integrity "
+        "| Mean / p50 / p95 latency (s) | $/query |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for name in _systems(split):
         m = split[name]
         r = m.get("retrieval", {})
+        lat = m["latency_ms"]
+        mean_ms = lat.get("mean")
+        mean_str = f"{mean_ms / 1000:.2f}s" if isinstance(mean_ms, int | float) else "n/a"
+        z_gate = m["abstention"].get("zero_token_gate_abstentions", 0)
         rows.append(
             f"| `{name}` | {_pct(m['official'])} | {_pct(m['em'])} | {_pct(m['f1'])} | "
-            f"{_pct(m['abstention']['f1'])} | {_pct(r.get('hits@4'))} | {r.get('mrr@10', 'TBD')} | "
+            f"{_pct(m['abstention']['f1'])} ({z_gate}) | {_pct(r.get('hits@4'))} | {r.get('mrr@10', 'TBD')} | "
             f"{_pct(m['citations']['integrity_rate'])} | "
-            f"{m['latency_ms']['p50']:.0f} / {m['latency_ms']['p95']:.0f} ms "
+            f"{mean_str} / {lat['p50'] / 1000:.2f}s / {lat['p95'] / 1000:.2f}s "
             f"| ${m['cost']['usd_per_query']:.5f} |"
         )
     return "\n".join(rows) + f"\n\n_n = {split[_systems(split)[0]]['n']} questions._\n"
@@ -84,9 +88,12 @@ def render(metrics: dict[str, Any], traces: list[dict[str, Any]]) -> str:
         f"`{json.dumps(meta.get('lanes', {}))}`; answers per lane: `{json.dumps(meta.get('lanes_used', {}))}`",
         "",
     ]
-    for split_name in ("all_2556", "test_2356", "dev_200"):
-        if split_name not in metrics.get("splits", {}):
-            continue
+    priority = ("all_2556", "test_2356", "test_2356_sample500_seed42", "dev_200")
+    present_splits = list(metrics.get("splits", {}).keys())
+    ordered_splits = [s for s in priority if s in present_splits] + sorted(
+        s for s in present_splits if s not in priority
+    )
+    for split_name in ordered_splits:
         parts += [f"## Split `{split_name}`", ""]
         if unfinished := metrics.get("incomplete", {}).get(split_name):
             parts += [

@@ -23,6 +23,7 @@ from typing import Any
 from .generator import citation_report, parse_answer
 from .governance import Evidence, decide, pack_settings
 from .prompt_contract import check_steps
+from .store import current_tenant
 
 LIBRARY_PATH = Path("artifacts/refine_library.json")
 MIN_WINS = 3  # a strategy becomes a domain default only after this many blind wins
@@ -100,7 +101,7 @@ def score_draft(bundle: dict[str, Any], draft: str, rules: tuple = ()) -> dict[s
         question=bundle.get("question", ""),
         records=bundle["items"],
         sanctions_hits=bundle.get("sanctions_hits") or (),
-        **pack_settings(),
+        **pack_settings(current_tenant()),
     )
     dec = decide(ev, "standard")
     fired = set(dec.triggered_rules)
