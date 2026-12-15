@@ -95,3 +95,21 @@ Draft, to post from @vaibhav4046:
 > 74,541 OpenSanctions entities in one namespace.
 > 0-token abstention, and every [n] citation checked.
 > Live demo: provenant-theta.vercel.app
+
+## Target customer profiles (mid-market)
+
+The product ships six analyst personas (`results/personas/tasks.json`). Each is a real risk role.
+
+| Persona | Work today | What Provenant adds | Who signs |
+|---|---|---|---|
+| `tprm_analyst` | Vendor questionnaires, sub-processor chains | Graph closure over 3rd and 4th parties, DORA evidence | Head of TPRM |
+| `kyc_aml_analyst` | Slow KYC and sanctions checks | Screening over 74,541 OpenSanctions entities, 0-token abstention | Head of financial crime |
+| `credit_analyst` | Solvency and concentration review | Sourced filings with exact dates | Credit risk lead |
+| `early_warning_analyst` | Watches for changes | Superseded facts with old and new dates | Head of monitoring |
+| `ma_diligence_associate` | 2 to 8 hours per case | One checked path per claim | Managing partner |
+| `l1_compliance_triage` | 70%+ false positives | Deterministic triage plus a human Decision Inbox | Chief compliance officer |
+
+- Firm size: 5 to 50 analysts.
+- Price model: Team is $299 per seat per month. Enterprise is $5,000+ per month.
+- Honest label: these prices are a model (`GTM.md`), not signed revenue.
+- Feedback loop: we log client objections as preference pairs and update the policy packs. We have no named design partners yet.
