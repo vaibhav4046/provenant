@@ -76,6 +76,86 @@ The CLI prints one JSON object. Exit codes: `0` proceed, `2` halt for a human, `
 
 To teach a host the loop, install the skill: `sh skill/provenant/install.sh` (Windows: `install.ps1`). A one-prompt install is in `skill/provenant/ONE_PROMPT_INSTALL.md`.
 
+## How it works: Architecture, HydraDB & SelfGraph, and User Flow
+
+Provenant separates **graph truth** (HydraDB + SelfGraph), **answer synthesis** (your host AI), and **verification + human governance** (`src/provenant/harness.py`, `src/provenant/graph_store.py`). Provenant never calls an LLM itself and needs no LLM API key.
+
+### System architecture
+
+```mermaid
+flowchart LR
+  subgraph Ingest["1. Offline Ingest ($0 LLM)"]
+    A["609 News Articles"] --> B["spaCy NER (en_core_web_sm, cached)"]
+    B --> C["SelfGraph insert (contradiction='supersede')"]
+    C --> D[("HydraDB: proofgraph\n21,576 entities + PGNameToken")]
+    E["74,541 OpenSanctions"] --> F[("HydraDB: sanctions\n49.8 s load (1,497/s)")]
+  end
+
+  subgraph Runtime["2. Question-Time Loop (MCP / CLI)"]
+    H["Host AI (Claude, Codex, Copilot, Ollama)"] -->|"provenant_prepare_evidence"| CA["SelfGraph check_answerable (depth 3)"]
+    CA -->|"Unconnected"| AB["Abstain at 0 LLM tokens"]
+    CA -->|"Answerable"| RET["SeekingHydraDBStore Walk\n(PPR depth 2, 20 seeds, hubs skipped)"]
+    D -.-> RET
+    RET --> PKT["Fenced <untrusted_evidence> Packet\n(<= 1,500 tokens) + bundle_id"]
+    PKT --> H
+    H -->|"Draft with [n] citations"| VC["provenant_verify_and_commit"]
+    VC --> CC["SelfGraph check_citations"]
+    CC --> GOV["27 Deterministic Risk Rules (POL-001..027)"]
+    F -.->|"provenant_screen_entity"| GOV
+    GOV --> DIR{"Execution Directive"}
+    DIR -->|"Clean LOW"| OK["PROCEED_AUTONOMOUSLY"]
+    DIR -->|"Rule Hit / Broken Cite"| HALT["HALT_FOR_HUMAN_DECISION -> Decision Inbox"]
+    HALT --> AUD["SHA-256 Hash-Chained Audit Log\n(artifacts/decision_audit.jsonl)"]
+  end
+```
+
+### End-to-end user flow
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant Host as Host AI (Claude / Codex / Ollama)
+  participant MCP as Provenant MCP / CLI
+  participant Graph as HydraDB + SelfGraph
+  participant Inbox as Decision Inbox (Human)
+
+  User->>Host: Ask diligence or compliance question
+  Host->>MCP: 1. provenant_check_sources()
+  MCP-->>Host: Connected corpus, sanctions, policy packs, memory
+  Host->>MCP: 2. provenant_prepare_evidence(question)
+  MCP->>Graph: check_answerable(depth=3) + PPR retrieve(depth=2, k=20)
+  alt Graph cannot connect question terms
+    MCP-->>Host: ABSTAINED_INSUFFICIENT_EVIDENCE (0 LLM tokens)
+    Host-->>User: Insufficient information
+  else Evidence found
+    MCP-->>Host: Fenced packet (<= 1,500 tokens) + bundle_id + temporal alerts
+    Host->>Host: 3. Write Answer + Evidence citing [n]
+    Host->>MCP: 4. provenant_verify_and_commit(bundle_id, draft)
+    MCP->>Graph: check_citations(draft, packet) + 27 risk rules (POL-001..027)
+    MCP->>MCP: Append SHA-256 hash-chain audit record
+    alt Clean LOW risk
+      MCP-->>Host: PROCEED_AUTONOMOUSLY + signed handoff envelope
+      Host-->>User: Cited answer
+    else Any rule hit or broken citation
+      MCP-->>Host: HALT_FOR_HUMAN_DECISION + ticket_id
+      Host-->>User: Stopped for human review (link to Inbox)
+      Inbox->>MCP: Human records disposition (MCP self-approval blocked)
+    end
+  end
+```
+
+### How HydraDB and SelfGraph power the engine
+
+- **Graph build (`proofgraph`):** 609 news articles run through cached spaCy extraction (`$0` LLM, `artifacts/ingest_report_proofgraph.json`) into SelfGraph `insert(contradiction="supersede")`. Load took `2,309.7 s` (`21,576` entities, `52,956` name-index tokens); Provenant reports `32` rejected relations and `92` endpoint type violations. Newer facts retire old edges (`is_current=false`) while keeping history readable for as-of-date queries.
+- **Sanctions index (`sanctions`):** `74,541` OpenSanctions entities loaded into HydraDB in `49.8 s` (`~1,497` entities/s, `641,368` token rows, `artifacts/sanctions_load_report.json`). `provenant_screen_entity` scores aliases and flags `>= 0.85` matches as `HALT_FOR_HUMAN_DECISION`.
+- **Speed optimizations in `src/provenant/graph_store.py` (`SeekingHydraDBStore`):**
+  - **Anchored per-ID seeks:** HydraDB 0.5.0 plans `IN $list` lookups as full label scans (~`0.4 s`). `SeekingHydraDBStore` rewrites them into parallel equality seeks (`_SEEK_CONCURRENCY = 16`, ~`4 ms` each), returning identical ordered rows.
+  - **Per-entity edge-list cache:** Depth-2 `check_answerable` reads ~`12,000` mostly-hub edge lists per question; complete lists (up to `200,000` entries) are cached in memory and cleared on any write Cypher.
+  - **Name-word seed index (`PGNameToken`):** Maps stemmed entity tokens to IDs (limit `200` per term) instead of scanning all entities.
+  - **Emptiness probe & pooling:** A 1-row index probe skips unanchored edge scans on empty labels (e.g. `Profile`), backed by a `128`-connection Bolt pool and `240 s` query timeout.
+  - **Synthetic scale test (`results/scale_test.json`):** On `10,000` synthetic vendors (`44,997` rows), 200 queries measured `4.73 ms` name-seek p50, `9.81 ms` 2-hop p50, and `9.93 ms` 3-hop p50 (`0` wrong results; latency check only, no accuracy claim).
+- **Honest limits:** Single-question walks take `38.8 s` median on an idle machine (`117.0 s` p50 under 24-way parallel eval load) vs `0.3 s` for vector RAG; spaCy extraction is shallower than LLM extraction; and HydraDB 0.5.0 local writes hit upstream `#318` on Windows while reads and benchmarks run unaffected.
+
 ## The loop
 
 | Step | MCP tool | CLI | What occurs |
@@ -100,20 +180,20 @@ The directive tells the AI what to do next:
 3. Call `provenant_refine_select`. Provenant scores each draft against the evidence with no LLM judge. It returns the winner.
 4. Write one final draft. Call `provenant_verify_and_commit`. Only this step commits.
 
-The server has 21 tools in total (`src/provenant/mcp_server.py`). Other tools: `provenant_screen_entity` (sanctions), `provenant_triage_alert`, `provenant_verify_claim`, `provenant_compare_vs_rag`, `provenant_sync_memory`, `provenant_ingest_policy`, `provenant_list_decision_queue`, `provenant_verify_audit_trail`, `provenant_cache_stats`, `provenant_preference_stats`, `provenant_a2a_handoff`, `provenant_verify_handoff`.
+The server has 24 tools in total (`src/provenant/mcp_server.py` + `src/provenant/mcp_ontology.py`). Other tools: `provenant_screen_entity` (sanctions), `provenant_triage_alert`, `provenant_verify_claim`, `provenant_compare_vs_rag`, `provenant_sync_memory`, `provenant_ingest_policy`, `provenant_list_decision_queue`, `provenant_verify_audit_trail`, `provenant_cache_stats`, `provenant_preference_stats`, `provenant_a2a_handoff`, `provenant_verify_handoff`, `provenant_entity_card`, `provenant_ontology`, `provenant_export_entity`.
 
 ## Guardrails
 
-**17 deterministic rules** (`docs/POLICY_PACKS.md`). Each rule has a framework citation, so a reviewer can see why it fired.
+**27 deterministic rules across 11 packs** (`docs/POLICY_PACKS.md`). Each rule has a framework citation, so a reviewer can see why it fired.
 
 | Pack | Rules | Framework |
 |---|---|---|
 | core (always on) | POL-001 litigation, POL-002 M&A, POL-003 C-suite turnover, POL-004 financial disruption, POL-005 superseded fact, POL-006 epistemic integrity | Provenant corp-diligence-v1 |
-| sanctions_aml | POL-007 strong sanctions match, POL-008 possible match, POL-009 layered ownership, POL-010 PEP via ownership | OFAC SDN and UK lists; 31 CFR 1010.230; FATF Rec. 10 and 12 |
-| third_party | POL-011 critical-vendor event | OCC Bulletin 2023-17 |
-| model_risk | POL-012 unsupported figure, POL-013 stale evidence, POL-014 superseded fact asserted, POL-015 single-source conclusion | FINRA 2026 report; SR 26-2 / OCC Bulletin 2026-13; EU AI Act Art. 14 |
-| data_protection | POL-016 personal data not in evidence | GDPR and UK GDPR Art. 5(1)(c) |
-| market_conduct | POL-017 MNPI language | EU MAR Art. 7 and Art. 14 |
+| sanctions_aml | POL-007 strong match, POL-008 possible match, POL-009 layered ownership, POL-010 PEP via ownership, POL-021 50% aggregated ownership, POL-022 25% beneficial owner | OFAC SDN & FAQ 401; EU AMLR 2024/1624; 31 CFR 1010.230; FATF Rec. 10 & 12 |
+| third_party & ict_resilience | POL-011 critical-vendor event, POL-018 ICT provider incident | OCC Bulletin 2023-17; DORA Reg. (EU) 2022/2554 |
+| model_risk & risk_data | POL-012 unsupported figure, POL-013 stale evidence, POL-014 superseded fact asserted, POL-015 single-publisher conclusion, POL-019 conflicting current values, POL-020 stale evidence base | FINRA 2026; SR 26-2; NIST AI RMF; EU AI Act Art. 14; BCBS 239 |
+| data_protection & market_conduct | POL-016 personal data not in evidence, POL-023 automated individual decision, POL-017 MNPI wording | GDPR Art. 5 & 22; EU MAR Art. 7 & 14 |
+| ai_transparency, internal_control & uk_smcr | POL-024 public AI disclosure, POL-026 cited evidence without provenance, POL-025 SOX 404 control assurance, POL-027 accountable person (opt-in) | EU AI Act Art. 12 & 50; 15 U.S.C. 7262; FCA COCON |
 
 - POL-006 fires on an unanswerable graph, a broken citation or an engine error. Nobody can switch it off: not the AI, and not an uploaded policy.
 - Rules can only add triggers. Nothing in the evidence or the draft can lower a risk tier.

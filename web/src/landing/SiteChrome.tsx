@@ -23,6 +23,7 @@ export function useLandingTarget() {
 
 const SECTION_LINKS = [
   ["Product", "product"],
+  ["How it works", "how-it-works"],
   ["Proof", "proof"],
   ["Use cases", "use-cases"],
 ] as const;

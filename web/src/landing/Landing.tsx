@@ -3,6 +3,7 @@ import { ProofSection } from "../proof/ProofSection";
 import { useReveal } from "../ui/reveal";
 import { ConnectDock } from "./ConnectDock";
 import { Hero } from "./Hero";
+import { HowItWorks } from "./HowItWorks";
 import { SiteFooter, SiteHeader, useLandingTarget } from "./SiteChrome";
 import { UseCases } from "./UseCases";
 
@@ -16,6 +17,7 @@ export function Landing() {
       <main id="main" className="lp-main">
         <Hero />
         <UseCases />
+        <HowItWorks />
         <section id="live" className="lp-section" aria-labelledby="live-title">
           <div className="lp-section-head" data-reveal>
             <h2 id="live-title">A real session, three questions at once</h2>
