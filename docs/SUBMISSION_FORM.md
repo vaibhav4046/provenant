@@ -6,7 +6,7 @@ Every number below comes from `results/metrics.json`, `artifacts/`, or the froze
 
 **Benchmark: name, link, and split used**
 
-MultiHop-RAG, https://github.com/yixuantt/MultiHop-RAG, held-out test file `test_2356`. The dataset has no official test split. We ran a stratified sample of 500 questions (seed 42). The type mix equals the full split: comparison 34.2%, inference 32.6%, null 10.6%, temporal 22.6%.
+MultiHop-RAG, https://github.com/yixuantt/MultiHop-RAG, held-out test file `test_2356`. The dataset has no official test split. We ran a stratified sample of 500 questions (seed 42). The type mix is close to the full split (comparison 34.2%, inference 32.6%, null 10.6%, temporal 22.6% in our sample): comparison 34.2%, inference 32.6%, null 10.6%, temporal 22.6%.
 
 **Why this benchmark fits your use case**
 
@@ -53,17 +53,17 @@ Claude Haiku 5.5, lane `host/claude-haiku-5-5`. Temperature 0. Max 512 output to
 - Gold answer: No.
 - Vector RAG: "Insufficient information." Reranked RAG: "Insufficient information."
 - Provenant: "No."
-- Path: HydraDB returned 4 numbered passages plus a relation record that bridges the two Sporting News articles. The answer used the dated evidence.
+- Path: HydraDB returned 4 numbered passages plus 23 relation records that bridge the two Sporting News articles. The answer used the dated evidence.
 
 **How long does `make eval` take, and which API keys does it need?**
 
 - Keys: no Provenant API key. You need HydraDB running (`make up`) and one generation lane. Either the host lane (no LLM API key) or a provider key for your model (for example `GROQ_API_KEY` or `OPENROUTER_API_KEY` in `.env`).
-- Time: retrieval dominates. Provenant p50 is 117 s per question under 24-way load. The full 500-question, 3-system run takes hours. The answering waves alone spanned about five hours on 14 December 2026.
+- Time: retrieval dominates. Provenant p50 is 117 s per question. The full 500-question, 3-system run takes hours. The answering waves alone spanned about five hours on 14 December 2026.
 - Fast paths: `make eval-smoke` runs all systems on the 200-question dev split. `scripts/run_eval.py --sample 20 --seed 7` gives a spot check in minutes.
 
 **Reproducibility**
 
-Yes. `make eval` runs `scripts/run_eval.py` on the frozen split and writes `results/metrics.json` and `results/report.md`. The committed report is generated from `metrics.json`. A test fails if the two disagree.
+Yes. The committed table is the 500-question sample: `scripts/run_eval.py --split test_2356 --sample 500 --seed 42`. `make eval` runs the full test_2356 split and all_2556, and writes `results/metrics.json` and `results/report.md`. The report is generated from `metrics.json`, and a test fails if they disagree.
 
 ## Go-to-market
 
@@ -81,7 +81,7 @@ No named customer interviews yet. We did not invent any. What we did instead:
 
 - We collected 54 public, sourced problem items across five analyst personas (`docs/PROBLEM_EVIDENCE.md`).
 - We read competitor product and pricing pages for the comparison in `docs/MOAT.md`.
-- We ran the live test: naked Claude Opus missed 3 of 3 sanctions matches, while Haiku with Provenant caught and held all 3.
+- We ran the live test: naked Claude Opus missed 3 of 3 sanctions matches, while Haiku with Provenant caught and held all 3. The capture is in `video/capture/v6`.
 - We built and shipped the product: GitHub repo, Vercel site, MCP server, 74,541 OpenSanctions entities.
 
 The next step is 10 design-partner calls. We will report what they say, not what we hope they say.
