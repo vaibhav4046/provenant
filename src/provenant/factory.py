@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from typing import Any
 
 from selfgraph import SelfGraph
@@ -19,6 +20,9 @@ from .schema import SCHEMA_VERSION
 from .systems import AnsweringSystem
 
 ALL_SYSTEMS = ("vector_rag", "vector_rerank_rag", "provenant_hydradb")
+# Opt-in (they need PostgreSQL with pgvector, see scripts/pg_load.py).
+PG_SYSTEMS = ("pgvector_rag", "langgraph_agent")
+PG_DSN_DEFAULT = "postgresql://provenant:provenant@127.0.0.1:5536/provenant"
 
 
 def build_systems(
@@ -43,8 +47,20 @@ def build_systems(
             if graph is None:
                 raise ValueError("provenant_hydradb needs a live HydraDB graph")
             out[name] = ProvenantSystem(graph, generator)
+        elif name in PG_SYSTEMS:
+            from .pgindex import PgVectorIndex
+
+            pg = PgVectorIndex(os.environ.get("PROVENANT_PG_DSN", PG_DSN_DEFAULT))
+            if name == "pgvector_rag":
+                rag = VectorRAG(pg, embedder, generator)  # type: ignore[arg-type]
+                rag.name = name
+                out[name] = rag
+            else:
+                from .agent import AgentSystem
+
+                out[name] = AgentSystem(pg, embedder, generator)
         else:
-            raise ValueError(f"unknown system {name!r}; choose from {ALL_SYSTEMS}")
+            raise ValueError(f"unknown system {name!r}; choose from {ALL_SYSTEMS + PG_SYSTEMS}")
     return out, client
 
 
@@ -64,4 +80,9 @@ def system_fingerprint(system: AnsweringSystem, settings: Settings | None = None
         extra["embedding"] = s.embedding_model
     else:
         extra["embedding"] = s.embedding_model
+        if system.name == "pgvector_rag":
+            extra["index"] = "pgvector"
+        elif system.name == "langgraph_agent":
+            extra["index"] = "pgvector"
+            extra["agent"] = system.config()  # type: ignore[attr-defined]
     return hashlib.sha256(json.dumps(extra, sort_keys=True, default=str).encode()).hexdigest()[:16]

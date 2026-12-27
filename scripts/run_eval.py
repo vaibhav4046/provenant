@@ -23,7 +23,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from provenant import generator  # noqa: E402
+from provenant import generator, tracing  # noqa: E402
 from provenant.config import ROOT, get_settings, seed_everything  # noqa: E402
 from provenant.cost_tracker import BudgetExceededError  # noqa: E402
 from provenant.dataset import QUESTION_TYPES, load_corpus, load_gold, load_split  # noqa: E402
@@ -312,6 +312,7 @@ async def main() -> int:
     ap.add_argument("--reuse-model", default=None, help="model of the run whose parked retrieval to reuse")
     args = ap.parse_args()
     seed_everything()
+    tracing.setup()  # on only when PROVENANT_TRACE_FILE is set
     s = get_settings()
     commit, clean = git_state()
     if args.final and not clean:
