@@ -17,9 +17,11 @@ RUN uv pip install --system --no-deps -e .
 # Bake the two public models into the image so a cold start needs no download.
 RUN python -c "from sentence_transformers import SentenceTransformer as S; S('BAAI/bge-small-en-v1.5')" \
     && python -c "from provenant.rerank.model import CrossEncoderScorer as C; C()"
+ENV HF_HUB_OFFLINE=1
 # Trained weights are not in git. If artifacts/reranker exists at build time, the service uses it.
 COPY artifact[s] ./artifacts
-RUN useradd --uid 10001 --create-home app && mkdir -p data artifacts results && chown -R app data artifacts results
+# The load job writes data/, splits/, artifacts/ and results/.
+RUN useradd --uid 10001 --create-home app && mkdir -p data artifacts results && chown -R app data splits artifacts results
 USER app
 EXPOSE 8340
 CMD ["uvicorn", "provenant.rerank.service:app", "--host", "0.0.0.0", "--port", "8340"]

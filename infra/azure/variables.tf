@@ -16,7 +16,7 @@ variable "image" {
 }
 
 variable "public_ingress" {
-  description = "false: only clients inside the virtual network reach the API. It has no authentication."
+  description = "false: only other apps in the same Container Apps environment reach the API. It has no authentication."
   type        = bool
   default     = false
 }
@@ -27,7 +27,7 @@ variable "allowed_cidrs" {
   default     = []
 
   validation {
-    condition     = !contains(var.allowed_cidrs, "0.0.0.0/0")
-    error_message = "0.0.0.0/0 would open an unauthenticated API to the whole internet."
+    condition     = alltrue([for c in var.allowed_cidrs : !endswith(c, "/0")])
+    error_message = "A /0 range would open an unauthenticated API to the whole internet."
   }
 }

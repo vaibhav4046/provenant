@@ -126,6 +126,13 @@ resource "azurerm_container_app" "api" {
   revision_mode                = "Single"
   workload_profile_name        = "Consumption"
 
+  lifecycle {
+    precondition {
+      condition     = !var.public_ingress || length(var.allowed_cidrs) > 0
+      error_message = "public_ingress needs allowed_cidrs: the API has no authentication."
+    }
+  }
+
   secret {
     name  = "pg-dsn"
     value = local.dsn
