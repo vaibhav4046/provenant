@@ -88,7 +88,7 @@ async def test_plain_loop_and_langgraph_give_the_same_state(settings: Any, stub_
     agent = make_agent(settings)
     a = await agent.run_graph("Where is Globex?")
     b = await agent.run_plain("Where is Globex?")  # the model cache replays the same completions
-    for key in ("queries", "items", "text", "refines"):
+    for key in ("queries", "items", "answer_items", "text", "refines"):
         assert a[key] == b[key]  # type: ignore[literal-required]
 
 
@@ -101,3 +101,33 @@ async def test_answer_writes_spans(settings: Any, stub_litellm: dict[str, Any], 
     assert {"answer", "agent.plan", "agent.retrieve", "agent.generate", "llm"} <= names
     llm = next(s for s in spans if s["name"] == "llm")
     assert llm["attributes"]["prompt_tokens"] > 0 and llm["parent_id"]
+
+
+class ShiftingIndex(FakeIndex):
+    """The second search returns other records, as a refined query does."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.searches = 0
+
+    def search(self, qvec: np.ndarray, k: int) -> list[tuple[Chunk, float]]:
+        self.searches += 1
+        if self.searches <= 2:  # the question and one sub-query
+            return super().search(qvec, k)
+        return [(chunk(9, "Rain fell in Paris on Tuesday."), 1.0)]
+
+
+async def test_a_kept_first_answer_keeps_the_records_that_it_cites(
+    settings: Any, stub_litellm: dict[str, Any]
+) -> None:
+    stub_litellm["script"] = [
+        "Globex",
+        "Answer: Austin\nEvidence: Globex is based in Austin [2][7].",  # [7] does not resolve, so it retries
+        "Globex head office",
+        "Answer: Insufficient information.\nEvidence: none",
+    ]
+    agent = AgentSystem(ShiftingIndex(), FakeEmbedder(), Generator(LLMClient(settings)))  # type: ignore[arg-type]
+    ans = await agent.answer(Question(qid="q5", query="Where is Globex based?"))
+    assert ans.answer == "Austin"
+    assert [it.id for it in ans.context] == ["c1", "c2"], "the context must be the one the answer cites"
+    assert ans.citations["cited"] == [2, 7] and ans.citations["unknown"] == [7]

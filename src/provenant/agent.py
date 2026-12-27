@@ -34,8 +34,9 @@ _BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)]|query\s*\d*\s*:)\s*", re.IGNORECAS
 class AgentState(TypedDict):
     question: str
     queries: list[str]
-    items: list[ContextItem]
+    items: list[ContextItem]  # the records of the latest search
     text: str
+    answer_items: list[ContextItem]  # the records that `text` was written from, so [n] resolves
     refines: int
     calls: list[Completion]
     retrieval_ms: float
@@ -115,9 +116,11 @@ class AgentSystem:
             short, _ = parse_answer(c.text)
             span.set_attribute("abstained", is_abstention(short))
             prev = state["text"]
+            calls = [*state["calls"], c]
             # A retry that ends in an abstention does not replace a first answer that was not one.
-            worse = bool(prev) and is_abstention(short) and not is_abstention(parse_answer(prev)[0])
-            return {"text": prev if worse else c.text, "calls": [*state["calls"], c]}
+            if prev and is_abstention(short) and not is_abstention(parse_answer(prev)[0]):
+                return {"calls": calls}
+            return {"text": c.text, "answer_items": state["items"], "calls": calls}
 
     async def refine(self, state: AgentState) -> dict[str, Any]:
         with tracer.start_as_current_span("agent.refine"):
@@ -138,6 +141,7 @@ class AgentSystem:
             "queries": [],
             "items": [],
             "text": "",
+            "answer_items": [],
             "refines": 0,
             "calls": [],
             "retrieval_ms": 0.0,
@@ -164,7 +168,7 @@ class AgentSystem:
             state = await self.run_graph(question.query)
         short, evidence = parse_answer(state["text"])
         abstained = is_abstention(short)
-        items, calls = state["items"], state["calls"]
+        items, calls = state["answer_items"], state["calls"]
         pt, ct = sum(c.prompt_tokens for c in calls), sum(c.completion_tokens for c in calls)
         return SystemAnswer(
             qid=question.qid,
