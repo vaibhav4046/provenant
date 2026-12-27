@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from collections import deque
 from collections.abc import Callable
 from contextlib import asynccontextmanager
@@ -50,8 +51,11 @@ def pg_search(dsn: str) -> Callable[[str], list[Chunk]]:
 
     model = SentenceTransformer(get_settings().embedding_model.removeprefix("local:"))
 
+    lock = threading.Lock()  # one tokenizer call at a time across request threads
+
     def search(query: str) -> list[Chunk]:
-        vec = model.encode([query], normalize_embeddings=True, show_progress_bar=False)[0]
+        with lock:
+            vec = model.encode([query], normalize_embeddings=True, show_progress_bar=False)[0]
         index = PgVectorIndex(dsn)
         try:
             return [c for c, _ in index.search(vec, SEARCH_CANDIDATES)]

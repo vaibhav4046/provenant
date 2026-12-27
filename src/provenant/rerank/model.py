@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 
 BASE_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
@@ -19,6 +20,8 @@ class CrossEncoderScorer:
         self.tokenizer = AutoTokenizer.from_pretrained(str(model))
         self.model = AutoModelForSequenceClassification.from_pretrained(str(model))
         self.model.eval()
+        # A fast tokenizer fails with "Already borrowed" when two request threads use it at once.
+        self._lock = threading.Lock()
 
     def encode(self, queries: list[str], passages: list[str], max_length: int | None = None):  # type: ignore[no-untyped-def]
         return self.tokenizer(
@@ -32,7 +35,7 @@ class CrossEncoderScorer:
 
     def score(self, query: str, passages: list[str], batch: int = 32) -> list[float]:
         out: list[float] = []
-        with self.torch.no_grad():
+        with self._lock, self.torch.no_grad():
             for i in range(0, len(passages), batch):
                 part = passages[i : i + batch]
                 logits = self.model(**self.encode([query] * len(part), part)).logits
