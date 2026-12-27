@@ -1,0 +1,64 @@
+name: ci
+on:
+  push:
+    branches: [main, "gap-proof-**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONHASHSEED: "42"
+  UV_PYTHON: "3.12"
+  PROVENANT_PG_DSN: postgresql://provenant:provenant@127.0.0.1:5536/provenant
+  SPACY_MODEL: en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: provenant, POSTGRES_PASSWORD: provenant, POSTGRES_DB: provenant}
+        ports: ["5536:5432"]
+        options: --health-cmd "pg_isready -U provenant" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --extra dev --extra agent
+      - run: uv run --no-sync ruff check src scripts tests
+      - name: mypy (the Phase 5 modules)
+        run: >-
+          uv run --no-sync mypy --follow-imports=silent src/provenant/agent.py src/provenant/pgindex.py
+          src/provenant/tracing.py src/provenant/prompts src/provenant/rerank
+      - run: uv run --no-sync python scripts/download_dataset.py
+      - run: uv run --no-sync --with "$SPACY_MODEL" pytest -q
+      - name: Evaluation gate (replay of recorded local-model answers)
+        run: uv run --no-sync python scripts/eval_gate.py
+      - name: The gate must fail on an injected retrieval bug
+        run: |
+          if uv run --no-sync python scripts/eval_gate.py --negative-control; then
+            echo "::error::the gate passed a broken retriever"; exit 1
+          fi
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/azure fmt -check
+      - run: terraform -chdir=infra/azure init -backend=false -input=false
+      - run: terraform -chdir=infra/azure validate
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t provenant-rerank .
+      - name: The image starts and reranks
+        run: |
+          docker run -d --name pv-ci -p 127.0.0.1:8340:8340 provenant-rerank
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8340/health && break; sleep 2; done
+          curl -sf http://127.0.0.1:8340/rerank -H 'content-type: application/json' \
+            -d '{"query":"who bought Globex","passages":["It rained.","Acme bought Globex."],"top_k":1}' | tee out.json
+          grep -q '"index":1' out.json || { docker logs pv-ci; exit 1; }
