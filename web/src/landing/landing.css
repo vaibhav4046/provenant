@@ -132,6 +132,7 @@
 }
 .lp-arch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.4rem; padding: 1rem 1.3rem; border-bottom: 1px solid var(--line-soft); }
 .lp-arch-svg-wrap { overflow-x: auto; padding: 1rem 1.1rem 1.2rem; background: #070a10; }
+.lp-live:focus-visible, .lp-arch-svg-wrap:focus-visible { outline: 2px solid #7cb2ff; outline-offset: 2px; }
 .lp-arch-svg { display: block; width: 100%; min-width: 820px; height: auto; }
 .lp-arch-subhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 2rem; margin: 2.6rem 0 1.2rem; }
 .lp-arch-subhead h3 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 650; letter-spacing: -0.03em; }

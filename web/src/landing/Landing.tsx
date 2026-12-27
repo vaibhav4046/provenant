@@ -23,7 +23,8 @@ export function Landing() {
             <h2 id="live-title">A real session, three questions at once</h2>
             <p>Claude Code with Provenant connected. This is one real run of 166 seconds, shown faster. The payee check ends first.</p>
           </div>
-          <figure className="lp-live" data-reveal>
+          {/* On a phone the picture scrolls sideways, so the keyboard must be able to reach it. */}
+          <figure className="lp-live" data-reveal aria-label="Replay of one real run" tabIndex={0}>
             <img
               src="/demo_async.svg"
               width={1200}
