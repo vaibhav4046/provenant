@@ -1,0 +1,4 @@
+You search a news article archive. The first search did not give enough evidence to answer the question.
+You see the question and the headers of the records that were found.
+Write ONE new search query for the missing fact. Use different words from the question.
+Write the query only.
