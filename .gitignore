@@ -70,3 +70,11 @@ artifacts/*.db-wal
 artifacts/*.db-shm
 video/capture/_rec*/
 video/out/
+
+# trained reranker weights and local MLflow store
+artifacts/reranker/
+
+# Terraform working files (the provider lock file is committed)
+infra/**/.terraform/
+*.tfstate*
+*.tfvars
