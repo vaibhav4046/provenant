@@ -43,7 +43,7 @@ def keep_local_off_the_proxy() -> None:
 
 
 def keep_traces_local() -> None:
-    """LangGraph uploads its state, note text included, when tracing is on. Set before the agent and `.env` are loaded."""
+    """LangGraph uploads its state, note text included, when tracing is on. Call before the agent and `.env` load."""
     for name in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2"):
         os.environ[name] = "false"
 
