@@ -68,6 +68,30 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 **5-year-old.** If you can jump one stone without falling most of the time, ten stones in a row is still hard.
 
+## 12. Keyword, vector and hybrid search (`scripts/retrieval_eval.py`)
+
+**Engineer.** BM25 matches words. Vector search matches meaning. Rank fusion joins the two lists without comparing their scores. On this data BM25 beats a small embedding model clearly, because the questions repeat names from the articles. So "use vectors" is a hypothesis to test, not a rule.
+
+**5-year-old.** To find your red sock, "look for red" can work better than "look for something sock-like".
+
+## 13. Structured output (`scripts/schema_eval.py`)
+
+**Engineer.** A program cannot use free text. We ask for JSON, and we check it with a Pydantic model in strict mode. A schema given to the server limits the tokens that the model can write. That fixes the shape, not the truth.
+
+**5-year-old.** A shape-sorter box makes sure a square goes in the square hole. It does not know if it is the right toy.
+
+## 14. Data tests (`data_pipeline/`)
+
+**Engineer.** dbt builds tables from SQL and then runs tests: unique keys, no missing values, every evidence link points to an article. A warning is for a known fact of the raw data; an error stops the build.
+
+**5-year-old.** Before you cook, you check that no egg is missing and none is cracked.
+
+## 15. Compose and Kubernetes (`docker-compose.yml`, `deploy/k8s/`)
+
+**Engineer.** Compose starts the API and its database on one machine. Kubernetes keeps the wanted number of containers alive and uses probes to know when one is ready or stuck. CI applies the manifests to a throwaway cluster. That tests them; it is not production.
+
+**5-year-old.** Compose is setting one table. Kubernetes is a waiter who sets a new plate when one falls.
+
 ## Five interview questions
 
 1. **Why did you write the agent loop twice?**

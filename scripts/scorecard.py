@@ -18,6 +18,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 RUN = "cloud-qwen2.5-1.5b"
 OUT = ROOT / "results" / "SCORECARD.md"
+README = ROOT / "README.md"
+START, END = "<!-- SCORE:START -->", "<!-- SCORE:END -->"
 
 
 def read(path: str) -> Any:
@@ -122,9 +124,61 @@ def build() -> str:
     for metric, d in rr["finetuned_minus"]["bm25"].items():
         sure = "a real difference" if d["ci_low"] > 0 or d["ci_high"] < 0 else "could be chance"
         lines.append(f"- Fine-tuned minus BM25, {metric}: {d['delta']:+.3f} ({sure}).")
+    ret = read("results/retrieval/report.json")
+    fail = read(f"results/agent/{RUN}/failures.json")["systems"]
+    sch = read(f"results/agent/{RUN}/schema.json")["summary"]
+    pipe = read("results/pipeline/report.json")["numbers"]
     lines += [
         "",
-        "## 5. Database and cost",
+        f"## 5. Retrieval without a model (N = {ret['questions']}, held out)",
+        "",
+        "Command: `python scripts/retrieval_eval.py`.",
+        "",
+        "| Search | Right evidence in top 4 | Share of all evidence in top 10 | p95 ms | USD per 1,000 |",
+        "|---|---|---|---|---|",
+    ]
+    for key, label in (
+        ("bm25", "Keywords (BM25), the dumb baseline"),
+        ("dense", "Vectors"),
+        ("hybrid", "Hybrid"),
+        ("hybrid_rerank", "Hybrid plus fine-tuned reranker"),
+    ):
+        r = ret["systems"][key]
+        lines.append(
+            f"| {label} | {pct(r['hits@4'])} | {pct(r['recall@10'])} | {r['p95_ms']} | {r['vm_usd_per_1000_queries']} |"
+        )
+    lines += ["", "## 6. Why answers were wrong", "", "Command: `python scripts/failure_analysis.py`.", ""]
+    lines += ["| Class | Current pipeline | pgvector, no agent | Agent |", "|---|---|---|---|"]
+    for key, label in (
+        ("correct", "Correct"),
+        ("retrieval_miss", "Needed article not retrieved"),
+        ("misread", "Wrong with all articles retrieved"),
+        ("gave_up", "Gave up with all articles retrieved"),
+        ("made_up", "Answered a question that has no answer"),
+    ):
+        lines.append(f"| {label} | " + " | ".join(str(s["counts"][key]) for s in fail.values()) + " |")
+    n_sch = sch["questions"]
+    lines += [
+        "",
+        f"## 7. JSON output a program can use (N = {n_sch})",
+        "",
+        "Command: `python scripts/schema_eval.py`.",
+        "",
+        "| Score | Asked in words | Forced by the schema |",
+        "|---|---|---|",
+        f"| Valid JSON with the right fields | {sch['asked']['valid_schema']}/{n_sch} | "
+        f"{sch['forced']['valid_schema']}/{n_sch} |",
+        f"| Correct answer | {sch['asked']['correct']}/{n_sch} | {sch['forced']['correct']}/{n_sch} |",
+        "",
+        "## 8. Data pipeline",
+        "",
+        f"Command: `bash data_pipeline/run.sh`. {pipe['data_tests_passed']} of {pipe['data_tests']} data tests pass, "
+        f"{pipe['data_tests_warned']} warns. {pipe['questions_needing_two_or_more_publishers']} of "
+        f"{pipe['answerable_questions']} answerable questions need two or more publishers.",
+    ]
+    lines += [
+        "",
+        "## 9. Database and cost",
         "",
         f"- HNSW index recall at 20 against exact search: {pct(pg['hnsw_recall_at_20'])} "
         f"({pg['queries']} queries, {pg['chunks']} chunks).",
@@ -133,16 +187,54 @@ def build() -> str:
     return "\n".join(lines) + "\n"
 
 
+def readme_block() -> str:
+    """The headline numbers that README.md shows. Written by this script, so that none is typed by hand."""
+    cmp = read(f"results/agent/{RUN}/comparison.json")
+    con = read(f"results/agent/{RUN}/consistency.json")["summary"]
+    notes = read(f"results/notes/{RUN}/scores.json")["systems"]
+    ret = read("results/retrieval/report.json")["systems"]
+    s = cmp["systems"]
+    best_fixed = max(cmp["fixed_answer_baselines"].items(), key=lambda kv: kv[1])
+    n = cmp["questions"]
+    return "\n".join([
+        START,
+        "| What was measured | Result | Command |",
+        "|---|---|---|",
+        f"| Correct, {n} questions: current pipeline / no agent / agent | {pct(s['provenant_hydradb']['official'])} / "
+        f"{pct(s['pgvector_rag']['official'])} / {pct(s['langgraph_agent']['official'])} "
+        "| `bash scripts/agent_eval.sh` |",
+        f"| Dumb baseline: answer '{best_fixed[0]}' every time | {pct(best_fixed[1])} | the same command |",
+        f"| Right evidence in top 4: keywords / vectors / hybrid + reranker | {pct(ret['bm25']['hits@4'])} / "
+        f"{pct(ret['dense']['hits@4'])} / {pct(ret['hybrid_rerank']['hits@4'])} "
+        "| `python scripts/retrieval_eval.py` |",
+        f"| Same answer after the records change order | {con['same_answer_reversed_order']}/{con['questions']} "
+        "| `python scripts/consistency.py` |",
+        f"| Simulated notes, correct: one search / agent | {notes['plain']['correct']}/{notes['plain']['questions']} / "
+        f"{notes['agent']['correct']}/{notes['agent']['questions']} | `python scripts/notes_eval.py` |",
+        "",
+        f"Model: {cmp['run']['model']}. Machine: {cmp['run']['machine']}. All scores: `results/SCORECARD.md`.",
+        END,
+    ])  # fmt: skip
+
+
+def with_block(text: str, block: str) -> str:
+    head, rest = text.split(START, 1)
+    return head + block + rest.split(END, 1)[1]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     text = build()
+    readme = README.read_text(encoding="utf-8")
+    updated = with_block(readme, readme_block())
     if args.check:
-        ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
-        print("CHECK PASS" if ok else "CHECK FAIL: run python scripts/scorecard.py and commit the page")
+        ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text and readme == updated
+        print("CHECK PASS" if ok else "CHECK FAIL: run python scripts/scorecard.py and commit the pages")
         return 0 if ok else 1
     OUT.write_text(text, encoding="utf-8")
+    README.write_text(updated, encoding="utf-8")
     print(text)
     return 0
 

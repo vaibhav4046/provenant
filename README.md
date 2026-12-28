@@ -4,6 +4,8 @@
 
 Written in ASD-STE100 Simplified Technical English. Each number in this file has a source file. `scripts/fill_verify.py` fills each benchmark number from `results/metrics.json`.
 
+**New:** the [engineering track](#engineering-track-agent-evaluation-serving) (agent, evaluation gate, reranker, API, data pipeline, notes) with its own scorecard.
+
 ## Results at a glance
 
 - **Beats vector RAG on the same text:** `57.6%` vs `50.6%` on `500` questions (`+7.0` points, 95% CI `+2.6` to `+11.4`).
@@ -30,6 +32,76 @@ The other two answers wait as tickets. A person must sign each one.
 - [Launch reel, 38 s](docs/media/provenant_launch.mp4) ([vertical cut](docs/media/provenant_launch_9x16.mp4)): the numbers in 38 seconds.
 - [Demo film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4): the full walk-through with the real Claude Code session.
 - Live site: <https://provenant-theta.vercel.app>.
+
+## Engineering track: agent, evaluation, serving
+
+**Problem.** A system that answers from documents can be wrong in ways that nobody sees: the search misses a page, the model invents an answer, or a change makes it worse. This part measures each of these, with a simple baseline next to it, and stops a worse change in CI.
+
+```mermaid
+flowchart LR
+    D[609 public news articles] --> Q[dbt and DuckDB data tests]
+    D --> G[(HydraDB graph)]
+    D --> P[(PostgreSQL + pgvector)]
+    N[your notes] --> M[in-memory index]
+    G --> CP[current pipeline]
+    P --> C[control: one search]
+    P --> A[LangGraph agent]
+    M --> A
+    CP --> L[local model]
+    C --> L
+    A --> L
+    L --> S[one scorer and citation check]
+    S --> R[scorecard]
+    S --> E{CI gate: worse than baseline?}
+    P --> API[FastAPI: rerank and search]
+    API --> K[Compose, Kubernetes, Azure code]
+```
+
+**Run it from a clean clone** (needs `uv`, Docker and Bash; no model, no GPU, no API key):
+
+```bash
+bash scripts/phase5_demo.sh
+```
+
+It runs the new tests, replays the recorded model answers through the real retrieval, breaks the retriever on purpose to show that the gate fails, and recomputes every committed score.
+
+**Results.** Small model on a CPU. Read the numbers as a comparison of methods.
+
+<!-- SCORE:START -->
+<!-- SCORE:END -->
+
+**Other commands**
+
+| Job | Command |
+|---|---|
+| Ask a list of questions about your own notes, with sources | `python scripts/brief.py --notes ~/notes --questions q.txt` |
+| Redo the whole model comparison (hours on a CPU) | `bash scripts/agent_eval.sh` |
+| Train and measure the reranker | `python scripts/train_reranker.py` |
+| Build and test the data warehouse | `bash data_pipeline/run.sh` |
+| Start the API with its database | `docker compose up -d --build api` |
+| Price the Azure design | `python infra/azure/cost.py` |
+
+**Limits**
+
+- The model is Qwen2.5 1.5B on 4 CPU cores. A larger model gives other numbers. No number here is a promise about another model.
+- The comparison uses 100 questions. A difference of a few points can be chance; the scorecard gives the intervals.
+- The agent and the current pipeline use different retrieval. The control (same retrieval as the agent, no agent) is the fair test of the agent.
+- A citation that points to a record does not prove that the answer is right.
+- The notes test uses simulated notes and questions that the code author wrote. It is an acceptance test, not a benchmark.
+- The CI gate replays recorded answers. It finds changes in retrieval, prompts, parsing and scoring. It does not find a change in model quality.
+- The Azure code is validated, never applied. The API has no authentication, so it is internal by default.
+- Latency and cost are from one machine, one request at a time. The cost per 1,000 is computed from a VM price, not billed.
+- HydraDB is pinned to 0.5.0: the 0.6.0 image loaded this corpus many times slower on this machine.
+
+**Decisions**
+
+| Decision | Reason | Not chosen |
+|---|---|---|
+| pgvector | One database for text and vectors, exact search for a small corpus | A second vector database (Qdrant): more to run, no gain at 3,365 chunks |
+| LangGraph only, no LangChain chains | The model client already does the calls, cache and token count | LangChain wrappers |
+| Deterministic scores | The same answer always gets the same score, and it costs nothing | A model as judge (Ragas, DeepEval): a 1.5B judge is not reliable |
+| OpenTelemetry to a local file | No account, no data leaves the machine | A hosted trace service (needs a login) |
+| Pinned prompt files | A change to a prompt is visible and fails the gate until it is recorded again | Prompts inside the code |
 
 ## What it is
 
