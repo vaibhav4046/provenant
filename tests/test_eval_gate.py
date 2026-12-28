@@ -11,7 +11,15 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from eval_gate import CHECKED, Cassette, Vectors, case_diff, regressions, summary_markdown  # noqa: E402
+from eval_gate import (  # noqa: E402
+    CHECKED,
+    Cassette,
+    Vectors,
+    case_diff,
+    regressions,
+    setting_changes,
+    summary_markdown,
+)
 
 from provenant.baselines.index import Chunk  # noqa: E402
 
@@ -36,6 +44,14 @@ def test_the_case_diff_names_each_case_that_changed() -> None:
     assert diff == ["s q1: pass -> fail", "s q2: fail -> pass"]
     page = summary_markdown({"s": dict.fromkeys(CHECKED, 0.5)}, diff, ["s: hits@4 lower"])
     assert "FAIL" in page and "- s q1: pass -> fail" in page and "REGRESSION s: hits@4 lower" in page
+
+
+def test_a_changed_generation_setting_is_a_failure() -> None:
+    recorded = {"temperature": 0.0, "max_tokens": 256, "model": "m"}
+    assert setting_changes({"temperature": 0.0, "max_tokens": 256}, recorded) == []
+    assert setting_changes({"temperature": 0.0, "max_tokens": 64}, recorded) == [
+        "generation setting max_tokens changed: 256 -> 64 (record again)"
+    ]
 
 
 async def test_replay_counts_a_prompt_or_text_that_was_not_recorded() -> None:

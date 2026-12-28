@@ -120,6 +120,15 @@ class BrokenIndex:
         return self.inner.search(qvec, k + 3)[3:]
 
 
+def setting_changes(current: dict[str, Any], recorded: dict[str, Any]) -> list[str]:
+    """The replay key is the prompt, so it cannot see these. A recording is only valid with the same settings."""
+    return [
+        f"generation setting {name} changed: {recorded.get(name)} -> {value} (record again)"
+        for name, value in current.items()
+        if recorded.get(name) != value
+    ]
+
+
 def case_diff(cases: dict[str, dict[str, bool]], baseline: dict[str, dict[str, bool]]) -> list[str]:
     """One line for each golden case that changed between pass and fail."""
     words = {True: "pass", False: "fail"}
@@ -237,6 +246,9 @@ async def main() -> int:
     print(f"golden cases that changed: {len(diff)}")
     for line in diff:
         print(f"  {line}")
+    settings = get_settings()
+    now = {"temperature": settings.gen_temperature, "max_tokens": settings.gen_max_tokens}
+    failed += setting_changes(now, baseline["meta"]["contract"])
     if tape.misses:
         failed.append(f"{tape.misses} prompts have no recorded answer (prompt or retrieval changed)")
     if vectors.misses:
