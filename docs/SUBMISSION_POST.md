@@ -16,7 +16,7 @@ Industry: finance and risk intelligence (news and intel). Built on HydraDB + Sel
 
 Provenant minus vector RAG: +7.0 points (95% CI +2.6 to +11.4). Against reranked RAG it is level.
 
-**What a vector index cannot do.** 60 analyst questions, blind judge: Provenant stopped for a person 8 to 9 times in 10 when it had to; plain Sonnet, Opus and Fable stopped 1 to 2 times in 10. 60 of 60 citations machine-checked, against 0.
+**What a vector index cannot do.** 60 analyst questions: an AI judge graded Provenant's halting 8 to 9 in 10, and plain Sonnet, Opus and Fable 1 to 2 in 10. The tool's own HALT order fired on only 1 to 2 of those 10, and on 37 to 38 of the 50 others. 60 of 60 citations machine-checked, against 0.
 
 **Rerun it.** `make data && make ingest && make eval-host` (saved extractions and saved answers are in the repo, so the rerun needs no API key).
 

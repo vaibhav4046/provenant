@@ -33,7 +33,7 @@ Say: "This drops the three best search hits." Point at the `REGRESSION` lines, `
 cat results/agent/cloud-qwen2.5-1.5b/comparison.md
 ```
 
-Say which system wins and where the agent is worse. Say the number of questions and the model. A 1.5B model on a CPU is small.
+Say that the ranking is not settled, and say where the agent is worse. Say the number of questions and the model. A 1.5B model on a CPU is small.
 
 ## 4. The reranker (1:30 to 2:00)
 

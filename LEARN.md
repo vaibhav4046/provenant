@@ -98,6 +98,12 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 **5-year-old.** If saying one right word wins the sticker, a long answer wins too often.
 
+## 17. Data leakage: the model saw the answers
+
+**Engineer.** An early run here gave the answering model a file that also held the gold answers. Its scores looked better: 38 of 60 instead of 29. The fix is a blind input file, a new run, and the old results marked and kept. Copies of the old numbers then lived on in a page and a website for weeks. So a script in CI now checks each quote against the blind files.
+
+**5-year-old.** If the answer is written on your hand, a high mark does not show that you learned.
+
 ## Five interview questions
 
 1. **Why did you write the agent loop twice?**

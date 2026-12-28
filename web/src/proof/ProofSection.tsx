@@ -25,7 +25,7 @@ function facts(m: Models): Fact[] {
   const plainHalt = best(plain.filter((r) => r.halted), (r) => r.halted!.value);
   if (ours.halted && plainHalt?.halted) {
     const of = ours.halted.of ?? plainHalt.halted.of;
-    out.push({ key: "halt", big: ours.halted.value, of, line: "risky answers held for a person", sub: vs(plainHalt, "held", `${plainHalt.halted.value}${of ? ` of ${of}` : ""}`) });
+    out.push({ key: "halt", big: ours.halted.value, of, line: "risky answers graded as held, by an AI judge", sub: vs(plainHalt, "held", `${plainHalt.halted.value}${of ? ` of ${of}` : ""}`) });
   }
   const plainCite = best(plain.filter((r) => r.citations !== undefined), (r) => r.citations!);
   if (ours.citations !== undefined && plainCite) {
@@ -83,7 +83,7 @@ function Charts({ data }: { data: ProofPayload }) {
         <Card title="Same questions, different models" lead="A small model with Provenant, against larger models working alone.">
           {hasModels ? <ModelsChart models={models} /> : <Measuring what="The model comparison is still running." />}
         </Card>
-        <Card title="Halting and checked citations" lead="Risky questions must stop for a person. Every citation must resolve to a real record.">
+        <Card title="Halting and checked citations" lead="An AI judge graded the halting. The tool's own HALT order fired on 2 of the 10 risky requests and on 38 of 50 others.">
           {hasModels ? <HaltChart models={models} /> : <Measuring what="The model comparison is still running." />}
         </Card>
       </div>

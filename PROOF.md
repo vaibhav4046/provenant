@@ -54,11 +54,27 @@ the repository, so no laptop model number is reported here.
 | The same review found: "correct" was shown only with a lenient rule | Lenient and strict scores are both shown |
 | The same review found: the gate did not check temperature or token limit | It fails when they differ from the recording |
 
+## Second review, by an AI agent with no earlier context
+
+It worked through `docs/REVIEW_CHECKLIST.md` from a fresh clone. It is not a human review. It found these, and they are fixed:
+
+| Found | Fix |
+|---|---|
+| The use-case page and website cards showed numbers and quotes from a run that could see the gold answers | Rewritten from the blind runs. `python scripts/check_product_claims.py` runs in CI. |
+| "Stops for a person in 8 to 9 of 10" was an AI judge's grade. The HALT order fired on 2 and 1 of 10, and on 38 and 37 of 50 others. | The README, posts and website labels say both |
+| The README left out that plain Opus and Fable beat Provenant on 18 analyst tasks | Stated |
+| With a proxy set, note text could go to the proxy | Local addresses bypass the proxy. A test with a fake proxy covers it. |
+| A broken embedding model passed the gate, because the gate replays stored vectors | CI now runs the real embedding model on a sample |
+| Failure classes counted a retrieved article as enough, also when the needed sentence was missing | The class now tests the sentence |
+| The notes test is too small to test retrieval | Stated in the scorecard and README |
+
+Still open: the four older videos in `docs/media/` show the judge's halt grade as halts. The README says so.
+
 ## Not done
 
 - No cloud deployment and no live link. The rules of this work do not allow it.
 - No hosted trace or evaluation service (it needs a login). No model as judge.
 - No larger model and no GPU. No claim about quality with another model.
 - No screen recording of the new parts. `DEMO.md` is the script for one.
-- The work has no human reviewer. A second AI agent read the diff once. It did not run the models or the gate.
+- The work has no human reviewer. Two AI agents reviewed it. Neither ran the language models.
 - The evaluation gate does not cover the current graph pipeline, the keyword search or the reranker.
