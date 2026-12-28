@@ -88,6 +88,23 @@ def test_set_pack_enabled_persists_and_protects_core(tmp_path: Path) -> None:
         set_pack_enabled("nonexistent_pack", True, tenant="default", path=cfg)
 
 
+def test_set_pack_enabled_writes_lf_line_endings_on_every_platform(tmp_path: Path) -> None:
+    cfg = tmp_path / "packs.json"
+    set_pack_enabled("uk_smcr", True, path=cfg)
+    assert b"\r" not in cfg.read_bytes()
+
+
+def test_redirected_pack_config_file_is_the_one_written_and_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = governance.PACK_CONFIG_FILE.read_bytes()
+    monkeypatch.setattr(governance, "PACK_CONFIG_FILE", tmp_path / "packs.json")
+    set_pack_enabled("cyber_security", False)
+    assert governance.PACK_CONFIG_FILE.exists()
+    assert "cyber_security" not in pack_settings()["packs"]
+    assert (governance.ROOT / "policies" / "packs.json").read_bytes() == real
+
+
 def test_simulate_policies_returns_hits() -> None:
     res = simulate_policies(
         evidence_text="CloudHost hit by ransomware outage and filed Form 8-K Item 1.05.",

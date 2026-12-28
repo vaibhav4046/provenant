@@ -1,1 +1,2 @@
 *.sh text eol=lf
+policies/packs.json text eol=lf
