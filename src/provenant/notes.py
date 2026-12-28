@@ -165,4 +165,7 @@ def report(questions: list[str], answers: list[SystemAnswer]) -> str:
         if files := cited_files(a):
             lines.append("Sources: " + ", ".join(f"`{f}`" for f in files) + ".")
             lines += ["", "> " + " ".join(evidence.split())]
+        elif not a.abstained:  # no citation: name what was searched, and do not call it a source
+            read = list(dict.fromkeys(it.source for it in a.context if it.source))
+            lines.append("Not a source. The search read: " + ", ".join(f"`{f}`" for f in read) + ".")
     return "\n".join(lines) + "\n"

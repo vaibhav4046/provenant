@@ -35,6 +35,12 @@ def is_local(url: str) -> bool:
     return urlsplit(url).hostname in {"127.0.0.1", "localhost", "::1"}
 
 
+def leaves_machine(lane_bases: list[str], embedding_model: str) -> bool:
+    """True when note text could reach another machine. LLM_LANES replaces LLM_API_BASE, so every lane counts.
+    A lane with no base uses the provider's public address."""
+    return not all(is_local(base) for base in lane_bases) or not embedding_model.startswith("local:")
+
+
 async def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--notes", type=Path, required=True)
@@ -57,10 +63,10 @@ async def main(argv: list[str] | None = None) -> int:
 
     seed_everything()
     s = get_settings()
-    remote = not is_local(s.llm_api_base) or not s.embedding_model.startswith("local:")
-    if remote and not args.allow_remote:
+    client = LLMClient(s)  # makes no network call; it reads the lanes that the requests will use
+    if leaves_machine([lane.base for lane in client.lanes], s.embedding_model) and not args.allow_remote:
         print(
-            "Stopped: LLM_API_BASE or EMBEDDING_MODEL would send your notes off this machine. "
+            "Stopped: LLM_API_BASE, LLM_LANES or EMBEDDING_MODEL would send your notes off this machine. "
             "Use --allow-remote if that is what you want.",
             file=sys.stderr,
         )
@@ -70,10 +76,10 @@ async def main(argv: list[str] | None = None) -> int:
     embedder = Embedder(s)
     chunks = load_notes(args.notes)
     index = await MemoryIndex.build(chunks, embedder)
-    generator = Generator(LLMClient(s))
+    generator = Generator(client)
     system = (VectorRAG if args.plain else AgentSystem)(index, embedder, generator)  # type: ignore[arg-type]
     config = system.config() if isinstance(system, AgentSystem) else {"k": system.k}
-    print(f"{len(chunks)} note chunks, {len(questions)} questions, model server {s.llm_api_base}")
+    print(f"{len(chunks)} note chunks, {len(questions)} questions, model server {client.lanes[0].base}")
     answers = await answer_all(
         system,
         questions,

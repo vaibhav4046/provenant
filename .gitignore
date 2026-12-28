@@ -81,5 +81,7 @@ infra/**/.terraform/
 *.tfstate*
 *.tfvars
 
-# model files and MLflow store; new local evaluation runs
+# reports over private notes; model files and MLflow store; new local evaluation runs
+brief.md
+*.state.jsonl
 results/agent/my-run/

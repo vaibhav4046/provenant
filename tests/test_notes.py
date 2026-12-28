@@ -2,16 +2,22 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
 
-from provenant.agent import AgentSystem
-from provenant.generator import Generator
-from provenant.llm import LLMClient
-from provenant.notes import MemoryIndex, answer_all, cited_files, load_notes, report, state_key, status
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from brief import leaves_machine  # noqa: E402
+
+from provenant.agent import AgentSystem  # noqa: E402
+from provenant.generator import Generator  # noqa: E402
+from provenant.lanes import parse_lanes  # noqa: E402
+from provenant.llm import LLMClient  # noqa: E402
+from provenant.notes import MemoryIndex, answer_all, cited_files, load_notes, report, state_key, status  # noqa: E402
 
 
 class WordEmbedder:
@@ -100,5 +106,19 @@ async def test_the_report_names_the_source_and_flags_a_citation_to_nothing(
     assert status(ok[0]) == "cited" and cited_files(ok[0]) == ["car.txt"]
     assert "`car.txt`" in report(["When does the car insurance renew?"], ok)
 
+    uncited = ok[0].model_copy(update={"citations": {"cited": [], "unknown": []}})
+    page = report(["When does the car insurance renew?"], [uncited])
+    assert "Status: CHECK: no citation." in page and "Not a source. The search read:" in page
+
     bad = ok[0].model_copy(update={"citations": {"cited": [9], "unknown": [9]}})
     assert status(bad) == "CHECK: a citation points to no record"
+
+
+def test_notes_stay_on_this_machine_unless_every_model_address_is_local() -> None:
+    local = "http://127.0.0.1:8080/v1"
+    bases = [lane.base for lane in parse_lanes("", "openai/m", default_base=local)]
+    assert not leaves_machine(bases, "local:x")
+    # LLM_LANES replaces LLM_API_BASE: a hosted lane, with or without a base, must stop the run.
+    for spec in ("g=groq/openai/gpt-oss-120b", f"a=openai/m,base={local};b=openai/m,base=https://api.example.com/v1"):
+        assert leaves_machine([lane.base for lane in parse_lanes(spec, "openai/m", default_base=local)], "local:x")
+    assert leaves_machine([local], "openai/text-embedding-3-small")
