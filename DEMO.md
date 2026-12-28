@@ -8,7 +8,7 @@ You need `uv`, Docker and a Bash shell (Git Bash on Windows). No LLM, no GPU and
 bash scripts/phase5_demo.sh
 ```
 
-This starts PostgreSQL with pgvector, installs the locked packages, gets the public dataset, runs the new tests, runs the evaluation gate and runs the negative control.
+This starts PostgreSQL with pgvector and installs the locked packages. It gets the public dataset. It runs the new tests, the evaluation gate, the negative control and the score checks.
 
 ## 1. The gate passes (0:00 to 0:30)
 
@@ -42,7 +42,7 @@ cat results/rerank/report.json
 uv run --no-sync python -m pytest -q tests/test_reranker.py
 ```
 
-Say: "Fine-tuned against BM25 and against the public model, on questions that training did not see." Then say the honest limit: the articles are shared, so read the unseen-evidence row.
+Say: "This compares the fine-tuned model with BM25 and the public model. Training did not see these questions." Then say the honest limit: the articles are shared, so read the unseen-evidence row.
 
 ## 5. Your own notes (2:00 to 3:00)
 

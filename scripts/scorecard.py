@@ -168,7 +168,8 @@ def build() -> str:
         "|---|---|---|",
         f"| Valid JSON with the right fields | {sch['asked']['valid_schema']}/{n_sch} | "
         f"{sch['forced']['valid_schema']}/{n_sch} |",
-        f"| Correct, and readable by a program | {sch['asked']['correct']}/{n_sch} | {sch['forced']['correct']}/{n_sch} |",
+        "| Correct, and readable by a program | "
+        f"{sch['asked']['correct']}/{n_sch} | {sch['forced']['correct']}/{n_sch} |",
         "",
         "## 8. Data pipeline",
         "",

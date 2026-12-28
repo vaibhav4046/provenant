@@ -35,7 +35,7 @@ The other two answers wait as tickets. A person must sign each one.
 
 ## Engineering track: agent, evaluation, serving
 
-**Problem.** A system that answers from documents can be wrong in ways that nobody sees: the search misses a page, the model invents an answer, or a change makes it worse. This part measures each of these, with a simple baseline next to it, and stops a worse change in CI.
+**Problem.** A system that answers from documents can be wrong in ways that nobody sees. The search misses a page. The model invents an answer. A change makes it worse. This part measures each of these next to a simple baseline, and CI stops a worse change.
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
 bash scripts/phase5_demo.sh
 ```
 
-It runs the new tests, replays the recorded model answers through the real retrieval, breaks the retriever on purpose to show that the gate fails, and recomputes every committed score.
+It runs the new tests and replays the recorded model answers through the real retrieval. It breaks the retriever on purpose to show that the gate fails. Then it recomputes the committed scores.
 
 **Results.** Small model on a CPU. Read the numbers as a comparison of methods.
 
@@ -100,7 +100,7 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 - The CI gate replays recorded answers. It finds changes in retrieval, prompts, parsing and scoring. It does not find a change in model quality.
 - The Azure code is validated, never applied. The API has no authentication, so it is internal by default.
 - Latency and cost are from one machine, one request at a time. The cost per 1,000 is computed from a VM price, not billed.
-- HydraDB is pinned to 0.5.0: the 0.6.0 image loaded this corpus many times slower on this machine.
+- HydraDB is pinned to 0.5.0. The 0.6.0 image loaded this corpus much slower on this machine.
 
 **Decisions**
 

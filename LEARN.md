@@ -64,7 +64,7 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 ## 11. Why long tasks fail
 
-**Engineer.** If each step is right with probability p and the steps are independent, k steps are all right with probability p to the power k. At p = 0.9, ten steps give about 0.35. This is arithmetic, not a measurement of this system. So a long task needs a check after each step, saved progress and a person for the doubtful parts.
+**Engineer.** Let each step be right with probability p, and let the steps be independent. Then k steps are all right with probability p to the power k. At p = 0.9, ten steps give about 0.35. This is arithmetic, not a measurement of this system. So a long task needs a check after each step, saved progress and a person for the doubtful parts.
 
 **5-year-old.** If you can jump one stone without falling most of the time, ten stones in a row is still hard.
 
