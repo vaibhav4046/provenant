@@ -20,6 +20,7 @@ RUN = "cloud-qwen2.5-1.5b"
 OUT = ROOT / "results" / "SCORECARD.md"
 README = ROOT / "README.md"
 START, END = "<!-- SCORE:START -->", "<!-- SCORE:END -->"
+MODELS = ROOT / "results" / "agent" / "model_compare.json"  # made by scripts/model_compare.py
 
 
 def read(path: str) -> Any:
@@ -211,7 +212,44 @@ def build() -> str:
         f"({pg['queries']} queries, {pg['chunks']} chunks).",
         f"- Azure estimate: {total.group(1)} USD a month (read {read_on.group(1)}). Not deployed.",
     ]
+    lines += larger_model()
     return "\n".join(lines) + "\n"
+
+
+def larger_model() -> list[str]:
+    """The block for the second model. Empty until that run is complete and committed."""
+    if not MODELS.exists():
+        return []
+    m = json.loads(MODELS.read_text(encoding="utf-8"))
+    n = m["questions"]
+    lines = [
+        "",
+        f"## 10. A larger model on {n} of the same questions",
+        "",
+        f"Commands: `MODEL_SIZE=7b SAMPLE={n} bash scripts/agent_eval.sh`, then `python scripts/model_compare.py`.",
+        f"Small: {m['small_model']}. Large: {m['large_model']}.",
+        "Other work ran on the machine during parts of the large run, so read its seconds as too high.",
+        "",
+        "| System | Lenient: small / large | Strict: small / large | Median seconds: small / large |",
+        "|---|---|---|---|",
+    ]
+    labels = {"provenant_hydradb": "Current pipeline", "pgvector_rag": "pgvector, no agent", "langgraph_agent": "Agent"}
+    for key, label in labels.items():
+        s = m["systems"][key]
+        lines.append(
+            f"| {label} | {pct(s['small']['official'])} / {pct(s['large']['official'])} | "
+            f"{pct(s['small']['em'])} / {pct(s['large']['em'])} | "
+            f"{s['small']['latency_p50_s']} / {s['large']['latency_p50_s']} |"
+        )
+    lines.append("")
+    for key, label in labels.items():
+        d = m["systems"][key]["large_minus_small"]["em"]
+        sure = "a real difference" if d["ci_low"] > 0 or d["ci_high"] < 0 else "could be chance"
+        lines.append(
+            f"- {label}, large minus small, strict: {d['delta'] * 100:+.1f} points "
+            f"(95% CI {d['ci_low'] * 100:+.1f} to {d['ci_high'] * 100:+.1f}, {sure})."
+        )
+    return lines
 
 
 def readme_block() -> str:
