@@ -24,6 +24,8 @@ The scores are in [`results/SCORECARD.md`](results/SCORECARD.md), which `python 
 | Retrieval against a keyword baseline, p95 latency, cost | `results/retrieval/report.json` | `python scripts/retrieval_eval.py` |
 | Structured output with a schema check | `scripts/schema_eval.py`, `schema.json` in the run folder | `python scripts/schema_eval.py --check` |
 | A second, larger model on 40 of the same questions | `results/agent/cloud-qwen2.5-7b/`, `model_compare.json` | `python scripts/model_compare.py --check` |
+| Traces and scores in a self-hosted Langfuse (879 scores sent and read back) | `scripts/langfuse_up.sh`, `scripts/langfuse_export.py`, `docs/media/langfuse_traces.png` | `python scripts/langfuse_export.py` |
+| A demo video of the new parts | `docs/media/phase5_demo.mp4`, commands and output in `phase5_demo.json` | `node scripts/record_demo.mjs` |
 | Consistency of answers | `scripts/consistency.py`, `consistency.json` | `python scripts/consistency.py --check` |
 | Report over your own notes, resumable | `scripts/brief.py`, `tests/test_notes.py`, `results/notes/` | `python scripts/notes_eval.py --check` |
 
@@ -74,8 +76,8 @@ Still open: the older videos in `docs/media/` show the judge's halt grade as hal
 ## Not done
 
 - No cloud deployment and no live link. The rules of this work do not allow it.
-- No hosted trace or evaluation service (it needs a login). No model as judge.
+- No cloud trace or evaluation service (it needs a login). Langfuse runs on your own machine only. No model as judge.
 - No GPU. The 7B run has 40 questions and unclean timings. No claim about models that were not run.
-- No screen recording of the new parts. `DEMO.md` is the script for one.
+- The demo video is a replay of real command output with the waiting time cut. It has no voice.
 - The work has no human reviewer. Two AI agents reviewed it. Neither ran the language models.
 - The evaluation gate does not cover the current graph pipeline, the keyword search or the reranker.

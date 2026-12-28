@@ -104,6 +104,12 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 **5-year-old.** If the answer is written on your hand, a high mark does not show that you learned.
 
+## 18. Seeing inside: traces and scores
+
+**Engineer.** A trace is one record of one answer: input, output, tokens and time. A score is a mark on that trace. Langfuse shows both. Its version 4 only appends, so the export asks what is there first and sends only the rest.
+
+**5-year-old.** A scrapbook of every answer, with a sticker for right or wrong. Do not glue the same page twice.
+
 ## Five interview questions
 
 1. **Why did you write the agent loop twice?**

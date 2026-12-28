@@ -20,14 +20,17 @@ const steps = [
   [
     "4. Ask your own notes (simulated notes, local model)",
     "printf 'How much is the monthly rent?\\nWhat is the WiFi password?\\n' > .local/q.txt\n" +
-      "uv run --no-sync python scripts/brief.py --notes examples/notes_sim/notes --questions .local/q.txt " +
+      "ARTIFACTS_DIR=.local/demo-cache uv run --no-sync python scripts/brief.py --notes examples/notes_sim/notes " +
+      "--questions .local/q.txt " +
       "--out .local/brief.md | tail -1\ncat .local/brief.md",
   ],
   ["5. The data tests", "bash data_pipeline/run.sh --check | tail -2"],
 ];
 
 mkdirSync(join(root, ".local"), { recursive: true });
-rmSync(join(root, ".local", "brief.md.state.jsonl"), { force: true }); // ask the model again, on camera
+// No saved answers and an empty model cache, so the model really answers during the take.
+rmSync(join(root, ".local", "brief.md.state.jsonl"), { force: true });
+rmSync(join(root, ".local", "demo-cache"), { recursive: true, force: true });
 const takes = steps.map(([title, command]) => {
   const start = Date.now();
   const run = spawnSync("bash", ["-c", `set -o pipefail; ${command}`], { cwd: root, encoding: "utf-8" });

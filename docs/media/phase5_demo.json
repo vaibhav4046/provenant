@@ -1,0 +1,32 @@
+[
+  {
+    "title": "1. The quality gate passes",
+    "command": "uv run --no-sync python scripts/eval_gate.py | tail -3",
+    "seconds": 4.1,
+    "output": "}\ngolden cases that changed: 0\nGATE PASS"
+  },
+  {
+    "title": "2. Break the search on purpose: the gate must fail",
+    "command": "bash scripts/gate_negative.sh | tail -7",
+    "seconds": 4.2,
+    "output": "REGRESSION langgraph_agent: hits@4 0.6667 -> 0.2667\nREGRESSION langgraph_agent: hits@10 0.7667 -> 0.3333\nREGRESSION langgraph_agent: citation_integrity 0.2778 -> 0.0000\nREGRESSION 159 prompts have no recorded answer (prompt or retrieval changed)\nREGRESSION 39 texts have no recorded vector (corpus or query changed)\nGATE FAIL\nOK: the gate rejected the broken retriever"
+  },
+  {
+    "title": "3. The honest scores",
+    "command": "sed -n '/^| Score | Current/,/^- Agent minus pgvector_rag, strict/p' results/SCORECARD.md",
+    "seconds": 0,
+    "output": "| Score | Current pipeline (graph) | pgvector, no agent | LangGraph agent |\n|---|---|---|---|\n| Correct, lenient (official rule: one shared word) | 52.0% | 51.0% | 54.0% |\n| Correct, strict (exact match) | 49.0% | 47.0% | 46.0% |\n| Right evidence in the top 4 | 79.8% | 64.0% | 57.3% |\n| Citations that point to a record | 48.9% | 43.0% | 39.4% |\n| Questions answered | 92 | 93 | 94 |\n| Model calls per question | 0.99 | 1 | 3.38 |\n| Median seconds per question | 28.4 | 22.3 | 44.9 |\n| 95th percentile seconds | 45.9 | 39.1 | 71.9 |\n| Estimated VM cost per 1,000 questions, USD | 1.82 | 1.44 | 2.83 |\n| Errors | 0 | 0 | 0 |\n\nDumb baselines, the same answer to every question: 'Yes' 32.0%, 'No' 20.0%, 'Insufficient information.' 11.0%.\n\n- Agent minus provenant_hydradb, lenient: +2.0 points (95% CI -6.0 to +10.0).\n- Agent minus provenant_hydradb, strict: -3.0 points (95% CI -11.0 to +5.0).\n- Agent minus pgvector_rag, lenient: +3.0 points (95% CI -2.0 to +9.0).\n- Agent minus pgvector_rag, strict: -1.0 points (95% CI -7.0 to +5.0)."
+  },
+  {
+    "title": "4. Ask your own notes (simulated notes, local model)",
+    "command": "printf 'How much is the monthly rent?\\nWhat is the WiFi password?\\n' > .local/q.txt\nARTIFACTS_DIR=.local/demo-cache uv run --no-sync python scripts/brief.py --notes examples/notes_sim/notes --questions .local/q.txt --out .local/brief.md | tail -1\ncat .local/brief.md",
+    "seconds": 35.3,
+    "output": "report -> .local/brief.md\n# Brief\n\n2 questions. 1 CHECK, 1 NOT FOUND in the notes.\nA local model wrote these answers and it can be wrong. Open the source files before you act on one.\n\n## 1. How much is the monthly rent?\n\n**1150 pounds**\n\nStatus: CHECK: the cited text may not support the sentence.\nSources: `home/lease.md`.\n\n> PASSAGE (home/lease.md): File: home/lease.md [1]\n\n## 2. What is the WiFi password?\n\n**Insufficient information.**\n\nStatus: NOT FOUND in the notes."
+  },
+  {
+    "title": "5. The data tests",
+    "command": "bash data_pipeline/run.sh --check | tail -2",
+    "seconds": 5,
+    "output": "18:14:13  Done. PASS=27 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=28\nCHECK PASS"
+  }
+]

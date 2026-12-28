@@ -1,5 +1,7 @@
 # DEMO: Phase 5 in 3 minutes
 
+If you cannot run it live, play [`docs/media/phase5_demo.mp4`](docs/media/phase5_demo.mp4) (39 s).
+
 You need `uv`, Docker and a Bash shell (Git Bash on Windows). No LLM, no GPU and no API key. Do steps 0 and 1 once before the demo, because the first run downloads packages and the dataset.
 
 ## 0. Before the demo (once)

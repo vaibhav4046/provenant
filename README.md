@@ -60,6 +60,8 @@ flowchart LR
     API --> K[Compose, Kubernetes, Azure code]
 ```
 
+Video, 39 s: [`docs/media/phase5_demo.mp4`](docs/media/phase5_demo.mp4). It replays real command output with the waiting time cut.
+
 **Run it from a clean clone** (needs `uv`, Docker and Bash; no model, no GPU, no API key):
 
 ```bash
@@ -93,6 +95,7 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 | Train and measure the reranker | `python scripts/train_reranker.py` |
 | Build and test the data warehouse | `bash data_pipeline/run.sh` |
 | Start the API with its database | `docker compose up -d --build api` |
+| See traces and scores in a Langfuse on your own machine | `bash scripts/langfuse_up.sh`, then `python scripts/langfuse_export.py` |
 | Price the Azure design | `python infra/azure/cost.py` |
 
 **Limits**
@@ -121,7 +124,7 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 | pgvector | One database for text and vectors, exact search for a small corpus | A second vector database (Qdrant): more to run, no gain at 3,365 chunks |
 | LangGraph only, no LangChain chains | The model client already does the calls, cache and token count | LangChain wrappers |
 | Deterministic scores | The same answer always gets the same score, and it costs nothing | A model as judge (Ragas, DeepEval): a 1.5B judge is not reliable |
-| OpenTelemetry to a local file | No account, no data leaves the machine | A hosted trace service (needs a login) |
+| OpenTelemetry to a local file, and an optional self-hosted Langfuse | No account, no data leaves the machine | A cloud trace service (needs a login) |
 | Pinned prompt files | A change to a prompt is visible and fails the gate until it is recorded again | Prompts inside the code |
 
 ## What it is
