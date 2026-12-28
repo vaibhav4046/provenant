@@ -68,6 +68,15 @@ It runs the new tests, replays the recorded model answers through the real retri
 **Results.** Small model on a CPU. Read the numbers as a comparison of methods.
 
 <!-- SCORE:START -->
+| What was measured | Result | Command |
+|---|---|---|
+| Correct, 100 questions: current pipeline / no agent / agent | 52.0% / 51.0% / 54.0% | `bash scripts/agent_eval.sh` |
+| Dumb baseline: answer 'Yes' every time | 32.0% | the same command |
+| Right evidence in top 4: keywords / vectors / hybrid + reranker | 79.3% / 61.3% / 84.7% | `python scripts/retrieval_eval.py` |
+| Same answer after the records change order | 34/40 | `python scripts/consistency.py` |
+| Simulated notes, correct: one search / agent | 20/24 / 20/24 | `python scripts/notes_eval.py` |
+
+Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU. All scores: `results/SCORECARD.md`.
 <!-- SCORE:END -->
 
 **Other commands**
