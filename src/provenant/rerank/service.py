@@ -45,8 +45,13 @@ class SearchRequest(BaseModel):
     top_k: int = Field(5, ge=1, le=SEARCH_CANDIDATES)
 
 
+class NotLoadedError(RuntimeError):
+    """The search backend is up but has no data."""
+
+
 def pg_search(dsn: str) -> Callable[[str], list[Chunk]]:
     """Query -> pgvector candidates. One connection per request, so a database restart heals by itself."""
+    import psycopg
     from sentence_transformers import SentenceTransformer
 
     model = SentenceTransformer(get_settings().embedding_model.removeprefix("local:"))
@@ -59,6 +64,8 @@ def pg_search(dsn: str) -> Callable[[str], list[Chunk]]:
         index = PgVectorIndex(dsn)
         try:
             return [c for c, _ in index.search(vec, SEARCH_CANDIDATES)]
+        except psycopg.errors.UndefinedTable as exc:
+            raise NotLoadedError("the database holds no articles yet: run scripts/pg_load.py") from exc
         finally:
             index.close()
 
@@ -105,7 +112,10 @@ def create_app(
         if state["search"] is None:
             raise HTTPException(503, "search is off: set PROVENANT_PG_DSN")
         with tracer.start_as_current_span("search"):
-            chunks = state["search"](req.query)
+            try:
+                chunks = state["search"](req.query)
+            except NotLoadedError as exc:
+                raise HTTPException(503, str(exc)) from exc
         if not chunks:
             return {"results": []}
         return {

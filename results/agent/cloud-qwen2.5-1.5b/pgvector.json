@@ -1,0 +1,11 @@
+{
+  "embedding_model": "local:BAAI/bge-small-en-v1.5",
+  "chunks": 3365,
+  "dim": 384,
+  "embed_seconds": 455.9,
+  "hnsw_recall_at_20": 0.9898,
+  "exact_ms_mean": 4.97,
+  "hnsw_ms_mean": 1.11,
+  "queries": 200,
+  "machine": "cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU"
+}

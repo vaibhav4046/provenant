@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from provenant.baselines.index import Chunk
 from provenant.rerank import drift
 from provenant.rerank.bm25 import BM25
-from provenant.rerank.service import create_app
+from provenant.rerank.service import NotLoadedError, create_app
 
 
 class WordOverlapScorer:
@@ -70,3 +70,12 @@ def test_search_reranks_the_retrieved_chunks_and_is_off_without_a_database() -> 
         assert c.get("/docs").status_code == 404
     with client() as c:
         assert c.post("/search", json={"query": "acme"}).status_code == 503
+
+
+def test_search_says_503_when_the_database_is_empty() -> None:
+    def empty(_query: str) -> list[Chunk]:
+        raise NotLoadedError("the database holds no articles yet: run scripts/pg_load.py")
+
+    with TestClient(create_app(WordOverlapScorer(), search=empty)) as c:
+        r = c.post("/search", json={"query": "acme"})
+        assert r.status_code == 503 and "pg_load" in r.json()["detail"]

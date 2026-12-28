@@ -68,6 +68,7 @@ async def main() -> int:
     ap.add_argument("--estimate", action="store_true")
     ap.add_argument("--skip-graph", action="store_true")
     ap.add_argument("--skip-faiss", action="store_true")
+    ap.add_argument("--skip-readiness", action="store_true", help="no graph health report at the end (slow on 4 cores)")
     ap.add_argument(
         "--name-index-only", action="store_true", help="only (re)build the HydraDB name-word index of the namespace"
     )
@@ -126,13 +127,15 @@ async def main() -> int:
             t1 = time.perf_counter()
             report["name_index"] = await build_name_index(graph) | {"seconds": round(time.perf_counter() - t1, 1)}
             print("name index:", report["name_index"])
-            rd = await graph.readiness()
-            report["readiness"] = {
-                "ready": rd.ready,
-                "counts": rd.counts,
-                "lint": [dict(x) if not isinstance(x, dict) else x for x in rd.lint],
-            }
-        print("graph:", json.dumps(report["graph_load"]), json.dumps(report["readiness"]["counts"])[:400])
+            if not args.skip_readiness:
+                rd = await graph.readiness()
+                report["readiness"] = {
+                    "ready": rd.ready,
+                    "counts": rd.counts,
+                    "lint": [dict(x) if not isinstance(x, dict) else x for x in rd.lint],
+                }
+        counts = report.get("readiness", {}).get("counts", "not measured")
+        print("graph:", json.dumps(report["graph_load"]), json.dumps(counts)[:400])
 
     if not args.skip_faiss and not args.limit:
         t1 = time.perf_counter()
