@@ -1,0 +1,802 @@
+{
+ "001bb0e5110b07dd638c05fa": {
+  "ct": 7,
+  "pt": 3289,
+  "text": "Answer: Insufficient information."
+ },
+ "00672864893701adc3c11708": {
+  "ct": 4,
+  "pt": 3535,
+  "text": "Answer: Everton"
+ },
+ "017a2e3eee6050b673c40f0f": {
+  "ct": 87,
+  "pt": 3263,
+  "text": "Answer: Yes\n\nEvidence: The TechCrunch article states that Google touted Gemini's superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI's GPT-4. The other TechCrunch article accuses Google of anticompetitive behavior towards news publishers, and The Verge article portrays Google negatively by depicting it as the antagonist in the Epic v. Google trial."
+ },
+ "030630a5b2044e4e2eee9885": {
+  "ct": 53,
+  "pt": 3317,
+  "text": "Answer: No\n\nEvidence: \"Scott Hurff's perspective on product design as discussed in TechCrunch focuses more on the personal experience of being a product maker and designer, while the other TechCrunch article emphasizes the role of decision-making in product design.\""
+ },
+ "03336bae3190a4287b6aeedf": {
+  "ct": 62,
+  "pt": 143,
+  "text": "1. Did Google's impact on the internet's appearance change between November 1, 2023, and the TechCrunch report on a class action antitrust suit against Google?\n2. Was there a shift in how Google was portrayed as an antitrust issue was raised against the company?"
+ },
+ "04687a0afa016f80da4856d4": {
+  "ct": 72,
+  "pt": 3141,
+  "text": "Answer: No\n\nEvidence: The passage from The Verge discusses the public image of Sam Bankman-Fried in the cryptocurrency industry, while the passage from Fortune discusses his influence on Adam Yedidia's career decisions. There is no direct comparison or agreement in the portrayal of Sam Bankman-Fried's trustworthiness and influence between these two sources."
+ },
+ "04c33b30b0bfdb167126416c": {
+  "ct": 7,
+  "pt": 3208,
+  "text": "Answer: Insufficient information."
+ },
+ "05af05132b1b634c2771ff69": {
+  "ct": 55,
+  "pt": 247,
+  "text": "Which individual, whose trial involving seven counts of fraud and conspiracy is covered by both Fortune and TechCrunch, is accused of using FTX customer funds to buy out Binance and is alleged by the prosecution to have committed these acts for wealth, power, and influence?"
+ },
+ "07663bfb18a43f9689cd7c7e": {
+  "ct": 47,
+  "pt": 3475,
+  "text": "Answer: No\n\nEvidence: \"The tourism statistics mentioned in a report by The Guardian show that the number of visitors to Cancun has increased significantly in recent years, leading to concerns about the ecological impact of tourism on the region.\""
+ },
+ "08a13c815a121e6210646cb8": {
+  "ct": 83,
+  "pt": 3068,
+  "text": "Answer: No\n\nEvidence: The Age reported that Google manipulates Search to maximize ad revenue, while TechCrunch reported that Google \"siphons off\" news publishers' content and ad revenue through anticompetitive means. These two reports describe different aspects of Google's alleged anticompetitive behavior, with the Age focusing on ad revenue and the TechCrunch report focusing on content and ad revenue."
+ },
+ "09365689ccd3d7696e19444a": {
+  "ct": 173,
+  "pt": 3154,
+  "text": "Answer: No, there was no change in the portrayal of Google's market influence and competitive practices between the report from The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the online search market and its business tactics, including its deal with Apple and other partners to make Google the default search engine. The Verge report highlights Apple's defense of the deal, while the TechCrunch report details the class action lawsuit filed against Google. Both reports present Google as a dominant player in the market, with the Verge report emphasizing Apple's role in defending the deal and the TechCrunch report focusing on the lawsuit."
+ },
+ "09436e6767a6f874961ab7ca": {
+  "ct": 7,
+  "pt": 3470,
+  "text": "Answer: Insufficient information."
+ },
+ "0a65cc72c3531ae62bb39157": {
+  "ct": 81,
+  "pt": 3034,
+  "text": "Answer: No\n\nEvidence: The reports from TechCrunch and The Verge do not provide direct comparisons or changes in portrayal of Google's influence on the digital ecosystem. The TechCrunch report focuses on a class action lawsuit against Google, while the The Verge report discusses Google's impact on the internet's appearance. There is no information provided that suggests a change in portrayal between these two reports."
+ },
+ "0ac2b34576848b0b4f1c670d": {
+  "ct": 80,
+  "pt": 284,
+  "text": "What company is at the center of claims involving manipulation of search results to maximize ad revenue according to Megan Grey in 'The Age', ranking local search results based on relevance, distance, and prominence as reported by 'The Verge', and is accused by a news publisher in a class action antitrust suit covered by 'TechCrunch' for harming their bottom line through anticompetitive practices?"
+ },
+ "0e3f2c1f0c6e2074fe8db652": {
+  "ct": 147,
+  "pt": 3248,
+  "text": "Answer: No\n\nEvidence: The Engadget review of the Valve Steam Deck OLED published on November 9, 2023, at 18:00:38, states: \"The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day.\" This information is consistent with the Engadget report on the Valve Steam Deck OLED published on November 9, 2023, at 18:00:32, which states: \"The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day.\""
+ },
+ "1000419ce83bec66eadcb6f1": {
+  "ct": 91,
+  "pt": 153,
+  "text": "1. Did The Verge's report on Apple's defense of its Google Search deal from September 26, 2023, reflect a change in Google's market influence and competitive practices compared to the TechCrunch report on the same day?\n2. Was there a shift in how Google's market influence and competitive practices were portrayed between The Verge's September 26 report and TechCrunch's December 15 report?"
+ },
+ "10d253b5666931f814082957": {
+  "ct": 256,
+  "pt": 3514,
+  "text": "Answer: No\n\nEvidence: [2] PASSAGE (The Verge, 2023-10-26): \"And of course, there is the publicity. Bankman, Fried, and Gabe Bankman-Fried's reputations are tarnished; in the political arenas where they once operated, they are suddenly undesirable.\"\n\n[3] PASSAGE (The Verge, 2023-09-28): \"this may mean \u201cexpected value,\u201d as in poker] for me to cut my hair. I think it\u2019s important for people to think I look crazy.\u201d)\n\n[4] PASSAGE (Fortune, 2023-10-04): \"the government claimed.\"\n\n[5] PASSAGE (Cnbc | World Business News Leader, 2023-10-06): \"Sam Bankman-Fried listens as Assistant U.S. Attorney Nicolas Roos questions Gary Wang\"\n\n[6] PASSAGE (Cnbc | World Business News Leader, 2023-10-06): \"Matt Huang, co-founder and managing partner of Paradigm, a crypto venture capital firm that invested over $275 million in FTX."
+ },
+ "12bb3f755237dd6c7d76bff8": {
+  "ct": 96,
+  "pt": 138,
+  "text": "1. What is the publisher of the article that lists the Los Angeles Rams and Seattle Seahawks as the best candidates for the wild-card spots?\n2. Who is the author of the article that mentions the impact of a Minnesota Vikings loss on the wild card race standings for the Los Angeles Rams, New Orleans Saints, and Green Bay Packers?\n3. Which publication is responsible for the article that compares the Los Angeles Rams and Seattle Seahawks as the best candidates for the wild-card spots?"
+ },
+ "1367d84421268def1c34d3a7": {
+  "ct": 59,
+  "pt": 138,
+  "text": "Who is the individual under 30, once considered the richest in that age group according to TechCrunch, who is now facing a criminal trial on charges including fraud and conspiracy, and has pleaded not guilty, with allegations of using fraudulent means for gaining wealth, power, and influence?"
+ },
+ "13d65ceea5ff9b235e6d2fc7": {
+  "ct": 82,
+  "pt": 144,
+  "text": "1. What is the date of the TechCrunch article that discusses the need for car companies to embrace software, robotics, and artificial intelligence?\n2. What is the date of the article about Automakers and technology companies creating advanced digital platforms for vehicles?\n3. What is the date of the article that reports on the focus on the need for car companies to embrace software, robotics, and artificial intelligence?"
+ },
+ "161aeb0796126074cf1d8ba0": {
+  "ct": 33,
+  "pt": 140,
+  "text": "Which individual was the subject of a criminal trial covered by TechCrunch and accused by Fortune of using a colleague at Alameda Research to secretly access customer funds?"
+ },
+ "16557d98d7304eff45aaea6d": {
+  "ct": 82,
+  "pt": 3190,
+  "text": "Answer: No\n\nEvidence: [3] PASSAGE (TechCrunch, 2023-12-05): Automakers and technology companies are building ever-more sophisticated digital platforms into the future generations of cars and other vehicles. Today, a startup that\u2019s built a system to make it easy to connect that software and hardware to wireless networks has picked up a major round of funding."
+ },
+ "179737d539f4981245767889": {
+  "ct": 38,
+  "pt": 163,
+  "text": "1. What is the publisher of The Verge?\n2. Who is the author of the TechCrunch article?\n3. What is the date of the TechCrunch article?"
+ },
+ "18739462c1da92e6937bb9af": {
+  "ct": 7,
+  "pt": 3466,
+  "text": "Answer: Insufficient information."
+ },
+ "1b734b70897929ed2163ba98": {
+  "ct": 68,
+  "pt": 138,
+  "text": "1. Who is responsible for overseeing the division that experienced the most significant growth and the division that is facing the most substantial restructuring in Alphabet Inc.?\n2. Which Alphabet Inc. executive, identified by a single initial, is responsible for overseeing the area that experienced the most significant growth and the division that is facing the most substantial restructuring?"
+ },
+ "1e92f30f238642e8659f5a1c": {
+  "ct": 37,
+  "pt": 265,
+  "text": "Which major electric vehicle manufacturer is a key supplier to Panasonic, which announced both an investment plan to boost battery production and a breakthrough in battery technology that could significantly extend electric vehicle range?"
+ },
+ "1e9ff238ee4156e2762e4306": {
+  "ct": 4,
+  "pt": 3397,
+  "text": "Answer: Google"
+ },
+ "1ffb59304deb2fb97b365848": {
+  "ct": 51,
+  "pt": 3281,
+  "text": "Answer: No\n\nEvidence: The passage discusses Michigan's football team's performance and the story of their victory over Ohio State, but does not provide any information about the team's control over the rest of their season or any comparison to the Minnesota Wild."
+ },
+ "2030a3815e188d311f0be659": {
+  "ct": 59,
+  "pt": 271,
+  "text": "Who is the individual under 30, once considered the richest in that age group according to TechCrunch, who is now facing a criminal trial on charges including fraud and conspiracy, and has pleaded not guilty, with allegations of using fraudulent means for gaining wealth, power, and influence?"
+ },
+ "24466d5b4aa90ed297e2247b": {
+  "ct": 256,
+  "pt": 3530,
+  "text": "Answer: No\n\nEvidence: [4] The New York Times article states: \"But in all those sellouts, the Astros went 6-17. Despite all that noise, they were 39-42 at home. Before their final homestand, the team added some green paint to the batter's eye in response to player complaints, and the Astros responded by going 1-5 with three of those losses coming against the Royals. So, yes, the ballpark is packed tighter than toes in a cowboy boot, and the place gets louder than a Pantera concert in a concrete basement, but these Astros just haven\u2019t responded to it. Why not? Should a visiting team really be all that intimidated by it? Bring back the in-play flagpole atop Tal's Hill, we say!\" [5] The New York Times article also mentions: \"The final out from the crowd's point of view. Wow. Congrats Astros!!! World Series champs again!! #fortheH pic.twitter.com/HKnal8fcuB \u2014 Sally MacDonald (@SallyMacFox26) November 6, 2022\" [6] The New York Times article concludes: \"No. 4: Atlanta Braves Team Venue Opened Capacity"
+ },
+ "2478fba1bdcbd8a08ed75a5f": {
+  "ct": 78,
+  "pt": 290,
+  "text": "Which football club, recently discussed in articles from 'The Guardian', 'The Roar | Sports Writers Blog', and 'BBC News - Entertainment & Arts', had a significant change in league position due to a points penalty after a series of wins, and is recognized for its history and community importance as emphasized by Farhad Moshiri following an introduction by its late chairman Bill Kenwright?"
+ },
+ "2565fb9d5bdc48640a0a4863": {
+  "ct": 102,
+  "pt": 3146,
+  "text": "Answer: No\n\nEvidence: [4] The Verge article suggests that Google can't have a monopoly on Android app stores because phones come with two app stores, and it's not possible to separate the quality of a phone from the quality of the apps in its app store. [5] TechCrunch's first article implies that Google is being transparent with legal documents in its antitrust battle. [2] TechCrunch's second article accuses Google of anticompetitive behavior towards news publishers."
+ },
+ "261d21b12d8e0913fe88dc12": {
+  "ct": 47,
+  "pt": 261,
+  "text": "Does CBSSports.com's article on injuries from Week 12 include Kenneth Walker III's injury, similar to how Sporting News reports injuries for Tee Higgins, Noah Brown, Treylon Burks, and Kadarius Toney?"
+ },
+ "26c92fa5a24238cd34b739a3": {
+  "ct": 52,
+  "pt": 3011,
+  "text": "Answer: Panasonic\n\nEvidence: \"In line with our 'Beyond Japan' strategic growth initiative, we are extremely pleased to be teaming up with Cubic Telecom to make a full-fledged entry into the fast-growing market for high-value IoT asset connectivity.\""
+ },
+ "2aa06eaab5dc3dd1122a3226": {
+  "ct": 65,
+  "pt": 112,
+  "text": "1. What is the source of The Guardian's report on December 12, 2023, regarding Manchester United?\n2. Which publication is responsible for the Sporting News report on the same date?\n3. Did The Guardian's report contradict the Sporting News report on Manchester United's performance and future outlook?"
+ },
+ "2c4e136e652a65c7147054e0": {
+  "ct": 50,
+  "pt": 138,
+  "text": "1. Who has a significant new role in \"Transformers: Rise of the Beasts\" according to Variety?\n2. What notable scene involving a highway chase is mentioned by The Hollywood Reporter in \"Transformers: Rise of the Beasts\"?"
+ },
+ "2d0a339542a206609e761452": {
+  "ct": 36,
+  "pt": 267,
+  "text": "What is the first letter of the alphabet that appears in the names of M-KOPA products mentioned in articles about innovative solar energy solutions and their impact on low-income households?"
+ },
+ "2f339ddb8d6c667dc8f206a6": {
+  "ct": 7,
+  "pt": 3203,
+  "text": "Answer: Insufficient information."
+ },
+ "32255517e1c93c8912660150": {
+  "ct": 256,
+  "pt": 3133,
+  "text": "Answer: No\n\nEvidence: [3] PASSAGE (Sporting News, 2023-12-03): The NFL playoff race is heating up as the calendar flips to December, the penultimate month of the 2023 regular season. With only six weeks of games left through Week 18, 14 teams are looking to position themselves well as either division leaders or wild-card hopefuls.\n\n[4] PASSAGE (Sporting News, 2023-12-05): the season.\n\nBut bettors should also pay attention to C.J. Stroud. He leads the league in passing yards, is one of four quarterbacks eho have started the whole season with a passer rating over 100, and his touchdown to interception ratio is the best in the NFL (4 to 1)\n\nAs for the value of his play, Stroud has taken one of the worst teams in the NFL (11 total wins the last three seasons) and turned it into a playoff contender and potential division champion.\n\nOffensive Player of the Year\n\nCurrent favorite: Tyreek Hill\n\nLongshot: CeeDee Lamb\n\nThere's a good reason why Tyreek Hill is such a heavy favorite to"
+ },
+ "324f9a5ccd739246bb97a557": {
+  "ct": 62,
+  "pt": 146,
+  "text": "1. TechCrunch article claims superior architecture and capabilities in AI models compared to Google's Gemini?\n2. TechCrunch article accuses Google of anticompetitive behavior towards news publishers?\n3. The Verge article depicts Google negatively by portraying it as the antagonist in the Epic v. Google trial?"
+ },
+ "3497123bea0bdb9adec515a1": {
+  "ct": 33,
+  "pt": 269,
+  "text": "What is the date of the report from The Verge on Google's impact on the internet's appearance published on November 1, 2023?"
+ },
+ "3651c281de721172191310a4": {
+  "ct": 22,
+  "pt": 272,
+  "text": "Does The Verge's article mention Google's capability to address Android app distribution and in-app payment issues?"
+ },
+ "3766a2eae4cd6f1557bd3097": {
+  "ct": 73,
+  "pt": 287,
+  "text": "Who is the individual associated with the cryptocurrency industry who, according to articles from The Verge and TechCrunch, presented himself as trustworthy before his company's collapse, admitted to being informed about financial discrepancies after judicial intervention, was alleged to have instructed a colleague to use customer funds to repay debts, and is accused by the prosecution of committing fraud for personal gain?"
+ },
+ "37b83f536204eb68190b64e2": {
+  "ct": 19,
+  "pt": 299,
+  "text": "Which single letter represents both the exclusive airport lounge access and the city of American Express headquarters?"
+ },
+ "37cf29cb1aeae723ed1fbb13": {
+  "ct": 27,
+  "pt": 159,
+  "text": "What is the company at the center of claims involving manipulation of search results to maximize ad revenue, as reported by 'The Age'?"
+ },
+ "39714b529ea5060b237b812c": {
+  "ct": 39,
+  "pt": 249,
+  "text": "Which company, as reported by TechCrunch and The Verge, has spent billions to maintain its default search engine status and is accused of harming news publishers' revenue through its business practices?"
+ },
+ "3b6412b0130bbc4fab48a686": {
+  "ct": 48,
+  "pt": 3229,
+  "text": "Answer: M\n\nEvidence: \"M-KOPA is a solar energy company that has been highlighted for its innovative approach to providing solar energy solutions. It has also been mentioned for its significant impact on the lives of low-income households.\""
+ },
+ "3dac475f3f8cdf95eafaff8b": {
+  "ct": 7,
+  "pt": 3279,
+  "text": "Answer: Insufficient information."
+ },
+ "40cbca931af3f2e1c581e7ff": {
+  "ct": 38,
+  "pt": 187,
+  "text": "1. What is the publisher of The Verge?\n2. Who is the person discussed in the Fortune article?\n3. What is the company mentioned in the TechCrunch report?"
+ },
+ "4276810579753f0ddeaa2382": {
+  "ct": 8,
+  "pt": 3270,
+  "text": "Answer: Sam Bankman-Fried"
+ },
+ "46354a9d66ac4ab4e625930e": {
+  "ct": 50,
+  "pt": 3444,
+  "text": "Answer: James\n\nEvidence: \"James Wise\" is mentioned as a partner at VC firm Balderton Capital and the author of \"Start-up Century: Why We're All Becoming Entrepreneurs \u2013 and How to Make It Work for Everyone.\""
+ },
+ "4941621e3a5e6021ec1c3867": {
+  "ct": 43,
+  "pt": 3472,
+  "text": "Answer: The character reported by Variety to have a significant new role in the film is Optimus Prime, and the character mentioned by The Hollywood Reporter as having a notable scene involving a highway chase is Megatron."
+ },
+ "495df6f34338b5b61b4a3f11": {
+  "ct": 87,
+  "pt": 3525,
+  "text": "Answer: B\n\nEvidence: [5] PASSAGE (The Verge, 2023-10-10): \"The Verge\" article mentions that \"Raibert (who still serves as BD's chairman) founded the Boston Dynamics AI Institute. The organization has a lot in common with TRI. Both are dedicated to pure research, with the backing of two major automakers (Toyota and Hyundai).\""
+ },
+ "4a4f6068ebec4538177efe2e": {
+  "ct": 78,
+  "pt": 157,
+  "text": "Which football club, recently discussed in articles from 'The Guardian', 'The Roar | Sports Writers Blog', and 'BBC News - Entertainment & Arts', had a significant change in league position due to a points penalty after a series of wins, and is recognized for its history and community importance as emphasized by Farhad Moshiri following an introduction by its late chairman Bill Kenwright?"
+ },
+ "4c5420df30406ce805404b9d": {
+  "ct": 51,
+  "pt": 130,
+  "text": "Which basketball team, recently commended by Yardbarker for their draft choices of Jonathan Kuminga and Moses Moody, would also lead to a successful point spread bet as per Sporting News if they were to win by 10 or more points?"
+ },
+ "4e3ba880f420f8d630120a4c": {
+  "ct": 56,
+  "pt": 275,
+  "text": "What is the timeline for the Yardbarker report on Travis Kelce's performance expectations before December 24, 2023, compared to the report from The Age before September 26, 2023, regarding Travis Kelce's activities?"
+ },
+ "4edb5706e0619f9be04609d2": {
+  "ct": 121,
+  "pt": 3282,
+  "text": "Answer: Yedidia\n\nEvidence: \"Yedidia was named co-CEO of Alameda with Sam Trabucco in 2021, while she and Bankman-Fried were broken up, and CEO in 2022. The goal, Bankman-Fried told her, was to \u2018optically\u2019 separate Alameda Research and FTX. 'The whole time we were dating, he was my boss at work,' she said. They broke up because she wanted more from the relationship; Bankman-Fried was distant and not paying enough attention to her.\""
+ },
+ "4ef4862b77f5b58c47504d65": {
+  "ct": 82,
+  "pt": 139,
+  "text": "1. Panasonic, as a key supplier to a major electric vehicle manufacturer, announced an investment plan to boost battery production and a breakthrough in battery technology that could significantly extend electric vehicle range.\n2. Reuters, reporting on Panasonic's technological advancements, revealed a breakthrough in battery technology that could significantly extend electric vehicle range.\n3. Bloomberg, detailing Panasonic's financial strategies, announced an investment plan to boost battery production."
+ },
+ "4fc04e8106e43cd92faa186f": {
+  "ct": 68,
+  "pt": 3518,
+  "text": "Answer: No\n\nEvidence: The passage mentions that Google spent $26.3 billion in 2021 to be everyone's default search engine across platforms, from companies including Apple, Samsung and Mozilla. However, it does not provide information about Apple's actions regarding its choice of search engine and browser options for iPhone users."
+ },
+ "51e55f2aa1a24583ed6feb5f": {
+  "ct": 7,
+  "pt": 3141,
+  "text": "Answer: Insufficient information."
+ },
+ "53a31890ada42110e8876ed4": {
+  "ct": 5,
+  "pt": 2958,
+  "text": "Answer: Gary Wang"
+ },
+ "57bab0067edae806a3863006": {
+  "ct": 40,
+  "pt": 265,
+  "text": "Which university, known for its significant research contributions and mentioned as Surin Kim's alma mater in The New York Times, also reported a notable increase in international student enrollment in The Guardian's coverage?"
+ },
+ "5a1b21c67d4ebb409293cc33": {
+  "ct": 88,
+  "pt": 3197,
+  "text": "Answer: No\n\nEvidence: [1][4] [1] states that the 'Fortune' article claims that Bankman-Fried used Caroline Ellison as a front for secret access to customer funds at Alameda Research. [4] states that the 'TechCrunch' articles focus on allegations of Bankman-Fried committing fraud for personal gain and facing a criminal trial for fraud and conspiracy, without mentioning Caroline Ellison's involvement."
+ },
+ "5ccbe928fbc952a43efdf5ec": {
+  "ct": 79,
+  "pt": 3040,
+  "text": "Answer: Yes\n\nEvidence: The passage states: \"The complaint is available below. Helena World Chronicle, LLC v. Google LLC and Alphabet Inc by TechCrunch on Scribd\" [4]. This indicates that the report from TechCrunch on a class action antitrust suit against Google was published later than the report from The Verge on Google's impact on the internet's appearance."
+ },
+ "5f3f117b23b0ea71e627ec9a": {
+  "ct": 57,
+  "pt": 3468,
+  "text": "Answer: No\n\nEvidence: The Guardian's report on December 12, 2023, did not contradict the Sporting News report regarding the performance and future outlook of Manchester United. Both reports were published on the same day, and they did not present conflicting information."
+ },
+ "5f9cd12c3a5e8886a1919198": {
+  "ct": 93,
+  "pt": 3185,
+  "text": "Answer: No\n\nEvidence: [4] PASSAGE (TechCrunch, 2023-12-05): \"In line with our 'Beyond Japan' strategic growth initiative, we are extremely pleased to be teaming up with Cubic Telecom to make a full-fledged entry into the fast-growing market for high-value IoT asset connectivity,\" said Junichi Miyakawa, president & CEO of SoftBank Corp., in a statement."
+ },
+ "62cee2b0776885961b8e39f4": {
+  "ct": 26,
+  "pt": 257,
+  "text": "What is the first initial of the mayor of Cancun who is implementing sustainable practices to address ecological concerns due to increased tourism?"
+ },
+ "6ccbe307e89fedd31d8a92d9": {
+  "ct": 79,
+  "pt": 3341,
+  "text": "Answer: No\n\nEvidence: The CBSSports.com article does not report Kenneth Walker III sustaining an injury during a game. The article mentions that Walker III took four carries against the Rams before leaving with an oblique injury, but does not state that he suffered an injury. The article also mentions that Walker III was ruled doubtful to return, but does not state that he sustained an injury."
+ },
+ "6e6ba79e5475e3cccac46364": {
+  "ct": 7,
+  "pt": 3289,
+  "text": "Answer: Insufficient information."
+ },
+ "6edcdd4c246ae0f4b2172d0b": {
+  "ct": 46,
+  "pt": 3503,
+  "text": "Answer: No\n\nEvidence: \"The Guardian report mentions that Cancun is experiencing an increase in visitors, which is leading to ecological concerns. The mayor of Cancun is overseeing the implementation of sustainable practices to address these concerns.\""
+ },
+ "6ff26e7b2b6f4e3aa64fbd4b": {
+  "ct": 42,
+  "pt": 252,
+  "text": "Does Scott Hurff's perspective on product design in TechCrunch articles emphasize the personal experience of being a product maker and designer, while other articles focus more on the role of decision-making in product design?"
+ },
+ "70afb0f364af4e713c594722": {
+  "ct": 67,
+  "pt": 146,
+  "text": "1. What is The Verge's article about Google's capabilities in Android app distribution and in-app payment systems?\n2. What is TechCrunch's first article about Google's transparency in legal documents during its antitrust battle?\n3. What is TechCrunch's second article accusing Google of regarding its behavior towards news publishers?"
+ },
+ "71c2cef303cdcf93a990567b": {
+  "ct": 68,
+  "pt": 3507,
+  "text": "Answer: Sam Bankman-Fried\n\nEvidence: The passage states: \"FTX\u2019s collapse\" and \"FTX\u2019s collapse around them.\" The passage also mentions that Bankman-Fried was accused of using a colleague at Alameda Research to secretly access customer funds and that his purported success was claimed to be based on falsehoods."
+ },
+ "72b0ba1dcd656bb3bc84c6ed": {
+  "ct": 147,
+  "pt": 3248,
+  "text": "Answer: No\n\nEvidence: The Engadget review of the Valve Steam Deck OLED published on November 9, 2023, at 18:00:38, states: \"The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day.\" This information is consistent with the Engadget report on the Valve Steam Deck OLED published on November 9, 2023, at 18:00:32, which states: \"The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day.\""
+ },
+ "72d093bb2aa496f7715e212d": {
+  "ct": 80,
+  "pt": 3120,
+  "text": "Answer: No\n\nEvidence: The Verge article mentions that Apple believes in protecting its users' privacy and that it also believes in Google. The TechCrunch article discusses the antitrust lawsuit against Google, including the case involving Apple and Google's search engine deal. The two articles do not provide consistent portrayals of Apple's actions regarding its choice of search engine and browser options for iPhone users."
+ },
+ "7392ad2f076f2f0997c563d7": {
+  "ct": 7,
+  "pt": 2953,
+  "text": "Answer: Insufficient information."
+ },
+ "74484d934dcc6e2fb45f3b6c": {
+  "ct": 61,
+  "pt": 248,
+  "text": "Which individual, subject to a criminal trial covered by TechCrunch and associated with allegations of fraud and conspiracy for their actions at a crypto exchange, is also accused by Fortune of using a colleague at Alameda Research to secretly access customer funds and whose purported success was claimed to be based on falsehoods?"
+ },
+ "7a71dec8bb0bb1d40bb7f876": {
+  "ct": 56,
+  "pt": 3153,
+  "text": "Answer: M\n\nEvidence: \"M-KOPA, a company that provides solar energy solutions, was highlighted for its innovative approach to providing solar energy solutions in one article. The company was also mentioned for its significant impact on the lives of low-income households in another article.\""
+ },
+ "7a7830b50c8209c758e16f4c": {
+  "ct": 225,
+  "pt": 3229,
+  "text": "Answer: No\n\nEvidence: [5] PASSAGE (Fortune, 2023-12-18): \"is committed to taking responsibility for the part she played in the events leading up to her incarceration,\" the statement said. The passage does not provide any justification for abuse as a form of necessary discipline. Instead, it focuses on Franke's guilty plea to child abuse charges. [6] PASSAGE (The Verge, 2023-10-25): \"I\u2019ve got some shitty ex-boyfriends, but none of them made me the CEO of their sin-eater hedge fund while refusing to give me equity and bragging about how there was a 5 percent chance they\u2019d become the president of the United States, you know? Absolutely counting my blessings after Caroline Ellison\u2019s first day on the stand. I wonder how many of the nine women on the jury are doing the same.\" The passage does not provide any justification for abuse as a form of necessary discipline. Instead, it discusses Tan's experiences with sexual harassment and the impact it had on her."
+ },
+ "7b5ad9b9566e7fb3ef47047b": {
+  "ct": 138,
+  "pt": 3154,
+  "text": "Answer: No, there was no change in the portrayal of Google's market influence and competitive practices between the report from The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the online search market and its practices that hinder competition. The Verge report highlights Apple's defense of Google's deal, while the TechCrunch report details the class action lawsuit against Google, both of which emphasize Google's market power and anticompetitive behavior."
+ },
+ "7b830797aa48df342d9bb45b": {
+  "ct": 36,
+  "pt": 121,
+  "text": "What is the common single character used to reference the podcast mentioned in both the BBC News article and the Rolling Stone piece about Dua Lipa's album \"At Your Service\"?"
+ },
+ "7d4b8ba43c474b9dc4ab12cc": {
+  "ct": 35,
+  "pt": 123,
+  "text": "1. Does 'The Independent - Life and Style' article about Prince William's emotional state regarding Princess Diana's death contradict the events depicted in 'The Crown season six'?"
+ },
+ "810a06b170b809a8776cfa73": {
+  "ct": 5,
+  "pt": 3334,
+  "text": "Answer: Taylor Swift"
+ },
+ "8360d7abbb392f4f4a1860df": {
+  "ct": 59,
+  "pt": 3011,
+  "text": "Answer: Panasonic\n\nEvidence: \"Battery-boosting software tech: Tim covers Breathe Battery Technologies, a startup that\u2019s developed a bit of software that can be slipped into just about any lithium-ion battery in use today \u2014 endowing it with either faster charging speeds or greater longevity.\""
+ },
+ "83a33ce85a74503880275b05": {
+  "ct": 50,
+  "pt": 140,
+  "text": "1. What university is mentioned as Surin Kim's alma mater in The New York Times article?\n2. Which university, known for significant research contributions, is also reported to have seen an increase in international student enrollment in The Guardian's coverage?"
+ },
+ "83fb37e2ed8d352a2a9e424d": {
+  "ct": 61,
+  "pt": 2804,
+  "text": "Answer: A\n\nEvidence: \"The American Express Platinum card offers access to an exclusive airport lounge, which is named after the first letter of the city where American Express's headquarters is located. The airport lounge is named after the exclusive airport lounge that cardholders get access to.\" [1][4]"
+ },
+ "850187ca9901a47d09d4e900": {
+  "ct": 34,
+  "pt": 273,
+  "text": "What is the common single character used to reference the podcast mentioned in both the BBC News article and the Rolling Stone piece on Dua Lipa: At Your Service?"
+ },
+ "87fa994d51def02eb4f8b83d": {
+  "ct": 35,
+  "pt": 272,
+  "text": "Does the TechCrunch article compare Google's Gemini to other AI models, and does The Verge article criticize Google for its actions in the Epic v. Google trial?"
+ },
+ "89b0337679805ac3fbf17467": {
+  "ct": 69,
+  "pt": 3408,
+  "text": "Answer: No\n\nEvidence: The Age reported that Google manipulates Search to maximize ad revenue, while TechCrunch reported that Google \"siphons off\" news publishers' content and ad revenue through anticompetitive means. These two statements describe different aspects of Google's alleged anticompetitive behavior, but they are not consistent."
+ },
+ "8c7a1d94daf24a7315fad6ec": {
+  "ct": 67,
+  "pt": 281,
+  "text": "Does the October 13th, 2023, TechCrunch report on UK policy inconsistency align with the October 14th, 2023, TechCrunch report on the importance of government support for technology, particularly in the context of the growth of the tech industry in Palestine before conflict?"
+ },
+ "8c9e6c47756a20bdb98d3684": {
+  "ct": 69,
+  "pt": 308,
+  "text": "Which celebrity, known for experiencing significant events away from media scrutiny, was recognized by 'The Independent - Life and Style' as Time's Person of the Year, has been rumored to be romantically linked with a Chiefs TE according to 'CBSSports.com', and was also spotted supporting at Arrowhead Stadium as reported by 'The Age'?"
+ },
+ "8e5a20df0c3fa1a9a3d2f5c6": {
+  "ct": 62,
+  "pt": 133,
+  "text": "1. Does CBSSports.com report Kenneth Walker III sustaining an injury during a game?\n2. Does Sporting News report injuries for Tee Higgins, Noah Brown, Treylon Burks, and Kadarius Toney?\n3. Are the CBSSports.com and Sporting News articles on injuries for different players?"
+ },
+ "90f8854b1eea6a579b29a159": {
+  "ct": 46,
+  "pt": 3395,
+  "text": "Answer: Sam Bankman-Fried\n\nEvidence: The context records state: \"The prosecution called its first two witnesses to the stand\u2014and they weren\u2019t blockbuster names or former lieutenants-turned-government-cooperators, like Ellison.\""
+ },
+ "911d9b74d6307c9cdeddf482": {
+  "ct": 63,
+  "pt": 143,
+  "text": "1. Who was the character from a film portrayed by Sridevi that received posthumous honors and was commemorated with a special award?\n2. What is the name of the character from a film that Sridevi portrayed that was recognized for its cultural impact and received a special award after her death?"
+ },
+ "94ed381fa1b3b7778a9f19a4": {
+  "ct": 54,
+  "pt": 3248,
+  "text": "Answer: A\n\nEvidence: \"The American Express Platinum card offers exclusive access to the American Express Club, which includes a private lounge at the airport where the cardholder is traveling. The American Express Club is located in New York City, the headquarters of American Express.\""
+ },
+ "95da03809f8d144c57f22b2b": {
+  "ct": 32,
+  "pt": 244,
+  "text": "Did The Guardian report on December 12, 2023, contradict The Sporting News' analysis of Manchester United's performance and future prospects?"
+ },
+ "977302230ef063367de14921": {
+  "ct": 49,
+  "pt": 3182,
+  "text": "Answer: The character reported by Variety to have a significant new role in the film is Optimus Prime, the leader of the Autobots. The character is also mentioned by The Hollywood Reporter as having a notable scene involving a highway chase."
+ },
+ "98483ed5bda7f447221cfc3d": {
+  "ct": 42,
+  "pt": 264,
+  "text": "Which character from \"Transformers: Rise of the Beasts\" is reported by Variety to have a significant new role and is also mentioned by The Hollywood Reporter as having a notable scene involving a highway chase?"
+ },
+ "98da7bb6987514c6b413c660": {
+  "ct": 50,
+  "pt": 130,
+  "text": "1. What is the publisher of the 'Essentially Sports' article?\n2. Who is the author of the 'Essentially Sports' article?\n3. What is the name of the company that owns the 'Essentially Sports' article?"
+ },
+ "9beb02ea2e5e30632c3054e8": {
+  "ct": 60,
+  "pt": 3278,
+  "text": "Answer: No\n\nEvidence: The Verge article mentions that Apple believes in protecting its users' privacy and it also believes in Google. The TechCrunch article does not provide a direct comparison or consistency in portrayal regarding Apple's actions regarding its choice of search engine and browser options for iPhone users."
+ },
+ "9d228051f4eecc7332f754eb": {
+  "ct": 151,
+  "pt": 2784,
+  "text": "Answer: No\n\nEvidence: The passage states: \"William, then 15, and Harry, then 12, inquire over the phone when their mother will be coming back home from Paris. \"I'm coming home tomorrow, and I'm seeing you both tomorrow night,\" Diana replies in the episode, which also takes place on the same day as her fatal car crash later that evening. The boys then ask Diana whether she plans on marrying Dodi, considering their relationship has been plastered all over the tabloids. \"Well, you know better than to believe the papers,\" she tells William, before adding: \"I'm emphatically not going to marry Dodi. To be honest, I can't wait to come home.\""
+ },
+ "9eb0c5955391f9da71f841e7": {
+  "ct": 12,
+  "pt": 3505,
+  "text": "Answer: No\n\nEvidence: [1][2]"
+ },
+ "a2632a944456b0f24b17eec9": {
+  "ct": 256,
+  "pt": 3255,
+  "text": "Answer: No\n\nEvidence: [2] PASSAGE (Fortune, 2023-12-18): \"Ruby Franke is a devoted mother and is also a woman committed to constant improvement,\" Winward Law said in a statement. Franke initially believed that her co-defendant Jodi Hildebrandt \"had the insight to offer a path to continual improvement,\" but said that Hildebrandt \"took advantage of this quest and twisted it into something heinous.\" In the plea agreement, Franke admits that she tortured her son from May 22 through Aug. 30 by forcing him into hours of physical tasks, summer work outdoors without adequate water and \"repeated and serious sunburns\" that blistered. He was denied food or given very plain meals, and he was isolated from other people without access to books, notebooks or electronics. Under Utah law, second-degree aggravated child abuse can be charged if that person knowingly or intentionally inflicts serious physical injury to a child or causes or permits another to inflict serious physical injury to their child. Each charge carries a sentence of one to 15 years in prison. [4] PASSAGE (The Verge, 2023-10-25"
+ },
+ "a3e0f1f3d070897657a0c913": {
+  "ct": 78,
+  "pt": 145,
+  "text": "1. What was the focus of Travis Kelce's professional commitments before September 26, 2023, as reported by The Age?\n2. Did Travis Kelce's professional commitments change between the Yardbarker report before December 24, 2023, and the report from The Age before September 26, 2023?"
+ },
+ "a41e436e1fe76a7d0994e18d": {
+  "ct": 81,
+  "pt": 163,
+  "text": "1. What is the release date of the Valve Steam Deck OLED?\n2. Did the Engadget report on the Valve Steam Deck OLED on November 9, 2023, at 18:00:32, and the review on November 9, 2023, at 18:00:38, provide the same release date?"
+ },
+ "a7e42c7211b2f1d538789210": {
+  "ct": 72,
+  "pt": 3383,
+  "text": "Answer: No\n\nEvidence: The Verge's article suggests that Google has the capability to address issues with Android app distribution and in-app payment systems, while TechCrunch's first article implies that Google is being transparent with legal documents in its antitrust battle, and TechCrunch's second article accuses Google of anticompetitive behavior towards news publishers."
+ },
+ "a87b8d3c814ce7d4d777f47d": {
+  "ct": 157,
+  "pt": 3285,
+  "text": "Answer: Matt Huang\n\nEvidence: [3] PASSAGE (TechCrunch, 2023-12-15): Title: News publisher files class action antitrust suit against Google, citing AI\u2019s harms to their bottom line\nSource: TechCrunch\nPublished: 2023-12-15\n\nIn the complaint, Helena World Chronicle, which owns and publishes two weekly newspapers in Arkansas, argues that Google is \u201cstarving the free press\u201d by sharing publishers\u2019 content on Google, losing them \u201cbillions of dollars.\u201d In addition to new AI technologies, the suit points to Google\u2019s older question-and-answer technologies, like the \u201cKnowledge Graph\u201d launched in May 2012, as part of the problem."
+ },
+ "a8d55d03f68e11ed26db7c13": {
+  "ct": 8,
+  "pt": 2962,
+  "text": "Answer: Sam Bankman-Fried"
+ },
+ "a99cb835e43616722ee354b9": {
+  "ct": 34,
+  "pt": 2705,
+  "text": "Answer: Google\n\nEvidence: \"The complaint is available below. Helena World Chronicle, LLC v. Google LLC and Alphabet Inc by TechCrunch on Scribd\""
+ },
+ "acfaadb2db627809d3815f9a": {
+  "ct": 18,
+  "pt": 3191,
+  "text": "Answer: No\n\nEvidence: [1][2][3][4][5]"
+ },
+ "ada7c3ef94904b77fb77270d": {
+  "ct": 7,
+  "pt": 3497,
+  "text": "Answer: Insufficient information."
+ },
+ "af5819136930eb8fc404611a": {
+  "ct": 115,
+  "pt": 150,
+  "text": "1. What is the publisher of the article that claims Sam Bankman-Fried used Caroline Ellison as a front for secret access to customer funds at Alameda Research?\n2. What is the publisher of the article that focuses on allegations of Sam Bankman-Fried committing fraud for personal gain and facing a criminal trial for fraud and conspiracy, without mentioning Caroline Ellison's involvement?\n3. Who is the publisher of the article that discusses allegations of Sam Bankman-Fried committing fraud for personal gain and facing a criminal trial for fraud and conspiracy, without mentioning Caroline Ellison's involvement?"
+ },
+ "b1652034678a4575d8398480": {
+  "ct": 38,
+  "pt": 137,
+  "text": "1. What is the publisher of the Sporting News article?\n2. Who is the author of the Yardbarker article?\n3. What is the name of the Michigan football team?"
+ },
+ "b46f859f5d096aac9dda729b": {
+  "ct": 169,
+  "pt": 3186,
+  "text": "Answer: The Kentucky Wildcats.\n\nEvidence: [4] PASSAGE (CBSSports.com, 2023-10-13): Kentucky Wildcats: One of the most iconic college basketball programs in the nation, the Kentucky Wildcats should be an extremely popular betting option for Bluegrass State residents. The eight-time national champions have been led by legendary coach John Calipari since 2010 and they have appeared in four Final Fours during his tenure, recording a national title in 2012. The program's 2,021-637 all-time record is the best in college basketball history. Though best known for its basketball prowess, Kentucky has also found more success on the gridiron in recent years in the SEC, including a dozen bowl appearances since 2006."
+ },
+ "b48b2f2e2292ad084cf382fe": {
+  "ct": 52,
+  "pt": 284,
+  "text": "TechCrunch reports that the individual facing a criminal trial, whose alleged permissible withdrawal conditions to another trader were detailed by The Verge, and who admitted to being informed about a financial discrepancy after an intervention by Judge Lewis Kaplan, committed fraud for personal gain."
+ },
+ "b9461b1988c9681948e73691": {
+  "ct": 256,
+  "pt": 3135,
+  "text": "Answer: No\n\nEvidence: [4] PASSAGE (The Age, 2023-09-26): \"The first link between Swift and Kelce was established in 2016, when Kelce \u2013 who helped bring his team to Super Bowl victory in both 2020 and 2023 \u2013 played the classic game \u201cKiss, Marry, Kill\u201d. Speaking with AfterBuzz TV, Kelce was given the options of Swift, Katy Perry and Ariana Grande. He said he\u2019d ultimately kill Grande, marry Perry and kiss Swift. That was about six years ago, but it has more recently set tongues wagging as fans wondered how long the plan for them to meet has been in the works. Cruel Summer Fast-forward seven years, and things started to heat up. In July, speaking on the podcast he shares with his brother, New Heights, Kelce said he intended to give Swift a friendship bracelet with his number on it during her Eras Tour concert in Kansas City. Unfortunately, the bracelet never made it to her wrist or his digits to her phone.\n\n\"I was disappointed that she doesn't talk before or after her shows because she has to save her voice for the 44 songs she sings"
+ },
+ "bba1a2ec8b6dabf6c7bafa4b": {
+  "ct": 52,
+  "pt": 3310,
+  "text": "Answer: No\n\nEvidence: The CBSSports.com article mentions that Kenneth Walker III took four carries against the Rams before leaving with an oblique injury. However, the Sporting News article does not mention any specific injuries affecting Kenneth Walker III during a game."
+ },
+ "c10c78838dfd4e481a91ac36": {
+  "ct": 65,
+  "pt": 164,
+  "text": "1. Did Google manipulate search to maximize ad revenue after The Age reported on October 22, 2023?\n2. Did Google siphon off news publishers' content and ad revenue through anticompetitive means after TechCrunch reported on December 15, 2023?"
+ },
+ "c27038fa2781da6f0057089d": {
+  "ct": 41,
+  "pt": 123,
+  "text": "Which company is accused of harming news publishers' revenue through its business practices and has spent billions to maintain its default search engine status on various platforms, as reported by TechCrunch and The Verge?"
+ },
+ "c37db7a89d4c66a51248b722": {
+  "ct": 7,
+  "pt": 3135,
+  "text": "Answer: Insufficient information."
+ },
+ "c7084dfae61fc1b60b385733": {
+  "ct": 30,
+  "pt": 312,
+  "text": "Has there been a consensus on Sam Bankman-Fried's portrayal as trustworthy and influential across the reports from The Verge and TechCrunch?"
+ },
+ "c8189d0c3bd5cff1e138aaac": {
+  "ct": 7,
+  "pt": 3522,
+  "text": "Answer: Insufficient information."
+ },
+ "ca0aa3c0cbcc438d01367882": {
+  "ct": 49,
+  "pt": 268,
+  "text": "Does the 'The Independent - Life and Style' article from 2023-11-17, which discusses Prince William's emotional state regarding Princess Diana's death, contradict the events depicted in 'The Crown season six'?"
+ },
+ "ccebb9aa37ac0dcee7d40545": {
+  "ct": 5,
+  "pt": 3118,
+  "text": "Answer: Taylor Swift"
+ },
+ "cdebd50ddf6df25dfd31cbca": {
+  "ct": 77,
+  "pt": 3384,
+  "text": "Answer: No\n\nEvidence: [1][4]\n\nThe Verge's article suggests that Google has the capability to address issues with Android app distribution and in-app payment systems, while TechCrunch's first article implies that Google is being transparent with legal documents in its antitrust battle, and TechCrunch's second article accuses Google of anticompetitive behavior towards news publishers."
+ },
+ "cecc50d2702a51b7a8fe1b5e": {
+  "ct": 69,
+  "pt": 3074,
+  "text": "Answer: No\n\nEvidence: The Age reported that Google manipulates Search to maximize ad revenue, while TechCrunch reported that Google \"siphons off\" news publishers' content and ad revenue through anticompetitive means. These two statements describe different aspects of Google's alleged anticompetitive behavior, but they are not consistent."
+ },
+ "ced1551d91927a75fd3ff308": {
+  "ct": 63,
+  "pt": 3490,
+  "text": "Answer: No\n\nEvidence: The first TechCrunch article claims that Google's Gemini has superior architecture and capabilities, while the second article accuses Google of anticompetitive behavior towards news publishers. The third TechCrunch article depicts Google negatively by portraying it as the antagonist in the Epic v. Google trial."
+ },
+ "cf4e30d080dfaf5924917e7b": {
+  "ct": 34,
+  "pt": 280,
+  "text": "Which character from a film directed by Raju Lulla, portrayed by Sridevi, has been honored for its cultural significance and received a posthumous award?"
+ },
+ "d07ddfaf86a1e018984a4521": {
+  "ct": 56,
+  "pt": 148,
+  "text": "1. Who is the celebrity recognized by 'The Independent - Life and Style' as Time's Person of the Year?\n2. Which team's tight end is rumored to be romantically linked with this celebrity?\n3. What team did this celebrity support at Arrowhead Stadium?"
+ },
+ "d4b4d5dce6e425ae9aedb509": {
+  "ct": 136,
+  "pt": 3036,
+  "text": "Answer: No\n\nEvidence: The passage states: \"The goal is to tell the algorithm whatever it needs to hear for a site to appear as high up as possible in search results, leveraging Google's supposed objectivity to lure people in and then, usually, show them some kind of advertising. Voil\u00e0: a business model! Over time, SEO techniques have spread and become insidious, such that googling anything can now feel like looking up 'sneaker' in the dictionary and finding a definition that sounds both incorrect and suspiciously as though it were written by someone promoting Nike (\"footwear that allows you to just do it!\"). Perhaps this is why\""
+ },
+ "d9b131f873b127d8460ce3d8": {
+  "ct": 84,
+  "pt": 3288,
+  "text": "Answer: No\n\nEvidence: The Guardian's report on December 12, 2023, did not contradict the Sporting News report regarding the performance and future outlook of Manchester United. Both reports were discussing the same team and the same season, but the Guardian's report focused on the team's performance in the Champions League, while the Sporting News report was discussing the team's financial situation and future outlook."
+ },
+ "db94f78d099ac508d74a2aa7": {
+  "ct": 64,
+  "pt": 145,
+  "text": "Who is facing a criminal trial as reported by TechCrunch, whose alleged permissible withdrawal conditions to another trader were detailed by The Verge, and who, after an intervention by Judge Lewis Kaplan, admitted to being informed about a financial discrepancy, with the same source also alleging that this person committed fraud for personal gain?"
+ },
+ "dc00dfdea8ce82a2cdb76b2c": {
+  "ct": 65,
+  "pt": 289,
+  "text": "Did the articles from The Verge and TechCrunch on Apple's search engine and browser choices for iPhone users published on September 26, 2023, and October 31, 2023, respectively, present consistent information about Apple's actions regarding its search engine and browser options?"
+ },
+ "dde1a0317ed70e74bb4059a4": {
+  "ct": 28,
+  "pt": 289,
+  "text": "Did TechCrunch and The Age consistently report on Google's alleged anticompetitive behavior regarding search manipulation and content siphoning?"
+ },
+ "ddf6b9021a09838e06334e93": {
+  "ct": 7,
+  "pt": 3476,
+  "text": "Answer: Insufficient information."
+ },
+ "de00725beaf44609fd05e93d": {
+  "ct": 73,
+  "pt": 152,
+  "text": "Who is the individual associated with the cryptocurrency industry who, according to articles from The Verge and TechCrunch, presented himself as trustworthy before his company's collapse, admitted to being informed about financial discrepancies after judicial intervention, was alleged to have instructed a colleague to use customer funds to repay debts, and is accused by the prosecution of committing fraud for personal gain?"
+ },
+ "de0a12dc4e8ec22e4613a5b1": {
+  "ct": 23,
+  "pt": 283,
+  "text": "What is the difference in the release date reported between the two Engadget articles on the Valve Steam Deck OLED?"
+ },
+ "e32e32c20e9d2b7404ca74ce": {
+  "ct": 37,
+  "pt": 127,
+  "text": "What is the publisher of the article discussing Ruby Franke's daughter?\nWhat is the publisher of the article discussing Catherine Tan?\nWhat is the publisher of the article discussing abuse justification?"
+ },
+ "e3814ad2b6a6adf38b4a2af3": {
+  "ct": 7,
+  "pt": 3477,
+  "text": "Answer: Insufficient information."
+ },
+ "e55fc9127a364a477fd462cc": {
+  "ct": 94,
+  "pt": 3340,
+  "text": "Answer: Sam Bankman-Fried\n\nEvidence: The passage states: \"FTX co-founder and former CTO Gary Wang, and Alameda Research\u2019s former CEO, Caroline Ellison, both pleaded guilty in December 2022 to federal criminal charges in relation to the FTX collapse. They\u2019re also facing civil penalties from the U.S. Securities and Exchange Commission (SEC) and Commodity Futures Trading Commission (CFTC) alongside the criminal charges.\""
+ },
+ "e7fb4f88d48183b14faf2d28": {
+  "ct": 28,
+  "pt": 151,
+  "text": "What is the first letter of the exclusive airport lounge access for American Express Platinum cardholders and the city where American Express headquarters is located?"
+ },
+ "e8a5cc79adaaee1bc90df7e1": {
+  "ct": 4,
+  "pt": 3372,
+  "text": "Answer: Google"
+ },
+ "e94b390864faec64d8a416a4": {
+  "ct": 256,
+  "pt": 3491,
+  "text": "Answer: Sam Bankman-Fried\n\nEvidence: [3] PASSAGE (Fortune, 2023-10-04): \"Moreover, Bankman-Fried allegedly directed employees to conceal the flow of money into FTX\u2019s coffers and forged financial documents distributed to lenders and investors. \u201cThe defendant lied to the world,\u201d Rehn alleged. \"And who was this defendant? Not a crypto \u201cboy\u201d genius, as so many in the media (Fortune included) have written, but a \u201cman\u201d who \u201cstole billions of dollars from thousands of victims,\u201d Rehn said. \"You will see the full picture.\u201d\u2026or a well-meaning founder? But Bankman-Fried, whose cheekbones were more prominent after spending about seven weeks in a Brooklyn prison, was no liar, according to Mark Cohen, one of his lawyers. \"Sam didn\u2019t defraud anyone,\" he said early on in his opening statement. \"What the jury will see is a nerdy startup founder who acted in \u201cgood faith,\u201d not the prosecution\u2019s \u201ccartoon of a villain.\u201d (Cohen repeatedly harped on Bankman-Fried\u2019s allegedly good-faith actions throughout his address to the jury.)\" Alameda was not subterr"
+ },
+ "ea5a46c48c6ea386d1b78a57": {
+  "ct": 52,
+  "pt": 3241,
+  "text": "Answer: M\n\nEvidence: \"M-KOPA is a company that provides solar energy solutions, and it was highlighted for its innovative approach in one article. In another article, it was mentioned for its significant impact on the lives of low-income households.\""
+ },
+ "eb84704184b0d82e5fd8c5e9": {
+  "ct": 44,
+  "pt": 3017,
+  "text": "Answer: Panasonic\n\nEvidence: \"Panasonic, a key supplier to a major electric vehicle manufacturer, announced both an investment plan to boost battery production and a breakthrough in battery technology that could significantly extend electric vehicle range.\""
+ },
+ "ed340280bb5c85a7cf194867": {
+  "ct": 80,
+  "pt": 3319,
+  "text": "Answer: No\n\nEvidence: \"Scott Hurff doesn\u2019t always write about product design; but when he does he is able to share his perspective as someone who\u2019s also a product maker and designer.\"\n\nThis passage indicates that Scott Hurff's perspective on product design is more focused on the personal experience of being a product maker and designer, as opposed to the role of decision-making in product design."
+ },
+ "ee532944b715b77b9a6cf006": {
+  "ct": 47,
+  "pt": 141,
+  "text": "What is the first letter of the alphabet used in the name of the M-KOPA product that was featured in a BBC News article for its innovative solar energy solution and in a Bloomberg feature for its impact on low-income households?"
+ },
+ "ef088489cdf29e278a284c83": {
+  "ct": 49,
+  "pt": 279,
+  "text": "What is the timeline of changes in Google's market influence and competitive practices as reported by TechCrunch and The Verge from September 26, 2023, to December 15, 2023?"
+ },
+ "f1eaac9209c350d1d75afa83": {
+  "ct": 35,
+  "pt": 3493,
+  "text": "Answer: Sridevi\n\nEvidence: The passage mentions that Sridevi was honored posthumously for her cultural impact and that a special award was given to her."
+ },
+ "f5f31d8b3c75126f3c725d9b": {
+  "ct": 171,
+  "pt": 3345,
+  "text": "Answer: No\n\nEvidence: The Engadget review of the Valve Steam Deck OLED published on November 9, 2023, at 18:00:38, states: \"The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day.\" This indicates that the release date was November 16th, 2023, at 1pm ET, which is different from the Engadget report on the Valve Steam Deck OLED published on November 9, 2023, at 18:00:32, which states: \"The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day.\""
+ },
+ "fa0444254e5d52f45837fd13": {
+  "ct": 51,
+  "pt": 3475,
+  "text": "Answer: No\n\nEvidence: The article mentions that the mayor of Cancun is overseeing the implementation of sustainable practices to address the ecological concerns raised by the increased number of visitors. However, it does not provide the first initial of the mayor's name."
+ },
+ "fa1095e86edbdad24346019f": {
+  "ct": 78,
+  "pt": 136,
+  "text": "1. What is the first initial of the mayor of Cancun who is overseeing sustainable practices to address ecological concerns raised by increased tourism?\n2. Who is the mayor of Cancun who is implementing sustainable practices to address ecological concerns raised by increased tourism?\n3. What is the first initial of the mayor of Cancun who is overseeing sustainable practices to address ecological concerns raised by increased tourism?"
+ },
+ "fb54d2dd81706f802b41ea41": {
+  "ct": 68,
+  "pt": 3385,
+  "text": "Answer: A\n\nEvidence: \"The New York Times article discusses the exclusive airport lounge benefits of the American Express Platinum card, which starts with the letter 'A' as the first letter of the airport. The Wall Street Journal report mentions the annual fee changes for the same card, which starts with the letter 'A' as well.\""
+ },
+ "fbf3ea8ba477f4367028f631": {
+  "ct": 32,
+  "pt": 134,
+  "text": "Which individual is accused of using FTX customer funds to buy out Binance and is alleged to have committed these acts for wealth, power, and influence?"
+ },
+ "fc62790ab490fe0443c1725a": {
+  "ct": 244,
+  "pt": 3262,
+  "text": "Answer: No.\n\nEvidence: [4] The Wolverines played to win the game. Ohio State, not so much. The Buckeyes settled for a 52-yard field goal late in the first half, which Jayden Fielding missed wide left. Even when Ohio State tied the score at 17-17 with 6:08 left in the third quarter on an up-tempo drive that featured eight straight run plays and a TreVeyon Henderson touchdown, Michigan answered. The Wolverines scored on every drive in the second half \u2013 three field goals and a touchdown. \"The job is not finished,\" McCarthy said. \"We've been here before.\" \"We've been going through things all year, so we know how to stick together and play for each other and always have our brother's back,\" Corum said. They have, and the last two years ended with victories in the Big Ten championship game before losses to Georgia and TCU in the CFP semifinals. The NCAA investigation will continue, but if Saturday proved anything, the Wolverines will play out the rest of the season on their terms. This Michigan story is far from over, and Harbaugh returns Monday."
+ },
+ "fc63c7deca7d618ae787eb03": {
+  "ct": 62,
+  "pt": 126,
+  "text": "1. What is Scott Hurff's perspective on product design as discussed in TechCrunch?\n2. How does Scott Hurff's TechCrunch article on product design differ from another TechCrunch article?\n3. In what article does Scott Hurff discuss the role of decision-making in product design?"
+ },
+ "fc824a0a399f3fb8fc8cb749": {
+  "ct": 47,
+  "pt": 155,
+  "text": "1. What is the publisher of TechCrunch?\n2. Who is the author of the report on the UK's policy inconsistency?\n3. What is the date of the article on the growth of the tech industry in Palestine?"
+ },
+ "fc89cefd84be8cec862ee284": {
+  "ct": 32,
+  "pt": 148,
+  "text": "What is the first initial of PlayLab, Inc.'s CEO who has been instrumental in securing the latest funding round and leading the company's growth strategy?"
+ },
+ "fe2196341aad8f2de5bd1c84": {
+  "ct": 256,
+  "pt": 3135,
+  "text": "Answer: No\n\nEvidence: [3] PASSAGE (Sporting News, 2023-12-03): The NFL playoff race is heating up as the calendar flips to December, the penultimate month of the 2023 regular season. With only six weeks of games left through Week 18, 14 teams are looking to position themselves well as either division leaders or wild-card hopefuls. Although there are some dominant teams headed to a return to the playoffs, most scenarios are in flux with seeding and potential entrants. Here's a look at the updated NFL playoff picture during a 13-game slate with six teams on bye, now after Week 13:\n\nPASSAGE (Sporting News, 2023-12-03): The NFL playoff race is heating up as the calendar flips to December, the penultimate month of the 2023 regular season. With only six weeks of games left through Week 18, 14 teams are looking to position themselves well as either division leaders or wild-card hopefuls. Although there are some dominant teams headed to a return to the playoffs, most scenarios are in flux with seeding and potential entrants. Here's a look at"
+ },
+ "fff470877ede4ca3b4310006": {
+  "ct": 145,
+  "pt": 3524,
+  "text": "Answer: No, there was no change in the portrayal of Google's market influence and competitive practices between the report from The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the online search market and the government's antitrust claims against the company. The Verge report highlights Google's deal with Apple, while the TechCrunch report discusses the broader antitrust lawsuit against Google. Both reports present Google as a dominant player in the market, albeit with different angles and details."
+ }
+}

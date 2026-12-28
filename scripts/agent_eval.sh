@@ -38,9 +38,9 @@ docker ps --format '{{.Names}}' | grep -qx pv-postgres || docker run -d --name p
   -p 127.0.0.1:5536:5432 -e POSTGRES_USER=provenant -e POSTGRES_PASSWORD=provenant -e POSTGRES_DB=provenant \
   pgvector/pgvector:pg16
 for _ in $(seq 60); do docker exec pv-postgres pg_isready -q -h 127.0.0.1 -U provenant && break; sleep 1; done
-docker ps --format '{{.Names}}' | grep -qx pv-llm || docker run -d --name pv-llm --memory 4g \
+docker ps --format '{{.Names}}' | grep -qx pv-llm || docker run -d --name pv-llm --memory 6g \
   -p 127.0.0.1:8080:8080 -v "$MODELS":/models:ro "$SERVER" \
-  -m "/models/$MODEL" --host 0.0.0.0 --port 8080 -c 8192 -np 1 -t 4 --alias qwen2.5-1.5b-instruct
+  -m "/models/$MODEL" --host 0.0.0.0 --port 8080 -c 8192 -np 1 -t 4 --cache-ram 0 --alias qwen2.5-1.5b-instruct
 for _ in $(seq 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
 
 # The current pipeline reads the graph. The agent and the control read pgvector.
