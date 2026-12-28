@@ -15,6 +15,8 @@ The scores are in [`results/SCORECARD.md`](results/SCORECARD.md), which `python 
 | The record shows changes | `provenant.audit`, `tests/test_sanctions.py` | `python -m provenant.sanctions verify` |
 | Timestamp of the newest record | `service.anchor` (OpenTimestamps) | `python -m provenant.sanctions anchor` |
 
+An AI review with no earlier context then broke the first version. It found missed short names and titles. It found NO MATCH for unchecked input, unsafe file reading and a weak log check. Each has a test in `tests/test_sanctions.py`.
+
 Not shown: no real business has used it yet. No false-alarm measure on people's names. No legal review.
 
 ## Scope

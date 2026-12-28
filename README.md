@@ -40,28 +40,45 @@ uv run python -m provenant.sanctions serve
 | Check a whole customer file | Upload a CSV, or `python -m provenant.sanctions batch in.csv out.csv` |
 | See only what is new since last month | Add `--since last-month.csv` |
 | Record that a person looked and decided | The web page. The record is added, never changed. |
-| Prove that the record was not rewritten | `python -m provenant.sanctions verify`, then `anchor` |
+| Show that the record was not changed or cut | `python -m provenant.sanctions anchor`, later `verify` |
 | Let an AI agent ask | `claude mcp add sanctions -- uv run python -m provenant.sanctions mcp` |
 
 `anchor` writes a fingerprint of the record to a public timestamp service that uses Bitcoin
-([OpenTimestamps](https://opentimestamps.org)). Only the fingerprint leaves your computer. It shows that the
-records existed at that time, so nobody can quietly delete the newest ones.
+([OpenTimestamps](https://opentimestamps.org)). Only the fingerprint leaves your computer. `verify` then fails
+if a timestamped record is changed or missing. Keep a copy of the `anchors` folder somewhere else: a person who
+deletes both the log and the folder leaves nothing to check.
+
+## The four answers
+
+| Answer | Meaning |
+|---|---|
+| **STRONG MATCH** | The names are all but the same, or a document number is the same. Stop and check. |
+| **POSSIBLE MATCH** | Close enough that a person must look. |
+| **NO MATCH** | No listed name is close enough. This is not clearance. |
+| **NOT CHECKED** | The input could not be checked, for example a name with no Latin letters. |
+
+A check also warns you when a list is more than 7 days old, or when a number or type you typed was not used.
 
 ## How good is it
 
 <!-- SCREEN:START -->
 | Method | Listed names found | Found when spelled differently | False alarms |
 |---|---|---|---|
-| Exact lookup, as in a spreadsheet | 59.8% | 0.0% | 0.00% |
-| Plain fuzzy matching | 74.3% | 36.1% | 0.99% |
-| **This tool** | 77.7% | 44.6% | 0.59% |
+| Exact lookup, as in a spreadsheet | 59.7% | 0.0% | 0.00% |
+| Plain fuzzy matching, 1% budget | 74.4% | 36.6% | 0.95% |
+| **This tool, STRONG level**, 1% budget | 76.0% | 40.5% | 0.63% |
+| Plain fuzzy matching, 2% budget | 74.7% | 37.3% | 1.62% |
+| **This tool, every flag (POSSIBLE and up)**, 2% budget | 79.3% | 48.6% | 1.38% |
 
-Measured on 696 test cases where one government's spelling is searched in the other's list, and on 2530 real UK companies for false alarms. One check takes 3.57 ms at the median. Full report: `results/screening/report.md`.
+Measured on 704 test cases where one government's spelling is searched in the other's list, and on 2530 real UK companies for false alarms. A listed person asked by first and family name only is flagged 96.8% of the time. One check takes 3.38 ms at the median. Full report: `results/screening/report.md`.
 <!-- SCREEN:END -->
 
-The test uses no invented names. About 700 people, companies and ships are on both lists, linked by a passport,
-registration or ship number. The two governments often spell them differently. All settings were chosen on one
-half of these cases, and the other half was measured once.
+The test uses no invented names. Several hundred people, companies and ships are on both lists, linked by a
+passport, registration or ship number. The two governments often spell them differently. A script chooses each
+threshold on one half of these cases and measures on the other half.
+
+An independent review found names that the first version missed, such as a person typed without their middle
+name. The rules were then changed. So the second half is no longer an untouched test.
 
 **Read this too:**
 

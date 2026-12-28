@@ -31,7 +31,7 @@ Say: "Names change. The ship number does not."
 
 ## 4. Honest numbers (1:30 to 2:00)
 
-Show the table in `README.md`. Say: "It finds more than plain fuzzy matching with fewer false alarms. Most of
-what it still misses is renamed ships. Vector search did not help, so I did not use it."
+Show the table in `README.md`. Say: "At the same false alarm budget it finds more than plain fuzzy matching.
+A review broke my first version, and I show what changed. Vector search did not help, so I did not use it."
 
 Stop: `docker compose -f deploy/screening/compose.yml down`.

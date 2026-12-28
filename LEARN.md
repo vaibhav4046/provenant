@@ -26,14 +26,20 @@ Read this first. It is the product that a person can use.
 
 **5-year-old.** Each page of the diary has a secret number made from the page before. You also post a photo of the last page where everyone can see the date.
 
+## E. What a review found, and the lesson
+
+**Engineer.** The first version passed its tests and its evaluation, and still answered NO MATCH for listed people typed without a middle name. The evaluation only asked full official names, so it could not see this. Fixes: partial person names, titles, legal forms, number formats, and a fourth answer, NOT CHECKED.
+
+**5-year-old.** You tested your net only with big fish. A friend dropped in small fish, and they swam through.
+
 ## Ten interview questions on this product
 
 1. **Who uses it?** A small firm or charity that checks customers and suppliers against sanctions lists.
 2. **Why not a language model?** The job is matching names. A model would be slower, could invent, and would send customer names out.
 3. **Why not vector search?** I measured it. It found nothing more, so it does not ship.
 4. **What does it miss?** Mostly ships with a new name. They need the ship number.
-5. **How did you avoid tuning on the test set?** Rules and thresholds were chosen on the development half.
-6. **What is a false alarm here, and how do you measure it?** A flag on a company that is not listed. I sample 5,000 from 5.2 million real ones.
+5. **Did you tune on the test set?** A script picks thresholds on the development half. Later rules answered review failures. So the test half is used.
+6. **What is a false alarm, and how is it measured?** A flag on a company that is not listed. I sample 5,000 from 5.2 million real ones.
 7. **Why is 77% not 100%?** Some pairs have no name in common. Also, a link by number can be wrong.
 8. **What would you do next?** Test on people's names, add transliteration, and add a second reviewer for strong matches.
 9. **Why Bitcoin timestamps, not a private blockchain?** The only need is a public date for one hash. A private chain would prove nothing to an outsider.

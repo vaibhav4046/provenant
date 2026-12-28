@@ -12,8 +12,11 @@ main name; the index holds only the other government's list. Nothing is made up 
 False alarms: 5,000 active UK company names (Companies House, sampled from all of them), checked against both
 lists. A company whose name is exactly a listed name is counted apart.
 
-Fair comparison: for each method the threshold is the lowest one that keeps false alarms at or under 1% on the
-development half. Detection and false alarms are then measured on the other half.
+Fair comparison: for each method and level, the threshold is the lowest one that keeps false alarms at or under
+the level's budget on the development half (strong 1%, possible 2%). Detection and false alarms are measured on
+the other half. The product must use exactly the two thresholds chosen for it here: --check fails if not.
+
+Short names: every UK-listed person whose main name has three or more words, asked by first and family name only.
 """
 
 from __future__ import annotations
@@ -45,7 +48,7 @@ COMPANIES = ROOT / "data" / "screening" / "uk-companies-sample.txt.gz"
 OUT = ROOT / "results" / "screening"
 README = ROOT / "README.md"
 START, END = "<!-- SCREEN:START -->", "<!-- SCREEN:END -->"
-BUDGET = 0.01  # false alarms allowed on the development half
+BUDGETS = {"strong": 0.01, "possible": 0.02}  # false alarms allowed on the development half, by level
 GRID = [x / 2 for x in range(100, 201)]  # 50.0 to 100.0
 EMBEDDING = "BAAI/bge-small-en-v1.5"
 LABELS = {
@@ -183,7 +186,7 @@ def evaluate(entries: list[Entry], sample: list[str], names: list[str], vectors:
         "linked_cases_spelled_differently": sum(c["differs"] for c in cases),
         "companies": len(sample),
         "companies_with_exactly_a_listed_name": len(listed),
-        "false_alarm_budget": BUDGET,
+        "false_alarm_budgets": BUDGETS,
         "methods": {},
     }
     for name in names:
@@ -198,42 +201,50 @@ def evaluate(entries: list[Entry], sample: list[str], names: list[str], vectors:
         alarms = [s for s, _ in scores_for(name, full, vectors)(clean, [None] * len(clean))]
         dev_alarms = [s for s, h in zip(alarms, halves, strict=True) if h == "dev"]
         test_alarms = [s for s, h in zip(alarms, halves, strict=True) if h == "test"]
-        threshold = next((t for t in GRID if rate([s >= t for s in dev_alarms]) <= BUDGET), 100.0)
 
-        def detected(limit: float, part: str, differs: bool | None = None, found: list = found) -> float:
+        def detected(limit: float, differs: bool | None = None, found: list = found) -> float:
             return rate(
                 [
                     s >= limit and s > 0
                     for (s, _), c in zip(found, cases, strict=True)
-                    if c["half"] == part and (differs is None or c["differs"] == differs)
+                    if c["half"] == "test" and (differs is None or c["differs"] == differs)
                 ]
             )
 
-        method: dict[str, Any] = {
-            "threshold": threshold,
-            "test_found": detected(threshold, "test"),
-            "test_found_when_spelled_differently": detected(threshold, "test", True),
-            "test_false_alarms": rate([s >= threshold for s in test_alarms]),
+        levels = {}
+        for level, budget in BUDGETS.items():
+            threshold = next((t for t in GRID if rate([s >= t for s in dev_alarms]) <= budget), 100.0)
+            levels[level] = {
+                "threshold": threshold,
+                "test_found": detected(threshold),
+                "test_found_when_spelled_differently": detected(threshold, True),
+                "test_false_alarms": rate([s >= threshold for s in test_alarms]),
+            }
+        result["methods"][name] = {
+            "levels": levels,
             "test_search_reached_the_entry": rate(
                 [hit for (_, hit), c in zip(found, cases, strict=True) if c["half"] == "test"]
             ),
         }
-        if name == "hybrid":
-            method["at_product_thresholds"] = {
-                label: {
-                    "threshold": value,
-                    "test_found": detected(value, "test"),
-                    "test_found_when_spelled_differently": detected(value, "test", True),
-                    "test_false_alarms": rate([s >= value for s in test_alarms]),
-                }
-                for label, value in (("possible", POSSIBLE), ("strong", STRONG))
-            }
-        result["methods"][name] = method
-        print(f"{name}: {json.dumps(method)}", flush=True)
+        print(f"{name}: {json.dumps(result['methods'][name])}", flush=True)
     result["test_cases"] = sum(c["half"] == "test" for c in cases)
     result["test_cases_spelled_differently"] = sum(c["half"] == "test" and c["differs"] for c in cases)
     result["test_companies"] = halves.count("test")
+    result["short_names"] = short_names(by_source["UK"], full)
     return result
+
+
+def short_names(uk: list[Entry], full: Index) -> dict[str, Any]:
+    """How often a listed person is flagged when asked by first and family name only."""
+    at = {(e.source, e.ref): i for i, e in enumerate(full.entries)}
+    ours = Ours(full, "hybrid")
+    hits = []
+    for e in uk:
+        words = e.primary.split()
+        if e.kind == "person" and len(words) >= 3:
+            score, _ = ours.best(f"{words[0]} {words[-1]}", at[(e.source, e.ref)])
+            hits.append(score >= POSSIBLE)
+    return {"persons": len(hits), "flagged": rate(hits)}
 
 
 def latency(entries: list[Entry], sample: list[str]) -> dict[str, float]:
@@ -247,9 +258,30 @@ def latency(entries: list[Entry], sample: list[str]) -> dict[str, float]:
             "p95_ms": round(float(np.percentile(times, 95)), 2)}  # fmt: skip
 
 
+ROWS = (
+    ("exact", "possible", "Exact lookup, as in a spreadsheet"),
+    ("plain_fuzzy", "strong", "Plain fuzzy matching, 1% budget"),
+    ("hybrid", "strong", "**This tool, STRONG level**, 1% budget"),
+    ("plain_fuzzy", "possible", "Plain fuzzy matching, 2% budget"),
+    ("hybrid", "possible", "**This tool, every flag (POSSIBLE and up)**, 2% budget"),
+)
+
+
+def table(r: dict[str, Any]) -> list[str]:
+    out = ["| Method | Listed names found | Found when spelled differently | False alarms |", "|---|---|---|---|"]
+    for name, level, label in ROWS:
+        m = r["methods"][name]["levels"][level]
+        out.append(
+            f"| {label} | {m['test_found']:.1%} | {m['test_found_when_spelled_differently']:.1%} | "
+            f"{m['test_false_alarms']:.2%} |"
+        )
+    return out
+
+
 def page(report: dict[str, Any]) -> str:
     r = report["result"]
     versions = ", ".join(f"{k} {v['fetched_at'][:10]} ({v['entries']} entries)" for k, v in report["lists"].items())
+    t = report["latency"]
     lines = [
         "# Screening accuracy on real data",
         "",
@@ -257,26 +289,25 @@ def page(report: dict[str, Any]) -> str:
         f"Lists: {versions}.",
         f"Finding cases: {r['linked_cases']} (test half {r['test_cases']}; spelled differently "
         f"{r['test_cases_spelled_differently']}). False alarms: {r['test_companies']} real UK companies (test half).",
-        f"Each method may raise at most {BUDGET:.0%} false alarms on the development half.",
+        "Thresholds are chosen on the development half, within the budget shown. All figures are the test half.",
         "",
-        "| Method | Found | Found when spelled differently | False alarms | Threshold |",
-        "|---|---|---|---|---|",
+        *table(r),
+        "",
+        "## Every method",
+        "",
+        "| Method | Level | Threshold | Found | Spelled differently | False alarms |",
+        "|---|---|---|---|---|---|",
     ]
     for name, m in r["methods"].items():
-        lines.append(
-            f"| {LABELS[name]} | {m['test_found']:.1%} | {m['test_found_when_spelled_differently']:.1%} | "
-            f"{m['test_false_alarms']:.2%} | {'-' if name == 'exact' else m['threshold']} |"
-        )
-    lines += ["", "## The product at its own thresholds (test half)", "",
-              "| Verdict | Score at least | Found | Found when spelled differently | False alarms |",
-              "|---|---|---|---|---|"]  # fmt: skip
-    for label, m in r["methods"]["hybrid"]["at_product_thresholds"].items():
-        lines.append(
-            f"| {label.title()} match | {m['threshold']:.0f} | {m['test_found']:.1%} | "
-            f"{m['test_found_when_spelled_differently']:.1%} | {m['test_false_alarms']:.2%} |"
-        )
-    t = report["latency"]
+        for level, v in m["levels"].items():
+            lines.append(
+                f"| {LABELS[name]} | {level} | {'-' if name == 'exact' else v['threshold']} | {v['test_found']:.1%} | "
+                f"{v['test_found_when_spelled_differently']:.1%} | {v['test_false_alarms']:.2%} |"
+            )
     lines += [
+        "",
+        f"Short names: {r['short_names']['flagged']:.1%} of {r['short_names']['persons']} UK-listed persons with "
+        "three or more name words are flagged when asked by first and family name only.",
         "",
         f"One check takes {t['p50_ms']} ms at the median and {t['p95_ms']} ms at p95 on {report['machine']}.",
         "",
@@ -284,14 +315,15 @@ def page(report: dict[str, Any]) -> str:
         "",
         "- Joining word search and letter search reaches a few more entries. It did not find more of them at the "
         "threshold than word search alone. Vector search did not help either, so the product does not use it.",
-        "- The name rules (filler words, particles, contained names) and both thresholds were chosen on the "
-        "development half only.",
+        "- The name rules were written while looking at development cases and at failures that a review found. "
+        "The test half was measured before the review rules were added, so it is no longer untouched.",
         "",
         "## What these numbers do not show",
         "",
         "- A link by identifier can be wrong, and some pairs are renamed ships. They are not removed by hand.",
-        "- Names in other alphabets are matched only as written in the list. Nothing is transliterated.",
+        "- Names in other alphabets are not transliterated. Such input is answered NOT CHECKED or matched as written.",
         "- False alarms are measured on company names, not on people's names.",
+        "- Misspelled short names, initials and nicknames are not measured.",
         f"- {r['companies_with_exactly_a_listed_name']} sampled companies have exactly a listed name. "
         "A person must check such a case; it is not counted as a false alarm.",
     ]
@@ -301,19 +333,14 @@ def page(report: dict[str, Any]) -> str:
 def with_block(text: str, report: dict[str, Any]) -> str:
     """The results table in README.md. This script writes it, so that no number is typed by hand."""
     r = report["result"]
-    head_row = "| Method | Listed names found | Found when spelled differently | False alarms |"
-    rows = [START, head_row, "|---|---|---|---|"]
-    for name, label in (("exact", "Exact lookup, as in a spreadsheet"), ("plain_fuzzy", "Plain fuzzy matching"),
-                        ("hybrid", "**This tool**")):
-        m = r["methods"][name]
-        rows.append(f"| {label} | {m['test_found']:.1%} | {m['test_found_when_spelled_differently']:.1%} | "
-                    f"{m['test_false_alarms']:.2%} |")
     t = report["latency"]
+    rows = [START, *table(r)]
     rows += [
         "",
         f"Measured on {r['test_cases']} test cases where one government's spelling is searched in the other's list, "
-        f"and on {r['test_companies']} real UK companies for false alarms. One check takes {t['p50_ms']} ms at the "
-        "median. Full report: `results/screening/report.md`.",
+        f"and on {r['test_companies']} real UK companies for false alarms. A listed person asked by first and family "
+        f"name only is flagged {r['short_names']['flagged']:.1%} of the time. One check takes {t['p50_ms']} ms at "
+        "the median. Full report: `results/screening/report.md`.",
         END,
     ]
     head, rest = text.split(START, 1)
@@ -345,6 +372,11 @@ def main() -> int:
             k: v for k, v in result.items() if k != "methods"
         }
         readme = README.read_text(encoding="utf-8")
+        chosen = got["hybrid"]["levels"]
+        used = {"strong": STRONG, "possible": POSSIBLE}
+        if wrong := {k: (v, chosen[k]["threshold"]) for k, v in used.items() if chosen[k]["threshold"] != v}:
+            print(f"CHECK FAIL: the product's thresholds are not the chosen ones (used, chosen): {wrong}")
+            return 1
         ok = want == got and same_rest and with_block(readme, saved) == readme
         print("CHECK PASS" if ok else "CHECK FAIL: the committed numbers do not reproduce")
         return 0 if ok else 1
