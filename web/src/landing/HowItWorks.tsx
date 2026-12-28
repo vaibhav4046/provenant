@@ -100,7 +100,7 @@ const PROOF_CARDS = [
   {
     label: "MultiHop-RAG Hit@4",
     value: "78.8% vs 58.6%",
-    detail: "Graph traversal finds the right articles 20.1 points more often than vector RAG.",
+    detail: "Graph traversal beats vector RAG by 20.1 points. Plain keyword search scores 80.1%, a tie.",
     tone: "blue" as const,
   },
   {

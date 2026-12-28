@@ -9,7 +9,7 @@ Written in ASD-STE100 Simplified Technical English. Each number in this file has
 ## Results at a glance
 
 - **Beats vector RAG on the same text:** `57.6%` vs `50.6%` on `500` questions (`+7.0` points, 95% CI `+2.6` to `+11.4`). This uses the lenient official rule. With exact match: `58.0%` vs `52.0%`, and reranked RAG `58.2%`.
-- **Finds the right evidence most often:** `78.8%` hit@4, vs `58.6%` for vector RAG and `70.3%` for reranked RAG.
+- **Finds evidence better than vector search, but no better than plain keyword search:** `78.8%` hit@4, vs `58.6%` for vector RAG, `70.3%` for reranked RAG and `80.1%` for keyword search (BM25), which is a tie (`results/retrieval/keyword_baseline.json`).
 - **Citation numbers point to real records:** `100%` and `0` errors in `500` questions. Plain vector RAG did the same. On the stricter support check Provenant is lowest: `32.2%`, vs `36.4%` and `38.6%`.
 - **Halting raises many false alarms**. An AI judge passed `8` and `9` of `10` risky requests, vs `1` to `2` for plain models. But the HALT order also fired on `38` and `37` of the `50` requests that did not need it.
 - **Small model against large models:** Haiku + Provenant scored `29` of `60`, plain Opus and Fable `30`. The plain models had no access to the articles. On `18` analyst tasks Provenant scored `12` and `11`, against `16` for plain Opus and Fable.
@@ -332,7 +332,9 @@ How to read this:
 
 - Provenant is better than plain vector RAG. The interval does not include zero.
 - Provenant and reranked vector RAG tie on accuracy. The interval includes zero.
-- Provenant finds the right evidence more often (hit@4 78.8%, against 58.6% and 70.3%).
+- Provenant finds the right evidence more often than both (hit@4 78.8%, against 58.6% and 70.3%).
+- It does not beat plain keyword search. BM25 has hit@4 80.1% on the same 447 questions (difference 1.3 points, 95% CI -1.3 to +4.0), and 79.9% against 79.6% when it gets the same number of passages. Run `python scripts/keyword_baseline.py`.
+- So the case for the graph is the checked path and the audit log, not better search.
 - Provenant is slower (`117 s` under load, `22 s` for rerank). A `20`-question retrieval probe took `25.3 s` median per question cold (`29.5 s` mean, `46.4 s` p95) and `2.4 s` warm. Each query walks the graph hop by hop to build the checked path and audit log.
 - All 3 systems answer "Insufficient information" when any clause lacks support. Provenant does this `177` times, vector RAG `216` times, and reranked RAG `172` times (`results/metrics.json`).
 

@@ -1,0 +1,67 @@
+{
+  "keyword_bm25_hits@4": 0.8009,
+  "questions_with_evidence": 447,
+  "split": "test_2356, stratified sample of 500, seed 42",
+  "systems": {
+    "provenant_hydradb": {
+      "hits@4": {
+        "keyword_minus_system": {
+          "ci_high": 0.0403,
+          "ci_low": -0.0134,
+          "delta": 0.0134
+        },
+        "score": 0.7875
+      },
+      "median_passages_used": 4,
+      "same_budget": {
+        "keyword_minus_system": {
+          "ci_high": 0.0246,
+          "ci_low": -0.0224,
+          "delta": 0.0022
+        },
+        "keyword_score": 0.7987,
+        "score": 0.7964
+      }
+    },
+    "vector_rag": {
+      "hits@4": {
+        "keyword_minus_system": {
+          "ci_high": 0.2662,
+          "ci_low": 0.1633,
+          "delta": 0.2148
+        },
+        "score": 0.5861
+      },
+      "median_passages_used": 6,
+      "same_budget": {
+        "keyword_minus_system": {
+          "ci_high": 0.2394,
+          "ci_low": 0.1454,
+          "delta": 0.1924
+        },
+        "keyword_score": 0.868,
+        "score": 0.6756
+      }
+    },
+    "vector_rerank_rag": {
+      "hits@4": {
+        "keyword_minus_system": {
+          "ci_high": 0.1409,
+          "ci_low": 0.0537,
+          "delta": 0.0984
+        },
+        "score": 0.7025
+      },
+      "median_passages_used": 6,
+      "same_budget": {
+        "keyword_minus_system": {
+          "ci_high": 0.1342,
+          "ci_low": 0.0537,
+          "delta": 0.094
+        },
+        "keyword_score": 0.8568,
+        "score": 0.7629
+      }
+    }
+  }
+}
