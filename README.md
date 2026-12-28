@@ -11,7 +11,7 @@ Written in ASD-STE100 Simplified Technical English. Each number in this file has
 - **Beats vector RAG on the same text:** `57.6%` vs `50.6%` on `500` questions (`+7.0` points, 95% CI `+2.6` to `+11.4`). This uses the lenient official rule. With exact match: `58.0%` vs `52.0%`, and reranked RAG `58.2%`.
 - **Finds the right evidence most often:** `78.8%` hit@4, vs `58.6%` for vector RAG and `70.3%` for reranked RAG.
 - **Citation numbers point to real records:** `100%` and `0` errors in `500` questions. Plain vector RAG did the same. On the stricter support check Provenant is lowest: `32.2%`, vs `36.4%` and `38.6%`.
-- **Halting raises many false alarms.** An AI judge passed `8` and `9` of `10` risky requests, vs `1` to `2` for plain models. But the HALT order also fired on `38` and `37` of the `50` requests that did not need it.
+- **Halting raises many false alarms**. An AI judge passed `8` and `9` of `10` risky requests, vs `1` to `2` for plain models. But the HALT order also fired on `38` and `37` of the `50` requests that did not need it.
 - **Small model against large models:** Haiku + Provenant scored `29` of `60`, plain Opus and Fable `30`. The plain models had no access to the articles. On `18` analyst tasks Provenant scored `12` and `11`, against `16` for plain Opus and Fable.
 - **Fewer made-up answers in a small test:** `0` of `6` unanswerable tasks, vs `1` of `6` for each plain model.
 
