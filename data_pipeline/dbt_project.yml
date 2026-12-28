@@ -1,0 +1,9 @@
+name: provenant_pipeline
+version: "1.0"
+profile: provenant_pipeline
+models:
+  provenant_pipeline:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

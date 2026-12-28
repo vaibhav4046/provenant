@@ -1,0 +1,20 @@
+{
+  "numbers": {
+    "articles": 609,
+    "questions": 2556,
+    "evidence_rows": 6084,
+    "data_tests": 23,
+    "data_tests_passed": 22,
+    "data_tests_warned": 1,
+    "articles_without_author": 68,
+    "answerable_questions": 2255,
+    "questions_needing_two_or_more_publishers": 1657,
+    "most_over_used_publisher": {
+      "name": "TechCrunch",
+      "share_of_archive": 0.1593,
+      "share_of_evidence": 0.3614
+    }
+  },
+  "run_seconds": 5.1,
+  "machine": "cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU"
+}

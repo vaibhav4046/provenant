@@ -1,0 +1,15 @@
+# Applied on top of Langfuse's own docker-compose.yml (see scripts/langfuse_up.sh).
+# Only the web page and the API are published, and only to this machine.
+services:
+  langfuse-web:
+    ports: !override ["127.0.0.1:3000:3000"]
+  langfuse-worker:
+    ports: !reset []
+  minio:
+    ports: !override ["127.0.0.1:9190:9000"]
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  clickhouse:
+    ports: !reset []

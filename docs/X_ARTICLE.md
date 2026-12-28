@@ -27,7 +27,7 @@ We tested Provenant against plain vector RAG and reranked RAG on `500` held-out 
 
 Provenant finds the right multi-hop articles `20.1` points more often than vector RAG and `8.5` points more often than reranked RAG.
 
-On `60` analyst questions graded blind (`results/brutal/scorecard.json`), Haiku + Provenant matched plain Opus (`29/60` vs `30/60`) while halting `8/10` required risks vs `1/10` for plain Opus. Machine-checked citations were `60/60` vs `0/60`.
+On `60` analyst questions graded blind (`results/brutal/scorecard.json`), Haiku + Provenant matched plain Opus (`29/60` vs `30/60`). An AI judge graded its halting `8/10` against `1/10`, but HALT also fired on `38` of the `50` requests that did not need it. Machine-checked citations were `60/60` vs `0/60`.
 
 ## 3. Under the hood: HydraDB and SelfGraph
 

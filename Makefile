@@ -3,7 +3,7 @@ SHELL := /bin/bash
 export PYTHONHASHSEED := 42
 PY ?= .venv/bin/python
 # docker (default) or native (source-built graph-node on PATH, see docs/HYDRADB_FROM_SOURCE.md)
-HYDRADB_MODE ?= $(shell docker info >/dev/null 2>&1 && docker image inspect ghcr.io/hydra-db/hydradb:latest >/dev/null 2>&1 && echo docker || (command -v graph-node >/dev/null && echo native || echo docker))
+HYDRADB_MODE ?= $(shell docker info >/dev/null 2>&1 && docker image inspect ghcr.io/hydra-db/hydradb:$${HYDRADB_IMAGE_TAG:-0.5.0} >/dev/null 2>&1 && echo docker || (command -v graph-node >/dev/null && echo native || echo docker))
 SPLIT ?= dev_200
 SYSTEMS ?= vector_rag,vector_rerank_rag,provenant_hydradb
 

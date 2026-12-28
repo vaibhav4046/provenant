@@ -25,6 +25,7 @@ from .config import Settings, get_settings
 from .cost_tracker import CostTracker, Price, UnknownPriceError, resolve_price
 from .lanes import CURRENT_LANE, Lane, LaneUsage, parse_lanes
 from .tokens import count_tokens
+from .tracing import tracer
 
 _TRANSIENT_NAMES = (
     "RateLimitError",
@@ -230,6 +231,16 @@ class LLMClient:
         purpose: str,
         max_tokens: int | None = None,
         json_mode: bool = False,
+    ) -> Completion:
+        with tracer.start_as_current_span("llm", attributes={"model": self.model, "purpose": purpose}) as span:
+            c = await self._complete(messages, purpose=purpose, max_tokens=max_tokens, json_mode=json_mode)
+            span.set_attribute("prompt_tokens", c.prompt_tokens)
+            span.set_attribute("completion_tokens", c.completion_tokens)
+            span.set_attribute("cached", c.cached)
+            return c
+
+    async def _complete(
+        self, messages: list[dict[str, str]], *, purpose: str, max_tokens: int | None, json_mode: bool
     ) -> Completion:
         s = self.settings
         max_tokens = max_tokens or s.gen_max_tokens

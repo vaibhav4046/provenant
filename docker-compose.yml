@@ -2,7 +2,8 @@
 # Ports bind to loopback only. Run `make up` (it calls scripts/setup_hydradb_dirs.sh first).
 services:
   hydradb:
-    image: ghcr.io/hydra-db/hydradb:${HYDRADB_IMAGE_TAG:-latest}
+    # Pinned: the 0.6.0 image loaded this corpus many times slower than 0.5.0 (README, Limits).
+    image: ghcr.io/hydra-db/hydradb:${HYDRADB_IMAGE_TAG:-0.5.0}
     container_name: provenant-hydradb
     ports:
       - "127.0.0.1:7687:7687"   # Bolt (SelfGraph HydraDBStore)
@@ -34,3 +35,42 @@ services:
     # Readiness is polled from the host (scripts/wait_ready.sh -> http://127.0.0.1:9090/readyz) because the
     # runtime image is not guaranteed to ship curl/wget for an in-container healthcheck.
     restart: unless-stopped
+
+  # The reranker and search API with its own database. Not part of `make up`.
+  #   docker compose up -d --build api        # API on http://127.0.0.1:8340
+  #   docker compose run --rm load            # once: fetch the public dataset and fill pgvector (slow on a CPU)
+  postgres:
+    profiles: [api]
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: provenant
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-provenant}   # local only; the port is bound to loopback
+      POSTGRES_DB: provenant
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5536}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U provenant"]
+      interval: 3s
+      retries: 30
+
+  api:
+    profiles: [api]
+    build: .
+    image: provenant-rerank:latest
+    environment:
+      PROVENANT_PG_DSN: postgresql://provenant:${POSTGRES_PASSWORD:-provenant}@postgres:5432/provenant
+    ports:
+      - "127.0.0.1:8340:8340"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  load:
+    profiles: [load]
+    image: provenant-rerank:latest
+    command: ["sh", "-c", "python scripts/download_dataset.py && python scripts/pg_load.py"]
+    environment:
+      PROVENANT_PG_DSN: postgresql://provenant:${POSTGRES_PASSWORD:-provenant}@postgres:5432/provenant
+    depends_on:
+      postgres:
+        condition: service_healthy

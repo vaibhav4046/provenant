@@ -1,0 +1,179 @@
+{
+  "run": {
+    "model": "Qwen2.5-7B-Instruct, Q4_K_M GGUF, llama.cpp server",
+    "model_sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db 539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+    "server_image": "ghcr.io/ggml-org/llama.cpp@sha256:997afcc08f53e946733e60c3677171103c47cd0d588b68375f30eca3978a5647",
+    "machine": "cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU",
+    "date": "2026-12-28",
+    "split": "test_2356",
+    "sample": 40,
+    "seed": 42,
+    "timing_note": "Reviews, tests and builds ran on this machine during parts of the run. Times are higher than on a quiet machine."
+  },
+  "questions": 40,
+  "qids": [
+    "q0236",
+    "q0249",
+    "q0291",
+    "q0369",
+    "q0390",
+    "q0471",
+    "q0571",
+    "q0753",
+    "q0850",
+    "q0900",
+    "q0949",
+    "q0966",
+    "q1252",
+    "q1276",
+    "q1369",
+    "q1375",
+    "q1412",
+    "q1499",
+    "q1507",
+    "q1520",
+    "q1542",
+    "q1723",
+    "q1750",
+    "q1765",
+    "q1827",
+    "q1955",
+    "q1963",
+    "q2003",
+    "q2006",
+    "q2047",
+    "q2110",
+    "q2298",
+    "q2330",
+    "q2338",
+    "q2412",
+    "q2418",
+    "q2421",
+    "q2508",
+    "q2517",
+    "q2547"
+  ],
+  "systems": {
+    "provenant_hydradb": {
+      "official": 0.575,
+      "em": 0.575,
+      "hits@4": 0.8056,
+      "hits@10": 0.8056,
+      "abstention_f1": 0.2667,
+      "answered": 29,
+      "citation_integrity": 1.0,
+      "errors": 0,
+      "llm_calls_per_question": 1,
+      "prompt_tokens_per_question": 3548.3,
+      "latency_p50_s": 108.8,
+      "latency_p95_s": 136.0,
+      "tokens_per_1000_questions": 3601900,
+      "vm_usd_per_1000_questions": 6.74,
+      "by_type": {
+        "inference_query": 0.9231,
+        "comparison_query": 0.5714,
+        "temporal_query": 0.1111,
+        "null_query": 0.5
+      }
+    },
+    "pgvector_rag": {
+      "official": 0.575,
+      "em": 0.575,
+      "hits@4": 0.6111,
+      "hits@10": 0.6667,
+      "abstention_f1": 0.2857,
+      "answered": 30,
+      "citation_integrity": 1.0,
+      "errors": 0,
+      "llm_calls_per_question": 1,
+      "prompt_tokens_per_question": 3343.0,
+      "latency_p50_s": 94.0,
+      "latency_p95_s": 116.2,
+      "tokens_per_1000_questions": 3394800,
+      "vm_usd_per_1000_questions": 5.7,
+      "by_type": {
+        "inference_query": 0.9231,
+        "comparison_query": 0.4286,
+        "temporal_query": 0.3333,
+        "null_query": 0.5
+      }
+    },
+    "langgraph_agent": {
+      "official": 0.625,
+      "em": 0.6,
+      "hits@4": 0.6111,
+      "hits@10": 0.6667,
+      "abstention_f1": 0.3636,
+      "answered": 33,
+      "citation_integrity": 1.0,
+      "errors": 0,
+      "llm_calls_per_question": 2.35,
+      "prompt_tokens_per_question": 4151.2,
+      "latency_p50_s": 127.6,
+      "latency_p95_s": 212.7,
+      "tokens_per_1000_questions": 4250500,
+      "vm_usd_per_1000_questions": 8.48,
+      "by_type": {
+        "inference_query": 1.0,
+        "comparison_query": 0.5714,
+        "temporal_query": 0.2222,
+        "null_query": 0.5
+      }
+    }
+  },
+  "agent_minus": {
+    "provenant_hydradb": {
+      "official": {
+        "delta": 0.05,
+        "ci_low": -0.075,
+        "ci_high": 0.175
+      },
+      "em": {
+        "delta": 0.025,
+        "ci_low": -0.1,
+        "ci_high": 0.15
+      },
+      "agent_worse_qids": [
+        "q1369",
+        "q2330"
+      ],
+      "agent_better_qids": [
+        "q0390",
+        "q0850",
+        "q2298",
+        "q2418"
+      ]
+    },
+    "pgvector_rag": {
+      "official": {
+        "delta": 0.05,
+        "ci_low": -0.05,
+        "ci_high": 0.15
+      },
+      "em": {
+        "delta": 0.025,
+        "ci_low": -0.05,
+        "ci_high": 0.1
+      },
+      "agent_worse_qids": [
+        "q2110"
+      ],
+      "agent_better_qids": [
+        "q0249",
+        "q1723",
+        "q2418"
+      ]
+    }
+  },
+  "fixed_answer_baselines": {
+    "Yes": 0.25,
+    "No": 0.3,
+    "Insufficient information.": 0.1
+  },
+  "framework_overhead_stub": {
+    "reps": 100,
+    "langgraph": 3.59,
+    "plain": 1.19,
+    "added_ms": 2.4
+  }
+}

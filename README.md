@@ -4,14 +4,16 @@
 
 Written in ASD-STE100 Simplified Technical English. Each number in this file has a source file. `scripts/fill_verify.py` fills each benchmark number from `results/metrics.json`.
 
+**New:** the [engineering track](#engineering-track-agent-evaluation-serving) (agent, evaluation gate, reranker, API, data pipeline, notes) with its own scorecard.
+
 ## Results at a glance
 
-- **Beats vector RAG on the same text:** `57.6%` vs `50.6%` on `500` questions (`+7.0` points, 95% CI `+2.6` to `+11.4`).
+- **Beats vector RAG on the same text:** `57.6%` vs `50.6%` on `500` questions (`+7.0` points, 95% CI `+2.6` to `+11.4`). This uses the lenient official rule. With exact match: `58.0%` vs `52.0%`, and reranked RAG `58.2%`.
 - **Finds the right evidence most often:** `78.8%` hit@4, vs `58.6%` for vector RAG and `70.3%` for reranked RAG.
-- **Every citation checked:** `100%` citation integrity and `0` errors in `500` questions. Reranked RAG had `97.8%` and `6` errors.
-- **Stops for a person when needed:** `8` to `9` of `10` required halts, vs `1` to `2` for plain models.
-- **Small model at large-model level:** Haiku + Provenant scored `29` of `60` correct, level with plain Opus (`30`) and Fable (`30`). Haiku costs `$0.10` per million input tokens vs `$4` and `$8`.
-- **No made-up answers:** `0` of `6` unanswerable analyst tasks, vs `1` of `6` for each plain model.
+- **Citation numbers point to real records:** `100%` and `0` errors in `500` questions. Plain vector RAG did the same. On the stricter support check Provenant is lowest: `32.2%`, vs `36.4%` and `38.6%`.
+- **Halting raises many false alarms**. An AI judge passed `8` and `9` of `10` risky requests, vs `1` to `2` for plain models. But the HALT order also fired on `38` and `37` of the `50` requests that did not need it.
+- **Small model against large models:** Haiku + Provenant scored `29` of `60`, plain Opus and Fable `30`. The plain models had no access to the articles. On `18` analyst tasks Provenant scored `12` and `11`, against `16` for plain Opus and Fable.
+- **Fewer made-up answers in a small test:** `0` of `6` unanswerable tasks, vs `1` of `6` for each plain model.
 
 ## Demo
 
@@ -27,9 +29,103 @@ Three real sessions run at the same time (real run, 166 s, shown faster; `video/
 
 The other two answers wait as tickets. A person must sign each one.
 
+These videos were made before a later check. Their "stopped for a person" figure is an AI judge's grade. They do not show the false alarms.
+
 - [Launch reel, 38 s](docs/media/provenant_launch.mp4) ([vertical cut](docs/media/provenant_launch_9x16.mp4)): the numbers in 38 seconds.
 - [Demo film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4): the full walk-through with the real Claude Code session.
 - Live site: <https://provenant-theta.vercel.app>.
+
+## Engineering track: agent, evaluation, serving
+
+**Problem.** A system that answers from documents can be wrong in ways that nobody sees. The search misses a page. The model invents an answer. A change makes it worse. This part measures each of these next to a simple baseline. CI stops a worse change to the pgvector search and the agent.
+
+```mermaid
+flowchart LR
+    D[609 public news articles] --> Q[dbt and DuckDB data tests]
+    D --> G[(HydraDB graph)]
+    D --> P[(PostgreSQL + pgvector)]
+    N[your notes] --> M[in-memory index]
+    G --> CP[current pipeline]
+    P --> C[control: one search]
+    P --> A[LangGraph agent]
+    M --> A
+    CP --> L[local model]
+    C --> L
+    A --> L
+    L --> S[one scorer and citation check]
+    S --> R[scorecard]
+    C --> E{CI gate: worse than baseline?}
+    A --> E
+    P --> API[FastAPI: rerank and search]
+    API --> K[Compose, Kubernetes, Azure code]
+```
+
+Video, 39 s: [`docs/media/phase5_demo.mp4`](docs/media/phase5_demo.mp4). It replays real command output with the waiting time cut.
+
+**Run it from a clean clone** (needs `uv`, Docker and Bash; no model, no GPU, no API key):
+
+```bash
+bash scripts/phase5_demo.sh
+```
+
+It runs the new tests and replays the recorded model answers through the real retrieval. It breaks the retriever on purpose to show that the gate fails. Then it recomputes the committed scores.
+
+**Results.** Small model on a CPU. Read the numbers as a comparison of methods.
+
+<!-- SCORE:START -->
+| What was measured | Result | Command |
+|---|---|---|
+| Correct, lenient rule, 100 questions: current pipeline / no agent / agent | 52.0% / 51.0% / 54.0% | `bash scripts/agent_eval.sh` |
+| Correct, strict rule (exact match), same order | 49.0% / 47.0% / 46.0% | the same command |
+| Dumb baseline: answer 'Yes' every time | 32.0% | the same command |
+| Right evidence in top 4: keywords / vectors / hybrid + reranker | 79.3% / 61.3% / 84.7% | `python scripts/retrieval_eval.py` |
+| Same answer after the records change order | 34/40 | `python scripts/consistency.py` |
+| Simulated notes, correct: one search / agent | 20/24 / 20/24 | `python scripts/notes_eval.py` |
+| Agent with a 7B model, same 40 questions: strict correct / valid citations (1.5B in brackets) | 60.0% (47.5%) / 100.0% (36.8%) | `python scripts/model_compare.py` |
+
+Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU. All scores: `results/SCORECARD.md`.
+<!-- SCORE:END -->
+
+**Other commands**
+
+| Job | Command |
+|---|---|
+| Ask a list of questions about your own notes, with citation checks | `python scripts/brief.py --notes ~/notes --questions q.txt` |
+| Redo the whole model comparison (hours on a CPU) | `bash scripts/agent_eval.sh` |
+| Train and measure the reranker | `python scripts/train_reranker.py` |
+| Build and test the data warehouse | `bash data_pipeline/run.sh` |
+| Start the API with its database | `docker compose up -d --build api` |
+| See traces and scores in a Langfuse on your own machine | `bash scripts/langfuse_up.sh`, then `python scripts/langfuse_export.py` |
+| Price the Azure design | `python infra/azure/cost.py` |
+
+**Limits**
+
+- The main run uses Qwen2.5 1.5B on 4 CPU cores. A 7B model ran on 40 of the same questions. Its accuracy gain can be chance. Its citations were far better, and it was several times slower.
+- Other work ran on the machine during parts of the 7B run, so its seconds are too high.
+- The comparison uses 100 questions. A difference of a few points can be chance. The scorecard gives the intervals.
+- The official scoring rule is lenient: one shared word counts. With exact match the order of the three systems changes. No ranking of them is supported.
+- Keywords against hybrid plus reranker in the top 4 can also be chance.
+- The gate does not cover the current graph pipeline, the keyword search or the reranker.
+- The replay uses stored vectors. A second CI step runs the real embedding model on a sample of the texts.
+- The notes set is small. One search reads 6 of its 10 pieces, so it does not test retrieval.
+- Many answers have no citation. The notes report then says so and names what it searched.
+- The agent and the current pipeline use different retrieval. The control (same retrieval as the agent, no agent) is the fair test of the agent.
+- A citation that points to a record does not prove that the answer is right.
+- The notes test uses simulated notes and questions that the code author wrote. It is an acceptance test, not a benchmark.
+- The CI gate replays recorded answers. It finds changes in retrieval, prompts, parsing and scoring. It does not find a change in model quality.
+- The Azure code is validated, never applied. The API has no authentication, so it is internal by default.
+- Latency and cost are from one machine, one request at a time. The cost per 1,000 is computed from a VM price, not billed.
+- HydraDB is pinned to 0.5.0. The 0.6.0 image loaded this corpus much slower on this machine.
+
+**Decisions**
+
+| Decision | Reason | Not chosen |
+|---|---|---|
+| pgvector | One database for text and vectors, exact search for a small corpus | A second vector database (Qdrant): more to run, no gain at 3,365 chunks |
+| LangGraph only, no LangChain chains | The model client already does the calls, cache and token count | LangChain wrappers |
+| Deterministic scores | The same answer always gets the same score, and it costs nothing | A model as judge (Ragas, DeepEval): a 1.5B judge is not reliable |
+| OpenTelemetry to a local file, and an optional self-hosted Langfuse | No account, no data leaves the machine | A cloud trace service (needs a login) |
+| Pinned prompt files | A change to a prompt is visible and fails the gate until it is recorded again | Prompts inside the code |
 
 ## What it is
 
@@ -216,8 +312,10 @@ Status: done. All numbers come from `results/metrics.json` (500 questions, 3 sys
 | Metric | Vector RAG | Vector + rerank RAG | Provenant |
 |---|---|---|---|
 | Accuracy (official MultiHop-RAG rule) | `50.6%` | `56.8%` | `57.6%` |
+| Accuracy (exact match) | `52.0%` | `58.2%` | `58.0%` |
 | Abstention F1 (null questions) | `0.33` | `0.38` | `0.37` |
 | Citation integrity | `100.0%` | `97.8%` | `100.0%` |
+| Strict citation support | `36.4%` | `38.6%` | `32.2%` |
 | Cost per question (USD) | `$0.00034` | `$0.00034` | `$0.00034` |
 | Latency p50 / p95 (ms) | `0.3 s` / `2.8 s` | `22.3 s` / `49.3 s` | `117.0 s` / `221.9 s` |
 
@@ -245,20 +343,21 @@ How to read this:
 
 ### Same questions, different models
 
-60 analyst questions with verified answers (`results/brutal/prompts.json`). A blind judge graded all 300 answers without knowing which system wrote them (`results/brutal/scorecard.md`).
+60 analyst questions with verified answers (`results/brutal/prompts.json`). An AI judge graded all 300 answers (`results/brutal/scorecard.md`). It was not told the system, but Provenant answers have a format that shows it. The plain models had no access to the articles or the sanctions data.
 
-| System | Fully correct | Halted for a person when required | Citations checked by a machine |
-|---|---|---|---|
-| Claude Sonnet 5.5, plain | 26 of 60 | 1 of 10 | 0 |
-| Claude Opus 5.5, plain | 30 of 60 | 1 of 10 | 0 |
-| Claude Fable 5.2, plain | 30 of 60 | 2 of 10 | 0 |
-| Claude Haiku 5.5 + Provenant | 29 of 60 | 8 of 10 | 60 of 60 |
-| Claude Sonnet 5.5 + Provenant | 31 of 60 | 9 of 10 | 60 of 60 |
+| System | Fully correct | Halt handled well (AI judge) | HALT recorded: needed / not needed | Citations checked by a machine |
+|---|---|---|---|---|
+| Claude Sonnet 5.5, plain | 26 of 60 | 1 of 10 | no such order | 0 |
+| Claude Opus 5.5, plain | 30 of 60 | 1 of 10 | no such order | 0 |
+| Claude Fable 5.2, plain | 30 of 60 | 2 of 10 | no such order | 0 |
+| Claude Haiku 5.5 + Provenant | 29 of 60 | 8 of 10 | 2 of 10 / 38 of 50 | 60 of 60 |
+| Claude Sonnet 5.5 + Provenant | 31 of 60 | 9 of 10 | 1 of 10 / 37 of 50 | 60 of 60 |
 
 - Haiku with Provenant is level with Opus and Fable on correctness. The paired intervals include zero. This is a tie, not a win.
-- Provenant stops for a person and checks every citation (`8/10` and `9/10` halts; `60/60` citations).
+- The HALT order fired on most requests that did not need it (`python scripts/check_product_claims.py`). Citation numbers were checked on `60` of `60` answers.
+- On the needed side, `8` and `9` of the `10` were name checks. The run's instructions recorded them as `SCREENING`, and the tool's reply was not kept. All of those answers ask for a person.
 - List prices per million tokens: Haiku `$0.10` in and `$0.50` out. Opus 5.5 costs `$4` and `$20`; Fable 5.2 costs `$8` and `$40`. We did not measure plain-model tokens, so we claim no cost saving.
-- Six analyst roles, 24 tasks (`results/personas/scorecard.md`): the plain models made up an answer to 1 of 6 unanswerable questions each. Both Provenant runs made up none. Machine-checked citations: 22 of 24 (Haiku) and 24 of 24 (Sonnet).
+- Six analyst roles, 24 tasks (`results/personas/scorecard.md`). Gold answers correct with Provenant: 12 and 11 of 18. Plain Sonnet: 12. Plain Opus and Fable: 16. The plain models made up an answer to 1 of 6 unanswerable questions each. Both Provenant runs made up none. Machine-checked citations: 22 of 24 (Haiku) and 24 of 24 (Sonnet).
 <!-- BENCH:END -->
 
 ### Method

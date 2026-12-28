@@ -165,10 +165,10 @@ export function HaltChart({ models }: { models: Models }) {
   const haltOf = requiredHalts ?? Math.max(1, ...haltRows.map((r) => r.halted?.value ?? 0));
   return (
     <figure className="pf-chart">
-      <div className="pf-plot pf-plot-split" role="group" aria-label="Risky answers held for a person, and citations checked by machine">
+      <div className="pf-plot pf-plot-split" role="group" aria-label="Halting graded by an AI judge, and citations checked by machine">
         {haltRows.length > 0 && (
           <div className="pf-group">
-            <h4>Risky answers held for a person</h4>
+            <h4>Risky answers: halt graded by an AI judge</h4>
             {haltRows.map((r) => (
               <ScoreBar key={r.key} layout="row" label={r.label} value={r.halted!.value} max={haltOf} format={countFmt(haltOf)} tone={r.ours ? "signature" : "slate"} />
             ))}
@@ -184,7 +184,7 @@ export function HaltChart({ models }: { models: Models }) {
         )}
       </div>
       <TableFallback
-        head={["Model", "Risky answers held", "Citations checked"]}
+        head={["Model", "Halt graded (AI judge)", "Citations checked"]}
         rows={rows.map((r) => [r.label, r.halted ? `${r.halted.value}${r.halted.of ? `/${r.halted.of}` : ""}` : "–", r.citations ?? "–"])}
       />
     </figure>

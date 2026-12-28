@@ -1,0 +1,10 @@
+# Allow list: nothing else (and no .env, token or database file) can reach the image.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!scripts
+!splits
+!artifacts/reranker
+**/__pycache__

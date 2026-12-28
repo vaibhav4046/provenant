@@ -1,0 +1,734 @@
+{
+ "base_system": "pgvector_rag",
+ "seed": 42,
+ "summary": {
+  "questions": 40,
+  "same_answer_same_order": 40,
+  "same_answer_reversed_order": 34,
+  "correct_first": 20,
+  "correct_again": 20,
+  "correct_reversed": 21
+ },
+ "rows": [
+  {
+   "qid": "q0018",
+   "first": {
+    "answer": "The iPhone 13 Pro",
+    "abstained": false,
+    "response": "Answer: The iPhone 13 Pro\n\nEvidence: [2] PASSAGE (TechCrunch, 2023-11-06): a minimum. Camera\n\nBoth new Pro models are built around Apple\u2019s Liquid Retina XDR display. The 14-inch sports 3024 x 1964 pixels to the 16\u2019s 3456 x 2234 pixels \u2014 both come out to a pixel density of 254 ppi. The 15-inch Air, meanwhile, has a 224 ppi density. The 16-inch system\u2019s display is largely unchanged from the 2021 model. It has a 1000 nit sustained brightness and 1600 nit peak with HDR (high dynamic range) content. For SDR (standard dynamic range) content, however, brightness has been bumped up from a 500 to 600 nits max. Back in April 2021, the company finally started bumping its webcams from 720p to 1080p. It was a long-awaited refresh for a company that puts so much emphasis on its mobile imaging."
+   },
+   "again": {
+    "answer": "The iPhone 13 Pro",
+    "abstained": false,
+    "response": "Answer: The iPhone 13 Pro\n\nEvidence: [2] PASSAGE (TechCrunch, 2023-11-06): a minimum. Camera\n\nBoth new Pro models are built around Apple\u2019s Liquid Retina XDR display. The 14-inch sports 3024 x 1964 pixels to the 16\u2019s 3456 x 2234 pixels \u2014 both come out to a pixel density of 254 ppi. The 15-inch Air, meanwhile, has a 224 ppi density. The 16-inch system\u2019s display is largely unchanged from the 2021 model. It has a 1000 nit sustained brightness and 1600 nit peak with HDR (high dynamic range) content. For SDR (standard dynamic range) content, however, brightness has been bumped up from a 500 to 600 nits max. Back in April 2021, the company finally started bumping its webcams from 720p to 1080p. It was a long-awaited refresh for a company that puts so much emphasis on its mobile imaging."
+   },
+   "reversed": {
+    "answer": "The iPhone 13 Pro",
+    "abstained": false,
+    "response": "Answer: The iPhone 13 Pro\n\nEvidence: [5] PASSAGE (TechCrunch, 2023-11-06): a minimum. Camera\n\nThe iPhone 13 Pro was noted for having the best combination of camera system and battery life improvements."
+   }
+  },
+  {
+   "qid": "q0075",
+   "first": {
+    "answer": "The Federal Reserve (Fed)",
+    "abstained": false,
+    "response": "Answer: The Federal Reserve (Fed)\n\nEvidence: [4] PASSAGE (The Sydney Morning Herald, 2023-10-24): \"The laggards Real estate investment trusts (REITS, down 2 per cent) dropped further following the latest inflation data, with Mirvac (down 3.7 per cent) and Dexus (down 3.3 per cent) sliding lower. Dexus chief executive Darren Steinberg on Wednesday announced he would step down from the position next year after 11 years at the helm. At the annual meeting in Sydney on Wednesday, the remuneration report received a first strike after failing to pass the 25 per cent voting threshold. Loading Consumer staples (down 1.4 per cent) were also weaker with Woolworths losing 2 per cent despite sales across the company rising 5.3 per cent in the 14 weeks to October, as it vowed to pass on easing costs for protein and fresh produce amid rising mortgage and rental pressures. In other company news, shares in embattled funds manager Magellan dropped 3.5 per cent after the abrupt departure of its chief executive, David George.\"\n\n[5] PASSAGE (Fortune, 20"
+   },
+   "again": {
+    "answer": "The Federal Reserve (Fed)",
+    "abstained": false,
+    "response": "Answer: The Federal Reserve (Fed)\n\nEvidence: [4] PASSAGE (The Sydney Morning Herald, 2023-10-24): \"The laggards Real estate investment trusts (REITS, down 2 per cent) dropped further following the latest inflation data, with Mirvac (down 3.7 per cent) and Dexus (down 3.3 per cent) sliding lower. Dexus chief executive Darren Steinberg on Wednesday announced he would step down from the position next year after 11 years at the helm. At the annual meeting in Sydney on Wednesday, the remuneration report received a first strike after failing to pass the 25 per cent voting threshold. Loading Consumer staples (down 1.4 per cent) were also weaker with Woolworths losing 2 per cent despite sales across the company rising 5.3 per cent in the 14 weeks to October, as it vowed to pass on easing costs for protein and fresh produce amid rising mortgage and rental pressures. In other company news, shares in embattled funds manager Magellan dropped 3.5 per cent after the abrupt departure of its chief executive, David George.\"\n\n[5] PASSAGE (Fortune, 20"
+   },
+   "reversed": {
+    "answer": "Bank of America",
+    "abstained": false,
+    "response": "Answer: Bank of America\n\nEvidence: [4] PASSAGE (Fortune, 2023-10-06): \"Looking back at previous housing recessions, we think the 1980s are a better analogy for today\u2019s market than the 2008 housing crash,\" they wrote in a Thursday note. This isn't 2008\n\n[5] PASSAGE (Fortune, 2023-10-06): \"Housing market pessimists have been sounding the alarm for years about a pending crash in the U.S. residential real estate market. Even before the Federal Reserve began hiking interest rates to fight inflation last year, pushing mortgage rates to a 23-year high this month, years of surging home prices left some experts warning that the housing market was a massive bubble ready to pop.\"\n\n[6] PASSAGE (Fortune, 2023-10-22): \"After the most aggressive monetary-tightening campaign in four decades, academics and economic practitioners are running autopsies on what could have prevented the cost-of-living crisis and how to ensure the same mistakes won\u2019t be repeated.\"\n\n[3] PASSAGE (The Sydney Morning Herald"
+   }
+  },
+  {
+   "qid": "q0108",
+   "first": {
+    "answer": "The Federal Reserve (Fed)",
+    "abstained": false,
+    "response": "Answer: The Federal Reserve (Fed)\n\nEvidence: [5] PASSAGE (The Sydney Morning Herald, 2023-11-05): \"Excitement about a potentially easier Fed was more than enough to offset a fall for Apple, which is Wall Street\u2019s most influential stock. The most valuable US stock fell 0.5 per cent despite reporting stronger profit for the latest quarter than analysts expected. Analysts said investors were likely disappointed with Apple\u2019s forecast for revenue for the last three months of 2023.\""
+   },
+   "again": {
+    "answer": "The Federal Reserve (Fed)",
+    "abstained": false,
+    "response": "Answer: The Federal Reserve (Fed)\n\nEvidence: [5] PASSAGE (The Sydney Morning Herald, 2023-11-05): \"Excitement about a potentially easier Fed was more than enough to offset a fall for Apple, which is Wall Street\u2019s most influential stock. The most valuable US stock fell 0.5 per cent despite reporting stronger profit for the latest quarter than analysts expected. Analysts said investors were likely disappointed with Apple\u2019s forecast for revenue for the last three months of 2023.\""
+   },
+   "reversed": {
+    "answer": "The Federal Reserve (Fed)",
+    "abstained": false,
+    "response": "Answer: The Federal Reserve (Fed)\n\nEvidence: [4] PASSAGE (The Sydney Morning Herald, 2023-10-24): The laggards Real estate investment trusts (REITS, down 2 per cent) dropped further following the latest inflation data, with Mirvac (down 3.7 per cent) and Dexus (down 3.3 per cent) sliding lower. Dexus chief executive Darren Steinberg on Wednesday announced he would step down from the position next year after 11 years at the helm. At the annual meeting in Sydney on Wednesday, the remuneration report received a first strike after failing to pass the 25 per cent voting threshold. Loading Consumer staples (down 1.4 per cent) were also weaker with Woolworths losing 2 per cent despite sales across the company rising 5.3 per cent in the 14 weeks to October, as it vowed to pass on easing costs for protein and fresh produce amid rising mortgage and rental pressures. In other company news, shares in embattled funds manager Magellan dropped 3.5 per cent after the abrupt departure of its chief executive, David George. Infratil (down 3.6 per cent),"
+   }
+  },
+  {
+   "qid": "q0118",
+   "first": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   },
+   "again": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   },
+   "reversed": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   }
+  },
+  {
+   "qid": "q0199",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Sydney Morning Herald, 2023-12-05): With inflation down from its peak two summers ago, Wall Street is hopeful that the Federal Reserve may finally be done with its market-shaking hikes to interest rates and could soon turn to cutting them. That could help the economy avoid a recession and give a boost to all kinds of investment prices. Investors have been looking for a slowdown in the job market in particular. The hope is that it can cool more through employers cutting back on open positions than on employers laying off workers. Tuesday\u2019s report showed that employers advertised just 8.7 million jobs on the last day of October, down by 617,000 from a month earlier. In the bond market, US Treasury yields continued to sag further from the heights they reached during late October. The yield on the 10-year Treasury fell to 4.18 per cent from 4.26 per cent late on Monday, offering more breathing space for stocks and other markets. It had been above 5 per cent, and at its highest level in more than a decade, during October. The yield on the two-year Treasury, which more closely tracks expectations"
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Sydney Morning Herald, 2023-12-05): With inflation down from its peak two summers ago, Wall Street is hopeful that the Federal Reserve may finally be done with its market-shaking hikes to interest rates and could soon turn to cutting them. That could help the economy avoid a recession and give a boost to all kinds of investment prices. Investors have been looking for a slowdown in the job market in particular. The hope is that it can cool more through employers cutting back on open positions than on employers laying off workers. Tuesday\u2019s report showed that employers advertised just 8.7 million jobs on the last day of October, down by 617,000 from a month earlier. In the bond market, US Treasury yields continued to sag further from the heights they reached during late October. The yield on the 10-year Treasury fell to 4.18 per cent from 4.26 per cent late on Monday, offering more breathing space for stocks and other markets. It had been above 5 per cent, and at its highest level in more than a decade, during October. The yield on the two-year Treasury, which more closely tracks expectations"
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (The Sydney Morning Herald, 2023-09-26): \"Loading September has brought a loss of 5.2 per cent so far for the S&P 500, putting it on track to be the worst month of the year by far, as the realisation sets in that the Federal Reserve will indeed keep interest rates high for a long time. That growing understanding has sent yields in the bond market to their highest levels in more than a decade, which in turn has undercut prices for stocks and other investments. Treasury yields rose again on Tuesday following a mixed batch of reports on the economy. The yield on the 10-year Treasury edged up to 4.55 per cent from 4.54 per cent late on Monday and is near its highest level since 2007. It\u2019s up sharply from about 3.5 per cent in May and from 0.5 per cent about three years ago. One economic report on Tuesday showed confidence among consumers was weaker than economists expected. That\u2019s concerning because strong spending by US households has been a bulwark keeping the economy out of a long-predicted recession.\"\n\n[4] PASSAGE ("
+   }
+  },
+  {
+   "qid": "q0291",
+   "first": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   },
+   "again": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   },
+   "reversed": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   }
+  },
+  {
+   "qid": "q0369",
+   "first": {
+    "answer": "A",
+    "abstained": false,
+    "response": "Answer: A\n\nEvidence: The passage states: \"The iPad Pro (7/10, WIRED Review) packs incremental upgrades compared to its predecessor, but it's the best option if you want the ultimate iPad. The large, 12.9-inch LCD screen comes equipped with ProMotion (which offers a 120-Hz screen refresh rate for smoother scrolling), Face ID, four speakers for better sound quality, and more microphones to pick up your voice more clearly. It also packs an M2 chip (the same chip powering the MacBook Air and Mac Mini) and an exclusive Hover Mode for the second-gen Apple that allows you to see a preview of what your stylus will do when you hover over the screen.\""
+   },
+   "again": {
+    "answer": "A",
+    "abstained": false,
+    "response": "Answer: A\n\nEvidence: The passage states: \"The iPad Pro (7/10, WIRED Review) packs incremental upgrades compared to its predecessor, but it's the best option if you want the ultimate iPad. The large, 12.9-inch LCD screen comes equipped with ProMotion (which offers a 120-Hz screen refresh rate for smoother scrolling), Face ID, four speakers for better sound quality, and more microphones to pick up your voice more clearly. It also packs an M2 chip (the same chip powering the MacBook Air and Mac Mini) and an exclusive Hover Mode for the second-gen Apple that allows you to see a preview of what your stylus will do when you hover over the screen.\""
+   },
+   "reversed": {
+    "answer": "A",
+    "abstained": false,
+    "response": "Answer: A\n\nEvidence: \"The iPad Pro (7/10, WIRED Review) packs incremental upgrades compared to its predecessor, but it's the best option if you want the ultimate iPad. The large, 12.9-inch LCD screen comes equipped with ProMotion (which offers a 120-Hz screen refresh rate for smoother scrolling), Face ID, four speakers for better sound quality, and more microphones to pick up your voice more clearly. It also packs an M2 chip (the same one powering the MacBook Air and Mac Mini) and an exclusive Hover Mode for the second-gen Apple that allows you to see a preview of what your stylus will do when you hover over the screen.\""
+   }
+  },
+  {
+   "qid": "q0379",
+   "first": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: In the passage from Fortune, it states: \"The prosecution\u2019s account of the alleged crimes by Bankman-Fried, who spent most of his day in court staring into a laptop while seated between his two attorneys, featured a study in contrasts. One year ago, it looked like the defendant was on the top of the world.\""
+   },
+   "again": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: In the passage from Fortune, it states: \"The prosecution\u2019s account of the alleged crimes by Bankman-Fried, who spent most of his day in court staring into a laptop while seated between his two attorneys, featured a study in contrasts. One year ago, it looked like the defendant was on the top of the world.\""
+   },
+   "reversed": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: The context records indicate that Sam Bankman-Fried is the individual being judged in the legal case. The passage states that the prosecution's account of the alleged crimes by Bankman-Fried features a study in contrasts, and the government claims that Bankman-Fried stole customer funds to facilitate his jet-setting lifestyle, donate millions to political candidates, and finance risky bets. The prosecution also alleges that Bankman-Fried lied to the world and directed employees to conceal the flow of money into FTX's coffers and forged financial documents distributed to lenders and investors. The prosecution also alleges that Bankman-Fried lied to his parents and other advisors about this. The prosecution also alleges that Bankman-Fried's tweets in November 2022 were false and misleading."
+   }
+  },
+  {
+   "qid": "q0471",
+   "first": {
+    "answer": "England",
+    "abstained": false,
+    "response": "Answer: England\n\nEvidence: The context mentions that \"England assembled exactly the same players in exactly the same place and exactly the same situation \u2013 losing the toss, put in to bat \u2013 but this was an entirely different performance. A wicket once so true turned untrustworthy and they struggled to a score of 132, less than half the 267 to which they had joyously motored just 48 hours previously. And though the home side\u2019s response was anything but overwhelming, neither was the result ever in significant doubt.\""
+   },
+   "again": {
+    "answer": "England",
+    "abstained": false,
+    "response": "Answer: England\n\nEvidence: The context mentions that \"England assembled exactly the same players in exactly the same place and exactly the same situation \u2013 losing the toss, put in to bat \u2013 but this was an entirely different performance. A wicket once so true turned untrustworthy and they struggled to a score of 132, less than half the 267 to which they had joyously motored just 48 hours previously. And though the home side\u2019s response was anything but overwhelming, neither was the result ever in significant doubt.\""
+   },
+   "reversed": {
+    "answer": "England",
+    "abstained": false,
+    "response": "Answer: England\n\nEvidence: The passage states: \"England assembled exactly the same players in exactly the same place and exactly the same situation \u2013 losing the toss, put in to bat \u2013 but this was an entirely different performance. A wicket once so true turned untrustworthy and they struggled to a score of 132, less than half the 267 to which they had joyously motored just 48 hours previously. And though the home side\u2019s response was anything but overwhelming, neither was the result ever in significant doubt.\""
+   }
+  },
+  {
+   "qid": "q0571",
+   "first": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   },
+   "again": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   },
+   "reversed": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   }
+  },
+  {
+   "qid": "q0574",
+   "first": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: The TalkSport report mentions Manchester United's performance in European competitions, stating \"Manchester United's domestic form has certainly shown signs of improvement in recent weeks, but that's far from the case in Europe.\" This contrasts with the Sporting News report, which notes \"Manchester United's performance in Europe has been poor this season.\" The two reports provide different perspectives on Manchester United's success and planning."
+   },
+   "again": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: The TalkSport report mentions Manchester United's performance in European competitions, stating \"Manchester United's domestic form has certainly shown signs of improvement in recent weeks, but that's far from the case in Europe.\" This contrasts with the Sporting News report, which notes \"Manchester United's performance in Europe has been poor this season.\" The two reports provide different perspectives on Manchester United's success and planning."
+   },
+   "reversed": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: The TalkSport report mentions that Manchester United's domestic form has improved recently, but their performance in European competitions has been poor. The Sporting News report indicates that Manchester United have dropped points from a winning position in their Champions League group stage, and they have set the record for most goals against in a Champions League group stage by an English club."
+   }
+  },
+  {
+   "qid": "q0700",
+   "first": {
+    "answer": "No, there was no change in the portrayal of Google's business practices as anticompetitive between the two reports. Both reports focus on different aspects of Google's business practices, but they do not contradict each other. The TechCrunch report discusses Google's anticompetitive behavior in the search market, while the Verge report discusses Apple's defense of the ISA deal. Both reports are part of the ongoing antitrust trial against Google.",
+    "abstained": false,
+    "response": "Answer: No, there was no change in the portrayal of Google's business practices as anticompetitive between the two reports. Both reports focus on different aspects of Google's business practices, but they do not contradict each other. The TechCrunch report discusses Google's anticompetitive behavior in the search market, while the Verge report discusses Apple's defense of the ISA deal. Both reports are part of the ongoing antitrust trial against Google."
+   },
+   "again": {
+    "answer": "No, there was no change in the portrayal of Google's business practices as anticompetitive between the two reports. Both reports focus on different aspects of Google's business practices, but they do not contradict each other. The TechCrunch report discusses Google's anticompetitive behavior in the search market, while the Verge report discusses Apple's defense of the ISA deal. Both reports are part of the ongoing antitrust trial against Google.",
+    "abstained": false,
+    "response": "Answer: No, there was no change in the portrayal of Google's business practices as anticompetitive between the two reports. Both reports focus on different aspects of Google's business practices, but they do not contradict each other. The TechCrunch report discusses Google's anticompetitive behavior in the search market, while the Verge report discusses Apple's defense of the ISA deal. Both reports are part of the ongoing antitrust trial against Google."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [1][4]"
+   }
+  },
+  {
+   "qid": "q0708",
+   "first": {
+    "answer": "OpenAI",
+    "abstained": false,
+    "response": "Answer: OpenAI\n\nEvidence: [3] PASSAGE (TechCrunch, 2023-09-28): OpenAI\u2019s GPT Store lets you build (and monetize) your own GPT\n\n[4] PASSAGE (TechCrunch, 2023-09-28): OpenAI\u2019s GPT Store lets you build (and monetize) your own GPT\n\n[5] PASSAGE (TechCrunch, 2023-09-28): OpenAI\u2019s GPT Store lets you build (and monetize) your own GPT\n\n[6] PASSAGE (TechCrunch, 2023-11-30): OpenAI\u2019s GPT Store lets you build (and monetize) your own GPT"
+   },
+   "again": {
+    "answer": "OpenAI",
+    "abstained": false,
+    "response": "Answer: OpenAI\n\nEvidence: [3] PASSAGE (TechCrunch, 2023-09-28): OpenAI\u2019s GPT Store lets you build (and monetize) your own GPT\n\n[4] PASSAGE (TechCrunch, 2023-09-28): -like text.\n\nWhen did ChatGPT get released?\n\nNovember 30, 2022 is when ChatGPT was released for public use.\n\nWhat is the latest version of ChatGPT?\n\nBoth the free version of ChatGPT and the paid ChatGPT Plus are regularly updated with new GPT models. The most recent model is GPT-4.\n\nCan I use ChatGPT for free?\n\nThere is a free version of ChatGPT that only requires a sign-in in addition to the paid version, ChatGPT Plus.\n\nWho uses ChatGPT?\n\nAnyone can use ChatGPT! More and more tech companies and search engines are utilizing the chatbot to automate text or quickly answer user questions/concerns.\n\nWhat companies use ChatGPT?\n\nMultiple enterprises utilize ChatGPT, although others may limit the use of the AI-powered tool.\n\nMost recently, Microsoft announced at it\u2019s"
+   },
+   "reversed": {
+    "answer": "OpenAI",
+    "abstained": false,
+    "response": "Answer: OpenAI"
+   }
+  },
+  {
+   "qid": "q0731",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [1][4]\n\nThe article from The Verge discusses Spotify's operating profit for the first time in a year, which is a positive development. The article from The Sydney Morning Herald reports on the ASX (Australian Securities Exchange) and mentions that the ASX set for a bright start despite a slight decline in the US market. While the ASX is not directly related to Spotify's financial metrics, the ASX's performance is a positive indicator for the overall market. Therefore, neither article reports an increase in their respective financial metrics."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [1][4]\n\nThe article from The Verge discusses Spotify's operating profit for the first time in a year, which is a positive development. The article from The Sydney Morning Herald reports on the ASX (Australian Securities Exchange) and mentions that the ASX set for a bright start despite a slight decline in the US market. While the ASX is not directly related to Spotify's financial metrics, the ASX's performance is a positive indicator for the overall market. Therefore, neither article reports an increase in their respective financial metrics."
+   },
+   "reversed": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: [5] PASSAGE (The Verge, 2023-10-25): \"This is Hot Pod, The Verge\u2019s newsletter about podcasting and the audio industry. Sign up here for more.\"\n\n[4] PASSAGE (The Sydney Morning Herald, 2023-12-05): \"The laggards Utilities and energy stocks were the weakest performers on the local bourse, rising 0.6 per cent and 0.8 per cent, respectively.\"\n\n[3] PASSAGE (The Sydney Morning Herald, 2023-11-05): \"The laggards On the losing end, energy companies (down one per cent) weighed down the index.\"\n\n[2] PASSAGE (Cnbc | World Business News Leader, 2023-09-28): \"Nike reported revenue Thursday that fell short of Wall Street's sales expectations for the first time in two years, but it beat on earnings and gross margin estimates, sending its stock soaring in after-hours trading.\"\n\n[1] PASSAGE (The Sydney Morning Herald, 2023-10-24): \"The laggards Real estate"
+   }
+  },
+  {
+   "qid": "q0738",
+   "first": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried"
+   },
+   "again": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried"
+   },
+   "reversed": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: [3] PASSAGE (The Age, 2023-12-09): when Musk invested in DeepMind, he broke his own informal rule \u2013 that he would not invest in any company he didn\u2019t run himself. The downsides of his decision were already apparent when, only a month or so after his birthday spat with Page, he again found himself face to face with his former friend and fellow billionaire. Larry Page, co-founder of Google. Credit: Bloomberg The occasion was the first meeting of DeepMind\u2019s ethics board, on August 14, 2015. The board had been set up at the insistence of the startup\u2019s founders to ensure that their technology did no harm after the sale. The members convened in a conference room just outside Musk\u2019s office at SpaceX. But that\u2019s where Musk\u2019s control ended. When Google bought DeepMind, it bought the whole thing. Musk was out. Financially, he had come out ahead, but he was unhappy. Three Google executives now firmly in control of DeepMind were there: Page; Sergey Brin, a Google co-founder and Tesla investor; and Eric Schmidt, Google\u2019s chair. Among the other attendees were Reid Hoffman,"
+   }
+  },
+  {
+   "qid": "q0748",
+   "first": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: The passage states: \"Sam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, has been found guilty on seven counts including charges of wire fraud. FTX was a fraud \"from the start,\" the Securities and Exchange Commission alleges \u2014 with a \"multi-billion-dollar deficiency caused by his own misappropriation of customer funds.\" Follow along for all the latest news and regular updates from the trial.\""
+   },
+   "again": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: The passage states: \"Sam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, has been found guilty on seven counts including charges of wire fraud. FTX was a fraud \"from the start,\" the Securities and Exchange Commission alleges \u2014 with a \"multi-billion-dollar deficiency caused by his own misappropriation of customer funds.\" Follow along for all the latest news and regular updates from the trial.\""
+   },
+   "reversed": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried\n\nEvidence: [3] PASSAGE (The Verge, 2023-10-28): Title: The jury finally hears from Sam Bankman-Fried\nSource: The Verge\nPublished: 2023-10-28\n\nIn this passage, it is stated that Sam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, has been found guilty on seven counts including charges of wire fraud. The passage also mentions that FTX was a fraud \"from the start,\" the Securities and Exchange Commission alleged \u2014 with a \"multi-billion-dollar deficiency caused by his own misappropriation of customer funds.\""
+   }
+  },
+  {
+   "qid": "q0756",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-09-26): \"We make Google be the default search engine,\" he said, \"because we've always thought it was the best. We pick the best one and let users easily change it.\" (\"Easily\" is a\n\n[5] PASSAGE (The Verge, 2023-09-26): was nearly always mentioned.\n\n\"Before 2003,\" Cue said, \"the way that you searched the web was you had to go in and you had to type in google.com in the URL field, or you could type in another URL. We came up with the idea that if you type anything in the URL field that's not a URL, it just goes to search.\" Schmidtlein's overall point was that Google helped Safari succeed not by forcing Apple's hand, but by being a great product that integrated seamlessly with Apple's own stuff. He referenced Apple's deals with Yahoo and Bing that make those services easy to find, and both men argued that switching search engines is so easy as to be a non-issue. Bellshaw briefly stepped up to rebut that notion, and that was it for"
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-09-26): \"We make Google be the default search engine,\" he said, \"because we've always thought it was the best. We pick the best one and let users easily change it.\" (\"Easily\" is a\n\n[5] PASSAGE (The Verge, 2023-09-26): was nearly always mentioned.\n\n\"Before 2003,\" Cue said, \"the way that you searched the web was you had to go in and you had to type in google.com in the URL field, or you could type in another URL. We came up with the idea that if you type anything in the URL field that's not a URL, it just goes to search.\" Schmidtlein's overall point was that Google helped Safari succeed not by forcing Apple's hand, but by being a great product that integrated seamlessly with Apple's own stuff. He referenced Apple's deals with Yahoo and Bing that make those services easy to find, and both men argued that switching search engines is so easy as to be a non-issue. Bellshaw briefly stepped up to rebut that notion, and that was it for"
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The article from The Verge defending Apple's Google Search deal suggests that there was no valid alternative to Google for search engine services, while the other article from The Verge about the public and media's understanding of search engines implies a frustration with the public's knowledge of how search engines work."
+   }
+  },
+  {
+   "qid": "q0868",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The Sporting News report on NBA betting sites and apps published on October 2, 2023, and the Sporting News report on point spread betting published on November 1, 2023, both discuss the adjustments made by sportsbooks to their betting lines. The reports do not indicate any inconsistency in the reporting on how sportsbooks adjust their betting lines."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (Sporting News, 2023-10-02): FanDuel is another name that resonates strongly within the NBA betting community, garnering popularity and success akin to its counterpart, DraftKings.\n\n[4] PASSAGE (Sporting News, 2023-11-01): Changes in factors like player injuries, player substitutions, or even changes in weather conditions can affect the perceived outcome of an event. When such information becomes public, sportsbooks may adjust the odds accordingly."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The Sporting News report on NBA betting sites and apps published on October 2, 2023, does not provide information about how sportsbooks adjust their betting lines. The report focuses on the variety of betting options available and the unique aspects of NBA betting, such as the fluctuating odds due to factors like injuries, weather, and public perception. The Sporting News report on point spread betting published on November 1, 2023, discusses how sportsbooks adjust their betting lines based on factors like player injuries, weather conditions, and public perception. These reports are not contradictory but rather provide different perspectives on the same topic."
+   }
+  },
+  {
+   "qid": "q1217",
+   "first": {
+    "answer": "Inconsistent",
+    "abstained": false,
+    "response": "Answer: Inconsistent\n\nEvidence: [4] TechCrunch reported on the need for regulatory measures for AI, stating \"The Biden Administration unveiled its ambitious next steps in addressing and regulating artificial intelligence development on Monday. Its expansive new executive order (EO) seeks to establish further protections for the public as well as improve best practices for federal agencies and their contractors.\"\n\n[5] Music Business Worldwide shared concerns from the National Music Publishers Association about generative AI being a significant risk to the human creative class, stating \"The NMPA\u2019s submission, dated October 30, 2023, pulls no punches. It starts off by stressing that its membership \u2013 US music publishers major and independent \u2013 are \u201cnot opposed\u201d to AI. But then it goes for the jugular: \u201cHowever, the development of the generative AI marketplace is marked by breathtaking speed, size and complexity. Hindsight may well prove that there is no hyperbole in saying that generative AI is the greatest risk to the human creative class that has ever existed.\u201d\""
+   },
+   "again": {
+    "answer": "Inconsistent",
+    "abstained": false,
+    "response": "Answer: Inconsistent\n\nEvidence: [4] TechCrunch reported on the need for regulatory measures for AI, stating \"The Biden Administration unveiled its ambitious next steps in addressing and regulating artificial intelligence development on Monday. Its expansive new executive order (EO) seeks to establish further protections for the public as well as improve best practices for federal agencies and their contractors.\"\n\n[5] Music Business Worldwide shared concerns from the National Music Publishers Association about generative AI being a significant risk to the human creative class, stating \"The NMPA\u2019s submission, dated October 30, 2023, pulls no punches. It starts off by stressing that its membership \u2013 US music publishers major and independent \u2013 are \u201cnot opposed\u201d to AI. But then it goes for the jugular: \u201cHowever, the development of the generative AI marketplace is marked by breathtaking speed, size and complexity. Hindsight may well prove that there is no hyperbole in saying that generative AI is the greatest risk to the human creative class that has ever existed.\u201d\""
+   },
+   "reversed": {
+    "answer": "Inconsistent",
+    "abstained": false,
+    "response": "Answer: Inconsistent\n\nEvidence: [6] TechCrunch reported on the breadth of the Biden AI Executive Order but noted it lacks depth without corresponding legislation. [4] Music Business Worldwide shared concerns from the National Music Publishers Association about generative AI being a significant risk to the human creative class, which is not directly related to the breadth of the executive order but does highlight the need for regulatory measures."
+   }
+  },
+  {
+   "qid": "q1346",
+   "first": {
+    "answer": "No, there was no change in the portrayal of Google's business practices with respect to their impact on other companies between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the search market and its impact on other companies, but they do not indicate any changes in Google's business practices.",
+    "abstained": false,
+    "response": "Answer: No, there was no change in the portrayal of Google's business practices with respect to their impact on other companies between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the search market and its impact on other companies, but they do not indicate any changes in Google's business practices."
+   },
+   "again": {
+    "answer": "No, there was no change in the portrayal of Google's business practices with respect to their impact on other companies between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the search market and its impact on other companies, but they do not indicate any changes in Google's business practices.",
+    "abstained": false,
+    "response": "Answer: No, there was no change in the portrayal of Google's business practices with respect to their impact on other companies between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023. Both reports focus on Google's dominance in the search market and its impact on other companies, but they do not indicate any changes in Google's business practices."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [1][4]"
+   }
+  },
+  {
+   "qid": "q1369",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The FOX News - Entertainment article attributes the factors that helped Robin Williams overcome his drug addiction to different life events than the pre-fight issues faced by Oliver McCall mentioned in the TalkSport article. Specifically, the FOX News article mentions that Williams' friends noted that while he loved being around people, he also \"cherished\" his alone time, and they began to see him struggle with his level of fame. The TalkSport article, on the other hand, mentions that Oliver McCall's drug addiction was exacerbated by pre-fight issues."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The FOX News - Entertainment article attributes the factors that helped Robin Williams overcome his drug addiction to different life events than the pre-fight issues faced by Oliver McCall mentioned in the TalkSport article. Specifically, the FOX News article mentions that Williams' friends noted that while he loved being around people, he also \"cherished\" his alone time, and they began to see him struggle with his level of fame. The TalkSport article, on the other hand, mentions that Oliver McCall's drug addiction was exacerbated by pre-fight issues."
+   },
+   "reversed": {
+    "answer": "No, the FOX News - Entertainment article did not attribute the factors that helped Robin Williams overcome his drug addiction to different life events than the pre-fight issues faced by Oliver McCall mentioned in the TalkSport article. Both articles discuss the impact of fame and the pressure of fame on Williams and McCall, respectively. The TalkSport article mentions the pressure of fame and the need for the actor to \"get high\" to perform, while the FOX News - Entertainment article mentions the high-energy performance onstage and the speculation that the comedian had turned to cocaine. Both articles discuss the impact of fame on Williams' drug use, but they do not attribute the factors that helped Williams overcome his addiction to different life events.",
+    "abstained": false,
+    "response": "Answer: No, the FOX News - Entertainment article did not attribute the factors that helped Robin Williams overcome his drug addiction to different life events than the pre-fight issues faced by Oliver McCall mentioned in the TalkSport article. Both articles discuss the impact of fame and the pressure of fame on Williams and McCall, respectively. The TalkSport article mentions the pressure of fame and the need for the actor to \"get high\" to perform, while the FOX News - Entertainment article mentions the high-energy performance onstage and the speculation that the comedian had turned to cocaine. Both articles discuss the impact of fame on Williams' drug use, but they do not attribute the factors that helped Williams overcome his addiction to different life events."
+   }
+  },
+  {
+   "qid": "q1412",
+   "first": {
+    "answer": "Valve",
+    "abstained": false,
+    "response": "Answer: Valve"
+   },
+   "again": {
+    "answer": "Valve",
+    "abstained": false,
+    "response": "Answer: Valve"
+   },
+   "reversed": {
+    "answer": "Valve",
+    "abstained": false,
+    "response": "Answer: Valve"
+   }
+  },
+  {
+   "qid": "q1542",
+   "first": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   },
+   "again": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   },
+   "reversed": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   }
+  },
+  {
+   "qid": "q1596",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [1][4]\n\nThe TechCrunch article suggests that Google's actions towards news publishers are anticompetitive, while The Age article implies that users are accepting of potential misconduct by Google. The other TechCrunch article reports on Google's hardware event, indicating different contexts of Google's activities in each source."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [1][4]\n\nThe TechCrunch article suggests that Google's actions towards news publishers are anticompetitive, while The Age article implies that users are accepting of potential misconduct by Google. The other TechCrunch article reports on Google's hardware event, indicating different contexts of Google's activities in each source."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [6] PASSAGE (TechCrunch, 2023-12-15): \"A new class action lawsuit filed this week in the U.S. District Court in D.C. accuses Google and parent company Alphabet of anticompetitive behavior in violation of U.S. antitrust law, the Sherman Act, and others, on behalf of news publishers. The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google \u201csiphons off\u201d news publishers\u2019 content, their readers and ad revenue through anticompetitive means. It also specifically cites new AI technologies like Google\u2019s Search Generative Experience (SGE) and Bard AI chatbot as worsening the problem.\"\n\nThe passage suggests that Google's actions towards news publishers are anticompetitive, while The Age article implies that users are accepting of potential misconduct by Google, and another TechCrunch article reports on Google's hardware event, indicating different contexts of Google's activities in each source."
+   }
+  },
+  {
+   "qid": "q1676",
+   "first": {
+    "answer": "\u03a9",
+    "abstained": false,
+    "response": "Answer: \u03a9"
+   },
+   "again": {
+    "answer": "\u03a9",
+    "abstained": false,
+    "response": "Answer: \u03a9"
+   },
+   "reversed": {
+    "answer": "\u03a9",
+    "abstained": false,
+    "response": "Answer: \u03a9"
+   }
+  },
+  {
+   "qid": "q1717",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (TechCrunch, 2023-10-24): Pebble, the Twitter alternative previously known as T2, is shutting down. The would-be X rival had grown a small but engaged community on its microblogging service that aimed to dupe Twitter\u2019s features, from its verification systems to functionality like DMs. But the company says they\u2019ve run out of time to make Pebble happen \u2014 the app maxed out at 3,000 daily active users, out of 20,000 registered users. That daily user figure fell to 1,000 daily users following its rebranding from T2."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (TechCrunch, 2023-10-24): Pebble, the Twitter alternative previously known as T2, is shutting down. The would-be X rival had grown a small but engaged community on its microblogging service that aimed to dupe Twitter\u2019s features, from its verification systems to functionality like DMs. But the company says they\u2019ve run out of time to make Pebble happen \u2014 the app maxed out at 3,000 daily active users, out of 20,000 registered users. That daily user figure fell to 1,000 daily users following its rebranding from T2."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The TechCrunch article discussing microblogging and public discourse platforms (e.g., Pebble, Mastodon, Spill, Spoutible, Post, Instagram Threads) does not list a narrower range of platforms excluding startups and new applications from larger tech companies compared to the TechCrunch article that mentions the homogenization of content on Social media platforms (TikTok, Instagram, Snapchat, Facebook, YouTube, and X). Both articles discuss the broader landscape of social media platforms, but the latter article specifically mentions the homogenization of content on these platforms, while the former article focuses on microblogging and public discourse platforms."
+   }
+  },
+  {
+   "qid": "q1765",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (The Independent - Life and Style, 2023-10-20): \"She has never really known freedom\n\nAs a child, Britney escaped her difficult home life \u2013 her alcoholic father often rowing with her mother \u2013 into the outdoors, which \u201cgave me a sense of aliveness and danger\u201d, she writes. Performing also makes her feel invincible. But by the age of 16, she is public property \u2013 incapable of going outside without being mobbed, and her love of singing and dancing now a lucrative resource.\n\nBy the time of her second album, she wants for so little: skinny-dipping with her dancers after playing Rock in Rio in January 2001 is one of her happiest memories. \u201cIt was a taste of rebellion and freedom, but I was just having fun and being a 19-year-old,\u201d she writes. After her split from Justin Timberlake, she dreams about quitting pop and opening a shop: \u201cWith the gift of hindsight I can see that I hadn\u2019t given myself enough time to heal from the breakup,\u201d she writes \u2013 though her requests for a break are not only turned down, but interpreted as a potential sign of sedition"
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (The Independent - Life and Style, 2023-10-20): \"She has never really known freedom\" [4] PASSAGE (The Guardian, 2023-10-24): \"There is no love lost for her family\""
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (The Guardian, 2023-10-24): \"From day one, Britney\u2019s body is made fair game. Between the videos for her debut single, Baby, One More Time and Sometimes, the media noted her changing physique and concluded that the 16-year-old must have had breast implants \u2013 rather than simply going through puberty. She notices that talkshow hosts ask her about her chest, while her boyfriend Justin Timberlake gets asked serious questions about his music.\"\n\n[4] PASSAGE (The Independent - Life and Style, 2023-10-20): \"It concerns me the fact that the reason is based on my Instagram \u2026 It was LONG before Instagram \u2026 I gave them everything \u2026 Only one word: HURTFUL.\"\n\n[5] PASSAGE (The Independent - Life and Style, 2023-10-20): \"It may be over a decade since Britney Spears and Kevin Federline ended their marriage, but the former couple continue to have their ups and downs when it comes to co-parenting their two teenage sons, Sean Preston and Jayden.\"\n\n[6] PASSAGE (The Independent - Life and Style"
+   }
+  },
+  {
+   "qid": "q1950",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No"
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No"
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The 'Sporting News' article states that Scott McTominay is now United's top scorer for the season with six goals, one ahead of Bruno Fernandes and Rasmus Hojlund. The 'TalkSport' article recognizes Erling Haaland as the joint-leading scorer from the Champions League group stages."
+   }
+  },
+  {
+   "qid": "q1963",
+   "first": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   },
+   "again": {
+    "answer": "Insufficient information.",
+    "abstained": true,
+    "response": "Answer: Insufficient information."
+   },
+   "reversed": {
+    "answer": "No, there is no inconsistency in the portrayal of Sam Bankman-Fried's actions related to the FTX collapse between the TechCrunch report and The Verge's coverage. Both sources present a consistent narrative of Bankman-Fried's role in the FTX collapse, with The Verge providing additional context and details not present in the TechCrunch report.",
+    "abstained": false,
+    "response": "Answer: No, there is no inconsistency in the portrayal of Sam Bankman-Fried's actions related to the FTX collapse between the TechCrunch report and The Verge's coverage. Both sources present a consistent narrative of Bankman-Fried's role in the FTX collapse, with The Verge providing additional context and details not present in the TechCrunch report."
+   }
+  },
+  {
+   "qid": "q2003",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (The Verge, 2023-10-25): The policy does not apply to special events like Black Friday, though, and you must bring the ad or listing with you in-store to the register. Additionally, The Home Depot will only honor requests submitted by the original buyer \u2014 no friends or family allowed."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] PASSAGE (The Verge, 2023-10-25): The policy does not apply to special events like Black Friday, though, and you must bring the ad or listing with you in-store to the register. Additionally, The Home Depot will only honor requests submitted by the original buyer \u2014 no friends or family allowed."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [6] PASSAGE (The Verge, 2023-10-25): According to HP\u2019s website, the company will match the current pre-tax price for new comparable PCs and identical HP printer, display, and accessory model numbers from nationally recognized online retailers, such as Dell, Amazon, Newegg, and Best Buy. The specs have to be the same, but the product model number does not need to be identical for computers. You have to ask for the match at the time of purchase by calling 1-800-888-0229. You can\u2019t request a price match via email or chat, though, and the policy does not extend to items bought during promotional periods. It also doesn\u2019t apply to membership stores like Costco and Sam\u2019s Club."
+   }
+  },
+  {
+   "qid": "q2006",
+   "first": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   },
+   "again": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   },
+   "reversed": {
+    "answer": "Google",
+    "abstained": false,
+    "response": "Answer: Google"
+   }
+  },
+  {
+   "qid": "q2083",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The passage from TechCrunch on October 2, 2023, stated that Bankman-Fried \"could face up to 115 years in jail if convicted on all charges.\" However, the passage on October 7, 2023, did not mention any jail time or sentence length."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The passage from TechCrunch on October 2, 2023, stated that Bankman-Fried \"could face up to 115 years in jail if convicted on all charges.\" However, the passage on October 7, 2023, did not mention any jail time or sentence length."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The passage states: \"In terms of who was paying the rent, Yedidia recalled Bankman-Fried saying he 'assumed it's just Alameda paying for it in the end.' Yedidia said Bankman-Fried had told him, before he... \" This indicates a change in the portrayal of Bankman-Fried's actions and motivations between the two articles."
+   }
+  },
+  {
+   "qid": "q2175",
+   "first": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried"
+   },
+   "again": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried"
+   },
+   "reversed": {
+    "answer": "Sam Bankman-Fried",
+    "abstained": false,
+    "response": "Answer: Sam Bankman-Fried"
+   }
+  },
+  {
+   "qid": "q2298",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The TechCrunch articles suggest that Google's practices in app distribution and news content distribution are anticompetitive, citing examples such as the \"Knowledge Graph\" and \"Featured Snippets\" technologies. The TechCrunch articles imply that Google is \"starving the free press\" by sharing publishers' content on Google, their readers, and ad revenue through anticompetitive means. The TechCrunch articles also mention that Google is \"siphoning off\" news publishers' content, their readers, and ad revenue through anticompetitive means."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: The TechCrunch articles suggest that Google's practices in app distribution and news content distribution are anticompetitive, citing examples such as the \"Knowledge Graph\" and \"Featured Snippets\" technologies. The TechCrunch articles imply that Google is \"starving the free press\" by sharing publishers' content on Google, their readers, and ad revenue through anticompetitive means. The TechCrunch articles also mention that Google is \"siphoning off\" news publishers' content, their readers, and ad revenue through anticompetitive means."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-11-05): \"Android app distribution\" and \"Android in-app payment processing.\" It'll argue that if you buy or develop for Android phones, you're stuck paying the Google tax.\n\n[5] PASSAGE (The Verge, 2023-12-12): \"Even as Microsoft was crushing corporate competitors, the developer experience was excellent.\"\n\n[6] PASSAGE (TechCrunch, 2023-12-15): \"A new class action lawsuit filed this week in the U.S. District Court in D.C. accuses Google and parent company Alphabet of anticompetitive behavior in violation of U.S. antitrust law, the Sherman Act, and others, on behalf of news publishers.\"\n\nExplanation: The passage from The Verge suggests that Google has the capability to address issues with Android app distribution and in-app payment systems. However, the TechCrunch article implies that Google's practices in both app distribution and news content distribution are anticompetitive. The article from TechCrunch criticizes Google's practices, stating that Google is \"starving the free press\" by sharing publishers'"
+   }
+  },
+  {
+   "qid": "q2322",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [2] The Age article mentions that Swift's interaction with Kelce during her NFL takeover involved making a friendship bracelet with his number on it during her Eras Tour concert in Kansas City. The article also notes that Kelce's attempts to make proper contact with Swift at the show ultimately failed."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [2] The Age article mentions that Swift's interaction with Kelce during her NFL takeover involved making a friendship bracelet with his number on it during her Eras Tour concert in Kansas City. The article also notes that Kelce's attempts to make proper contact with Swift at the show ultimately failed."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] The Age article mentions that Taylor Swift revealed when her relationship with Travis Kelce really started, which was after he confessed on his podcast that he tried and failed to give her a friendship bracelet with his phone number on it during one of her Eras Tour shows. This suggests a different type of exchange compared to the one mentioned in the 'The Independent - Life and Style' articles."
+   }
+  },
+  {
+   "qid": "q2330",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] The article from 'The Independent - Life and Style' states: \"During the interview with Time, the 'Anti-Hero' singer addressed how her appearances at Kelce\u2019s games are heavily publicised. So far, she\u2019s attended five of Kelce\u2019s games, including one on 3 December, and she\u2019s often seated in the Kelce family suite during the events.\"\n\n[4] The article from 'CBSSports.com' states: \"The Era's Tour singer was seen chatting with the tight end's mom, Donna Kelce, and cheering emphatically when No. 87 scored a touchdown in the first game she attended last month. Last week, she was in attendance to watch the Chiefs as they defeated the Denver Broncos in Week 6 on \"Thursday Night Football.\"\"\n\nThe 'The Independent - Life and Style' article focuses on Swift's public appearances and seating arrangements at Kelce's games, while the 'CBSSports.com' article discusses Swift's attendance and performance at a specific venue."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [3] The article from 'The Independent - Life and Style' states: \"During the interview with Time, the 'Anti-Hero' singer addressed how her appearances at Kelce\u2019s games are heavily publicised. So far, she\u2019s attended five of Kelce\u2019s games, including one on 3 December, and she\u2019s often seated in the Kelce family suite during the events.\"\n\n[4] The article from 'CBSSports.com' states: \"The Era's Tour singer was seen chatting with the tight end's mom, Donna Kelce, and cheering emphatically when No. 87 scored a touchdown in the first game she attended last month. Last week, she was in attendance to watch the Chiefs as they defeated the Denver Broncos in Week 6 on \"Thursday Night Football.\"\"\n\nThe 'The Independent - Life and Style' article focuses on Swift's public appearances and seating arrangements at Kelce's games, while the 'CBSSports.com' article discusses Swift's attendance and performance at a specific venue."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [6] The article from 'The Independent - Life and Style' claims that Taylor Swift is open about her relationship with Travis Kelce, while the 'CBSSports.com' article discusses her rumored romance but focuses on her attendance and performance at a specific venue."
+   }
+  },
+  {
+   "qid": "q2409",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-09-28): \"I have never seen Sam Bankman-Fried so still as he was during the prosecution's opening statement. The characteristic leg-jiggling was absent. He barely moved as the prosecutor listed the evidence against him: internal company files, what customers were told, the testimony of his co-conspirators and his own words.\"\n\n[5] PASSAGE (The Verge, 2023-10-26): \"All of that was built on lies.\"\n\n[6] PASSAGE (The Verge, 2023-10-04): \"In his opening statement, Rehn dodged explaining cryptocurrency to the jury. Instead, he punched hard on Bankman-Fried lying and stealing.\"\n\nThe passage from TechCrunch describes Bankman-Fried as \"still\" during the prosecution's opening statement, implying a lack of movement or reaction. This contrasts with the portrayal of Bankman-Fried as \"built on lies\" and \"stole billions of dollars from thousands of people\" in the other passages. The TechCrunch description does not suggest misconduct, while the other passages imply misconduct."
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-09-28): \"I have never seen Sam Bankman-Fried so still as he was during the prosecution's opening statement. The characteristic leg-jiggling was absent. He barely moved as the prosecutor listed the evidence against him: internal company files, what customers were told, the testimony of his co-conspirators and his own words.\"\n\n[5] PASSAGE (The Verge, 2023-10-26): \"All of that was built on lies.\"\n\n[6] PASSAGE (The Verge, 2023-10-04): \"In his opening statement, Rehn dodged explaining cryptocurrency to the jury. Instead, he punched hard on Bankman-Fried lying and stealing.\"\n\nThe passage from TechCrunch describes Bankman-Fried as \"still\" during the prosecution's opening statement, implying a lack of movement or reaction. This contrasts with the portrayal of Bankman-Fried as \"built on lies\" and \"stole billions of dollars from thousands of people\" in the other passages. The TechCrunch description does not suggest misconduct, while the other passages imply misconduct."
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: \"The prosecution has made a strong case that Bankman-Fried presided over the various forms of fraud that played out at Alameda Research and FTX, orchestrating some of it and engaging in some of it directly. In the process of making this case, there is a simultaneous drama of ruined lives playing out in the courtroom.\"\n\nThis evidence directly states that the prosecution's case against Bankman-Fried is not just about misconduct related to handling customer funds, but also about the fraud and misdeeds he engaged in directly and orchestrated. It implies that the portrayal of his actions is not different from the way TechCrunch describes his pursuit of wealth, power, and influence."
+   }
+  },
+  {
+   "qid": "q2412",
+   "first": {
+    "answer": "Sam Altman",
+    "abstained": false,
+    "response": "Answer: Sam Altman"
+   },
+   "again": {
+    "answer": "Sam Altman",
+    "abstained": false,
+    "response": "Answer: Sam Altman"
+   },
+   "reversed": {
+    "answer": "Sam Altman",
+    "abstained": false,
+    "response": "Answer: Sam Altman"
+   }
+  },
+  {
+   "qid": "q2418",
+   "first": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-10-06): Around 2019 or 2020, Wang checked the database and discovered that Alameda was negative by about $200 million, which was more than the $150 million FTX made in revenue. That had to mean Alameda was taking customer money. It surprised him and he says he discussed it with Bankman-Fried, who told him that he just needed to take into account the value of FTT. Wang said he trusted Bankman-Fried\u2019s judgment and didn\u2019t pursue the issue further. Later, though, Alameda\u2019s balance was more negative than FTT and the trading revenue, and Wang had more conversations with Bankman-Fried about it. Wang said he knew at the time that Alameda was using FTX\u2019s customers\u2019 funds and that he knew it was wrong.\n\n[5] PASSAGE (The Verge, 2023-09-28): The indictment also says that there were special features in FTX\u2019s code that \u201cpermitted Alameda to spend and withdraw unlimited amounts of money from FTX,\u201d which were created at Bankman-F"
+   },
+   "again": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-10-06): Around 2019 or 2020, Wang checked the database and discovered that Alameda was negative by about $200 million, which was more than the $150 million FTX made in revenue. That had to mean Alameda was taking customer money. It surprised him and he says he discussed it with Bankman-Fried, who told him that he just needed to take into account the value of FTT. Wang said he trusted Bankman-Fried\u2019s judgment and didn\u2019t pursue the issue further. Later, though, Alameda\u2019s balance was more negative than FTT and the trading revenue, and Wang had more conversations with Bankman-Fried about it. Wang said he knew at the time that Alameda was using FTX\u2019s customers\u2019 funds and that he knew it was wrong.\n\n[5] PASSAGE (The Verge, 2023-09-28): The indictment also says that there were special features in FTX\u2019s code that \u201cpermitted Alameda to spend and withdraw unlimited amounts of money from FTX,\u201d which were created at Bankman-F"
+   },
+   "reversed": {
+    "answer": "No",
+    "abstained": false,
+    "response": "Answer: No\n\nEvidence: [4] PASSAGE (The Verge, 2023-10-26): \"Wang also set Alameda Research up with an enormous line of credit, unmatched by anyone else on FTX. Ultimately, the number was $65 billion \u2014 the result of repeated increases as Alameda Research repeatedly ran up against its credit limit. This line of capital wasn\u2019t visible to auditors, Ellison testified. That credit line was used primarily for trading because it \u201callowed us to make profitable trades we couldn\u2019t have made otherwise,\u201d Ellison testified.\"\n\n[5] PASSAGE (The Verge, 2023-10-06): \"In Singh\u2019s case, it wasn\u2019t just balance sheets he was fiddling with \u2014 it was also the American political system. By coordinating with Gabe Bankman-Fried, Singh had funneled money to a number of political causes. That money came from \u201cloans,\u201d which weren\u2019t really loans since he\"\n\n[6] PASSAGE (The Verge, 2023-10-06): \"Today, the prosecution grilled Wang on a single, damning column in FTX\u2019s databases. Called \u201callow_negative,\u201d it allowed"
+   }
+  },
+  {
+   "qid": "q2508",
+   "first": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: [3] PASSAGE (Sporting News, 2023-10-02): \"The odds and lines may even be different right from the jump. Either way, the differences are why line shopping always makes sense. Shop around, and you can find opportunities to lay less, win more, and improve your chances.\""
+   },
+   "again": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: [3] PASSAGE (Sporting News, 2023-10-02): \"The lines and odds may even be different right from the jump. Either way, the differences are why line shopping always makes sense. Shop around, and you can find opportunities to lay less, win more, and improve your chances.\""
+   },
+   "reversed": {
+    "answer": "Yes",
+    "abstained": false,
+    "response": "Answer: Yes\n\nEvidence: [4] PASSAGE (Sporting News, 2023-10-04): \"Changes in factors like player injuries, player substitutions, or even changes in weather conditions can affect the perceived outcome of an event. When such information becomes public, sportsbooks may adjust the odds accordingly. Professional Bettors: Large wagers from sharp bettors or professional gamblers can cause the lines to shift. These individuals often have insights or information that can influence the odds. Large wagers from sharp bettors or professional gamblers can cause the lines to shift. These individuals often have insights or information that can influence the odds. Initial Miscalculation: Sometimes, the initial odds set by oddsmakers may be perceived as offering value to bettors. In such cases, heavy betting on one side might indicate that the initial odds were potentially \"off,\" prompting an adjustment. Sometimes, the initial odds set by oddsmakers may be perceived as offering value to bettors. In such cases, heavy betting on one side might indicate that the initial odds were potentially \"off,\" prompting an adjustment. Event Dynamics: For live betting, where bets are placed while the event is in progress, the evolving dynamics of the match can lead to frequent"
+   }
+  }
+ ]
+}

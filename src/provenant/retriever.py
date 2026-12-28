@@ -75,7 +75,7 @@ _POSSESSIVE = re.compile(r"['’]s\b")
 def _span_names(raw: str) -> list[str]:
     """The names one NER span spells: a possessive ending is dropped and joined names are split apart.
 
-    "Sam Bankman-Fried's" -> ["Sam Bankman-Fried"]; "Fortune, TechCrunch" -> ["Fortune", "TechCrunch"].
+    "Ada Lovelace's" -> ["Ada Lovelace"]; "Acme, Globex" -> ["Acme", "Globex"].
     """
     text = " ".join(_POSSESSIVE.sub(" ", raw).split()).strip(" '\"“”‘’.,?;:-")
     names = []

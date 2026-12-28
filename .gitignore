@@ -70,3 +70,18 @@ artifacts/*.db-wal
 artifacts/*.db-shm
 video/capture/_rec*/
 video/out/
+
+artifacts/pgvector_report.json
+
+# trained reranker weights and local MLflow store
+artifacts/reranker/
+
+# Terraform working files (the provider lock file is committed)
+infra/**/.terraform/
+*.tfstate*
+*.tfvars
+
+# reports over private notes; model files and MLflow store; new local evaluation runs
+brief.md
+*.state.jsonl
+results/agent/my-run/

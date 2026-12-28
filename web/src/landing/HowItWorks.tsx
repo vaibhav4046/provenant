@@ -129,7 +129,7 @@ export function HowItWorks() {
           </Chip>
           <span className="lp-quiet">Zero-key MCP engine + HydraDB graph namespaces + SHA-256 audit log</span>
         </div>
-        <div className="lp-arch-svg-wrap">
+        <div className="lp-arch-svg-wrap" role="region" aria-label="Architecture diagram, scrolls sideways" tabIndex={0}>
           <svg
             viewBox="0 0 1120 500"
             className="lp-arch-svg"

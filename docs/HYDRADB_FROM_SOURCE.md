@@ -1,6 +1,6 @@
 # Running open-source HydraDB from source
 
-`make up` prefers the official image `ghcr.io/hydra-db/hydradb:latest`. In the environment where Provenant was
+`make up` prefers the official image `ghcr.io/hydra-db/hydradb:0.5.0`. In the environment where Provenant was
 built, the container registry's blob host was unreachable, so the node was built from source. The steps below are
 equivalent to the ones that were run (versions are exact; adjust the cmake flags for your platform).
 

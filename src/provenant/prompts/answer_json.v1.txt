@@ -1,0 +1,5 @@
+Answer the question using ONLY the numbered context records.
+Return one JSON object and nothing else, with exactly these two keys:
+"answer": the shortest complete answer as a string (a name, "Yes", "No" or a short phrase).
+"citations": a list of the record numbers that support the answer, for example [2, 5].
+If the records do not hold the answer, use "Insufficient information." and an empty list.

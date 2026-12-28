@@ -1,0 +1,296 @@
+{
+  "comparisons": {
+    "test_2356_sample100_seed42": {
+      "provenant_hydradb_vs_langgraph_agent": {
+        "em": {
+          "ci_high": 0.11,
+          "ci_low": -0.05,
+          "delta": 0.03
+        },
+        "f1": {
+          "ci_high": 0.0898,
+          "ci_low": -0.0698,
+          "delta": 0.0099
+        },
+        "official": {
+          "ci_high": 0.06,
+          "ci_low": -0.1,
+          "delta": -0.02
+        }
+      },
+      "provenant_hydradb_vs_pgvector_rag": {
+        "em": {
+          "ci_high": 0.11,
+          "ci_low": -0.06,
+          "delta": 0.02
+        },
+        "f1": {
+          "ci_high": 0.1043,
+          "ci_low": -0.0607,
+          "delta": 0.0213
+        },
+        "official": {
+          "ci_high": 0.08,
+          "ci_low": -0.07,
+          "delta": 0.01
+        }
+      }
+    }
+  },
+  "incomplete": {
+    "test_2356_sample100_seed42": []
+  },
+  "meta": {
+    "contract": {
+      "context_token_budget": 3200,
+      "max_tokens": 256,
+      "model": "openai/qwen2.5-1.5b-instruct",
+      "prompt_sha": "7d0e0e7a7d21",
+      "reasoning_effort": null,
+      "temperature": 0.0
+    },
+    "frozen": true,
+    "generated_at": "2026-12-28T05:03:51+00:00",
+    "git_commit": "364e659",
+    "lanes": {
+      "primary": "openai/qwen2.5-1.5b-instruct"
+    },
+    "lanes_used": {
+      "langgraph_agent": {
+        "primary": 100
+      },
+      "pgvector_rag": {
+        "primary": 100
+      },
+      "provenant_hydradb": {
+        "primary": 100
+      }
+    },
+    "ledger": {
+      "buckets": {
+        "agent_plan": {
+          "calls": 140,
+          "completion_tokens": 8403,
+          "prompt_tokens": 19625,
+          "usd": 0.0
+        },
+        "agent_refine": {
+          "calls": 100,
+          "completion_tokens": 4800,
+          "prompt_tokens": 26993,
+          "usd": 0.0
+        },
+        "generation": {
+          "calls": 421,
+          "completion_tokens": 43297,
+          "prompt_tokens": 1422160,
+          "usd": 0.0
+        }
+      },
+      "budget_usd": 8.0,
+      "spent_usd": 0.0
+    }
+  },
+  "splits": {
+    "test_2356_sample100_seed42": {
+      "langgraph_agent": {
+        "abstention": {
+          "abstained": 6,
+          "f1": 0.3529,
+          "over_abstained_on_answerable": 3,
+          "precision": 0.5,
+          "recall": 0.2727,
+          "zero_token_gate_abstentions": 0
+        },
+        "by_type": {
+          "comparison_query": {
+            "em": 0.3824,
+            "f1": 0.3824,
+            "n": 34,
+            "official": 0.3824
+          },
+          "inference_query": {
+            "em": 0.75,
+            "f1": 0.8667,
+            "n": 32,
+            "official": 0.9062
+          },
+          "null_query": {
+            "em": 0.2727,
+            "f1": 0.2727,
+            "n": 11,
+            "official": 0.2727
+          },
+          "temporal_query": {
+            "em": 0.2609,
+            "f1": 0.2925,
+            "n": 23,
+            "official": 0.3913
+          }
+        },
+        "citations": {
+          "answered": 94,
+          "integrity_rate": 0.3936,
+          "strict_support_rate": 0.0957
+        },
+        "cost": {
+          "completion_tokens_per_query": 232.2,
+          "prompt_tokens_per_query": 6013.4,
+          "usd_per_query": 0.0,
+          "usd_total": 0.0
+        },
+        "em": 0.46,
+        "errors": 0,
+        "f1": 0.5046,
+        "latency_ms": {
+          "mean": 45842.5,
+          "p50": 44906.1,
+          "p95": 71945.7,
+          "retrieval_p50": 67.0
+        },
+        "n": 100,
+        "official": 0.54,
+        "retrieval": {
+          "doc_recall": 0.5524,
+          "hits@10": 0.6404,
+          "hits@4": 0.573,
+          "map@10": 0.1892,
+          "mrr@10": 0.41,
+          "n": 89
+        }
+      },
+      "pgvector_rag": {
+        "abstention": {
+          "abstained": 7,
+          "f1": 0.2222,
+          "over_abstained_on_answerable": 5,
+          "precision": 0.2857,
+          "recall": 0.1818,
+          "zero_token_gate_abstentions": 0
+        },
+        "by_type": {
+          "comparison_query": {
+            "em": 0.3824,
+            "f1": 0.3824,
+            "n": 34,
+            "official": 0.3824
+          },
+          "inference_query": {
+            "em": 0.8125,
+            "f1": 0.8833,
+            "n": 32,
+            "official": 0.9062
+          },
+          "null_query": {
+            "em": 0.1818,
+            "f1": 0.1818,
+            "n": 11,
+            "official": 0.1818
+          },
+          "temporal_query": {
+            "em": 0.2609,
+            "f1": 0.2631,
+            "n": 23,
+            "official": 0.3043
+          }
+        },
+        "citations": {
+          "answered": 93,
+          "integrity_rate": 0.4301,
+          "strict_support_rate": 0.0108
+        },
+        "cost": {
+          "completion_tokens_per_query": 103.5,
+          "prompt_tokens_per_query": 3332.1,
+          "usd_per_query": 0.0,
+          "usd_total": 0.0
+        },
+        "em": 0.47,
+        "errors": 0,
+        "f1": 0.4932,
+        "latency_ms": {
+          "mean": 23351.4,
+          "p50": 22317.7,
+          "p95": 39136.5,
+          "retrieval_p50": 35.4
+        },
+        "n": 100,
+        "official": 0.51,
+        "retrieval": {
+          "doc_recall": 0.5609,
+          "hits@10": 0.6966,
+          "hits@4": 0.6404,
+          "map@10": 0.21,
+          "mrr@10": 0.4539,
+          "n": 89
+        }
+      },
+      "provenant_hydradb": {
+        "abstention": {
+          "abstained": 8,
+          "f1": 0.3158,
+          "over_abstained_on_answerable": 5,
+          "precision": 0.375,
+          "recall": 0.2727,
+          "zero_token_gate_abstentions": 1
+        },
+        "by_type": {
+          "comparison_query": {
+            "em": 0.4412,
+            "f1": 0.4412,
+            "n": 34,
+            "official": 0.4412
+          },
+          "inference_query": {
+            "em": 0.6875,
+            "f1": 0.7625,
+            "n": 32,
+            "official": 0.7812
+          },
+          "null_query": {
+            "em": 0.2727,
+            "f1": 0.2727,
+            "n": 11,
+            "official": 0.2727
+          },
+          "temporal_query": {
+            "em": 0.3913,
+            "f1": 0.3934,
+            "n": 23,
+            "official": 0.3913
+          }
+        },
+        "citations": {
+          "answered": 92,
+          "integrity_rate": 0.4891,
+          "strict_support_rate": 0.0217
+        },
+        "cost": {
+          "completion_tokens_per_query": 131.2,
+          "prompt_tokens_per_query": 3509.5,
+          "usd_per_query": 0.0,
+          "usd_total": 0.0
+        },
+        "em": 0.49,
+        "errors": 0,
+        "f1": 0.5145,
+        "latency_ms": {
+          "mean": 29447.2,
+          "p50": 28413.0,
+          "p95": 45930.7,
+          "retrieval_p50": 1448.1
+        },
+        "n": 100,
+        "official": 0.52,
+        "retrieval": {
+          "doc_recall": 0.6096,
+          "hits@10": 0.8202,
+          "hits@4": 0.7978,
+          "map@10": 0.2728,
+          "mrr@10": 0.57,
+          "n": 89
+        }
+      }
+    }
+  }
+}

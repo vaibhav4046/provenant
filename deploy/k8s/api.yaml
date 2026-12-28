@@ -1,0 +1,55 @@
+# The reranker API on Kubernetes. CI applies this to a throwaway kind cluster (.github/workflows/ci.yml).
+# No Ingress on purpose: the API has no authentication. Reach it with `kubectl port-forward`.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provenant-rerank
+  labels: {app: provenant-rerank}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: provenant-rerank}
+  template:
+    metadata:
+      labels: {app: provenant-rerank}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: provenant-rerank:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {containerPort: 8340, name: http}
+          env:
+            # Optional: with a pgvector DSN the /search route works. Make the Secret by hand, never in git.
+            - name: PROVENANT_PG_DSN
+              valueFrom:
+                secretKeyRef: {name: provenant-pg, key: dsn, optional: true}
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: "1", memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: provenant-rerank
+spec:
+  selector: {app: provenant-rerank}
+  ports:
+    - {port: 80, targetPort: http}
