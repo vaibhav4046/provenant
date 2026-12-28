@@ -132,8 +132,10 @@ MIN_COSINE = 0.999  # the recordings are float16, so exact equality is not possi
 def drifted(now: np.ndarray, recorded: list[np.ndarray]) -> int:
     """How many vectors no longer match their recording."""
     old = np.stack(recorded).astype("float32")
+    if now.shape != old.shape:  # another vector size: nothing matches
+        return len(recorded)
     cosine = (now * old).sum(axis=1) / (np.linalg.norm(now, axis=1) * np.linalg.norm(old, axis=1) + 1e-12)
-    return int((cosine < MIN_COSINE).sum()) if now.shape == old.shape else len(recorded)
+    return int((cosine < MIN_COSINE).sum())
 
 
 async def check_embedder() -> int:
