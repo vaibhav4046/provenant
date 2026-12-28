@@ -102,6 +102,7 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 
 **Limits**
 
+- The HALT order raises many false alarms. In the blind runs it fired on `38` of `50` requests that did not need it (Haiku) and on `37` of `50` (Sonnet). For the `10` requests that needed it, the runs recorded it `2` and `1` times. The other `8` and `9` were recorded as `SCREENING`. Source: `results/brutal/after_haiku.json`, `after_sonnet.json` and `prompts.json`. Count them with `uv run python scripts/check_product_claims.py`.
 - The main run uses Qwen2.5 1.5B on 4 CPU cores. A 7B model ran on 40 of the same questions. Its accuracy gain can be chance. Its citations were far better, and it was several times slower.
 - Other work ran on the machine during parts of the 7B run, so its seconds are too high.
 - The comparison uses 100 questions. A difference of a few points can be chance. The scorecard gives the intervals.
