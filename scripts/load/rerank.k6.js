@@ -1,7 +1,7 @@
 // Load test of the reranker service on THIS machine. No database, no paid model.
 //   uv run --extra rerank uvicorn provenant.rerank.service:app --port 8340     # terminal 1
 //   k6 run scripts/load/rerank.k6.js                                           # terminal 2
-// Each request asks the cross-encoder to order 10 passages of 104 words for one question.
+// Each request asks the cross-encoder to order 10 passages of 100 words for one question.
 import http from "k6/http";
 import { check } from "k6";
 

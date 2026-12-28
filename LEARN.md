@@ -131,11 +131,11 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 ## 19. Compare equal handfuls
 
-**Engineer.** A saved run keeps only the passages the system used, usually 4 for Provenant and 6 for the vector systems. Its "hits@10" is therefore not a top 10. Giving BM25 ten passages against four makes BM25 look 13 points better. With the same number of passages for each question the two tie again (79.9% and 79.6%).
+**Engineer.** A saved run keeps only the passages the system used, usually 4 for Provenant and 6 for the vector systems. Its "hits@10" is therefore not a top 10. Giving BM25 ten passages against four makes BM25 look much better than it is. With the same number of passages for each question the two tie again (79.9% and 79.6%).
 
 **5-year-old.** If I may take ten sweets and you may take four, counting who got the red one is not fair.
 
-**Why BM25 and not another check?** It needs no model, no GPU and no database, it runs on the committed chunks, and it is the baseline a reviewer asks for first. A dense retriever was already measured.
+**Why BM25 and not another check?** It needs no model, no GPU and no database, it runs on the downloaded corpus, and it is the baseline a reviewer asks for first. A dense retriever was already measured.
 
 ## Ten interview questions
 
