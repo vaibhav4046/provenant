@@ -1,13 +1,18 @@
 """Report: the LangGraph agent against the current pipeline and a no-agent control, on the same questions.
 
-    python scripts/agent_compare.py     # reads results/agent/runs/*.jsonl, writes results/agent/comparison.{json,md}
+    python scripts/agent_compare.py             # reads <dir>/runs/*.jsonl, writes <dir>/comparison.{json,md}
+    python scripts/agent_compare.py --check     # recompute from the committed answers; exit 1 if a number differs
 
-The answers come from scripts/run_eval.py with a real local model. The framework-overhead block at the end
-uses STUB components (no model, no database): it measures only what LangGraph adds around the same nodes.
+<dir> is one run on one model and one machine (default: RUN_DIR). <dir>/run.json says which questions, model
+and machine. The answers come from scripts/run_eval.py (see scripts/agent_eval.sh). The script stops if a
+system did not answer every question of the run, or if one system has answers from two configurations.
+The framework-overhead block uses STUB components (no model, no database): it measures only what LangGraph
+adds around the same nodes, and its milliseconds depend on the machine, so --check does not compare it.
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import json
 import statistics
@@ -19,17 +24,21 @@ from typing import Any
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from run_eval import stratified_sample  # noqa: E402
 
 from provenant.agent import AgentSystem  # noqa: E402
 from provenant.baselines.index import Chunk  # noqa: E402
 from provenant.config import ROOT  # noqa: E402
 from provenant.cost_tracker import Price  # noqa: E402
-from provenant.dataset import load_corpus, load_gold  # noqa: E402
+from provenant.dataset import load_corpus, load_gold, load_split  # noqa: E402
 from provenant.evaluator import aggregate, paired_bootstrap, score_one  # noqa: E402
 from provenant.generator import Generator  # noqa: E402
 from provenant.llm import Completion  # noqa: E402
 from provenant.systems import SystemAnswer  # noqa: E402
 
+RUN_DIR = ROOT / "results" / "agent" / "cloud-qwen2.5-1.5b"
 AGENT = "langgraph_agent"
 SYSTEMS = {
     "provenant_hydradb": "Current pipeline (HydraDB graph)",
@@ -38,12 +47,20 @@ SYSTEMS = {
 }
 
 
-def load_runs(folder: Path) -> dict[str, dict[str, SystemAnswer]]:
+def load_runs(folder: Path, qids: list[str]) -> dict[str, dict[str, SystemAnswer]]:
+    """The answers of one run. Every system must have every question, from one configuration."""
     out: dict[str, dict[str, SystemAnswer]] = {}
     for name in SYSTEMS:
         path = folder / f"{name}.jsonl"
         rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x] if path.exists() else []
-        out[name] = {r["qid"]: SystemAnswer.model_validate(r["answer"]) for r in rows}  # the last run wins
+        rows = [r for r in rows if r["qid"] in set(qids)]
+        fingerprints = sorted({r["fingerprint"] for r in rows})
+        if len(fingerprints) > 1:
+            raise SystemExit(f"{name}: answers from {len(fingerprints)} configurations {fingerprints}. Not compared.")
+        answers = {r["qid"]: SystemAnswer.model_validate(r["answer"]) for r in rows}  # a re-run replaces a row
+        if missing := [q for q in qids if q not in answers]:
+            raise SystemExit(f"{name}: incomplete run, {len(missing)} of {len(qids)} questions have no answer.")
+        out[name] = answers
     return out
 
 
@@ -74,9 +91,8 @@ async def overhead(reps: int = 100) -> dict[str, float]:
     return {"reps": reps, **med, "added_ms": round(med["langgraph"] - med["plain"], 2)}
 
 
-def build_report(runs: dict[str, dict[str, SystemAnswer]]) -> dict[str, Any]:
-    present = [n for n in SYSTEMS if runs.get(n)]
-    qids = sorted(set.intersection(*(set(runs[n]) for n in present)))
+def build_report(runs: dict[str, dict[str, SystemAnswer]], qids: list[str]) -> dict[str, Any]:
+    present = list(SYSTEMS)
     gold = {g.qid: g for g in load_gold()}
     url_of = {a.doc_id: a.url for a in load_corpus()}
     rows = {n: [score_one(runs[n][q], gold[q], url_of) for q in qids] for n in present}
@@ -103,7 +119,7 @@ def build_report(runs: dict[str, dict[str, SystemAnswer]]) -> dict[str, Any]:
         }
     against = {}
     for n in present:
-        if n == AGENT or AGENT not in present:
+        if n == AGENT:
             continue
         lost = [q for q, a, b in zip(qids, rows[AGENT], rows[n], strict=True) if b["official"] and not a["official"]]
         won = [q for q, a, b in zip(qids, rows[AGENT], rows[n], strict=True) if a["official"] and not b["official"]]
@@ -120,7 +136,14 @@ def markdown(report: dict[str, Any]) -> str:
     names = list(report["systems"])
     keys = [k for k in report["systems"][names[0]] if k != "by_type"]
     head = "| Metric | " + " | ".join(SYSTEMS[n] for n in names) + " |"
-    lines = [f"Questions: {report['questions']} (same questions for every system).", "", head]
+    run = report["run"]
+    lines = [
+        f"Model: {run['model']}. Machine: {run['machine']}. Run date: {run['date']}.",
+        f"Questions: {report['questions']} from {run['split']} (stratified sample, seed {run['seed']}), "
+        "the same for every system.",
+        "",
+        head,
+    ]
     lines.append("|---" * (len(names) + 1) + "|")
     lines += [f"| {k} | " + " | ".join(str(report["systems"][n][k]) for n in names) + " |" for k in keys]
     types = sorted({t for n in names for t in report["systems"][n]["by_type"]})
@@ -146,8 +169,21 @@ def markdown(report: dict[str, Any]) -> str:
 
 
 async def main() -> int:
-    folder = ROOT / "results" / "agent"
-    report = build_report(load_runs(folder / "runs"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", type=Path, default=RUN_DIR, help="folder of one run: run.json and runs/")
+    ap.add_argument("--check", action="store_true", help="compare with the committed comparison.json, write nothing")
+    args = ap.parse_args()
+    folder = args.dir
+    run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+    split = load_split(run["split"], load_gold())
+    qids = [g.qid for g in stratified_sample(split, run["sample"], run["seed"])]
+    report = {"run": run, **build_report(load_runs(folder / "runs", qids), qids)}
+    if args.check:
+        saved = json.loads((folder / "comparison.json").read_text(encoding="utf-8"))
+        saved.pop("framework_overhead_stub")
+        differ = [k for k in saved.keys() | report.keys() if saved.get(k) != report.get(k)]
+        print(f"CHECK FAIL: {sorted(differ)} differ" if differ else "CHECK PASS: the committed numbers reproduce")
+        return 1 if differ else 0
     report["framework_overhead_stub"] = await overhead()
     (folder / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     text = markdown(report)

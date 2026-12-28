@@ -2,14 +2,18 @@
 
     docker run -d --name pv-postgres -e POSTGRES_USER=provenant -e POSTGRES_PASSWORD=provenant \
         -e POSTGRES_DB=provenant -p 127.0.0.1:5536:5432 pgvector/pgvector:pg16
-    EMBEDDING_MODEL=local:BAAI/bge-base-en-v1.5 python scripts/pg_load.py
+    EMBEDDING_MODEL=local:BAAI/bge-small-en-v1.5 python scripts/pg_load.py [--out results/agent/<run>/pgvector.json]
+
+The report goes to artifacts/ unless --out says where. So a new machine does not overwrite a committed result.
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import json
 import os
+import platform
 import sys
 import time
 from pathlib import Path
@@ -25,6 +29,9 @@ from provenant.pgindex import PgVectorIndex  # noqa: E402
 
 
 async def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=ROOT / "artifacts" / "pgvector_report.json")
+    args = ap.parse_args()
     seed_everything()
     s = get_settings()
     embedder = Embedder(s)
@@ -55,8 +62,9 @@ async def main() -> int:
         "exact_ms_mean": round(ms[True] / len(queries), 2),
         "hnsw_ms_mean": round(ms[False] / len(queries), 2),
         "queries": len(queries),
+        "machine": os.environ.get("RUN_MACHINE") or f"{platform.system()} {platform.machine()}",
     }
-    out = ROOT / "results" / "agent" / "pgvector.json"
+    out = args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))

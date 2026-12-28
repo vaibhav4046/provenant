@@ -33,13 +33,44 @@ jobs:
           src/provenant/tracing.py src/provenant/prompts src/provenant/rerank
       - run: uv run --no-sync python scripts/download_dataset.py
       - run: uv run --no-sync --with "$SPACY_MODEL" pytest -q
+
+  # Its own job: a failing unit test must not hide the gate, and the other way round.
+  eval-gate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: provenant, POSTGRES_PASSWORD: provenant, POSTGRES_DB: provenant}
+        ports: ["5536:5432"]
+        options: --health-cmd "pg_isready -U provenant" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --extra dev --extra agent
+      - run: uv run --no-sync python scripts/download_dataset.py
       - name: Evaluation gate (replay of recorded local-model answers)
         run: uv run --no-sync python scripts/eval_gate.py
       - name: The gate must fail on an injected retrieval bug
+        run: bash scripts/gate_negative.sh
+      - name: The committed comparison numbers reproduce from the committed answers
+        run: uv run --no-sync python scripts/agent_compare.py --check
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+      - run: npm run build
+      - name: axe on every screen (desktop and phone)
         run: |
-          if uv run --no-sync python scripts/eval_gate.py --negative-control; then
-            echo "::error::the gate passed a broken retriever"; exit 1
-          fi
+          npx vite preview --host 127.0.0.1 --port 8342 &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8342/ >/dev/null && break; sleep 1; done
+          npm run axe
 
   terraform:
     runs-on: ubuntu-latest

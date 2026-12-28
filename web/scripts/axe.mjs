@@ -1,6 +1,6 @@
 // Accessibility check of every web screen with axe-core, in the installed Google Chrome.
 //   npm run build && npx vite preview --port 8342     (another terminal)
-//   npm run axe                                        (BASE_URL, SHOTS=<folder> for screenshots)
+//   npm run axe                          (BASE_URL, CHROME_PATH, SHOTS=<folder> for screenshots)
 // Exit 1 on any WCAG 2.x A/AA violation. Without the API the dashboard shows its offline state.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -12,7 +12,9 @@ const shots = process.env.SHOTS;
 const routes = ["", "about", ...["today", "activity", "ask", "inbox", "sources", "rules"].map((s) => `dashboard/${s}`)];
 const viewports = { desktop: { width: 1280, height: 900 }, phone: { width: 375, height: 812 } };
 
-const browser = await chromium.launch({ channel: "chrome" });
+// CHROME_PATH picks another Chromium build when Google Chrome is not installed.
+const executablePath = process.env.CHROME_PATH;
+const browser = await chromium.launch(executablePath ? { executablePath } : { channel: "chrome" });
 let bad = 0;
 for (const [size, viewport] of Object.entries(viewports)) {
   // Reduced motion: text that fades in on scroll is checked in its final state.

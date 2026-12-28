@@ -21,7 +21,7 @@ uv run --no-sync pytest -q tests/test_agent.py tests/test_prompts.py tests/test_
 echo "== Evaluation gate (must pass) =="
 uv run --no-sync python scripts/eval_gate.py
 echo "== Negative control: broken retriever (must fail) =="
-if uv run --no-sync python scripts/eval_gate.py --negative-control; then
-  echo "ERROR: the gate passed a broken retriever"; exit 1
-fi
+bash scripts/gate_negative.sh
+echo "== Agent comparison: recompute the committed numbers from the committed answers =="
+uv run --no-sync python scripts/agent_compare.py --check
 echo "OK. Stop the database with: docker stop pv-postgres"

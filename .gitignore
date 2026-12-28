@@ -71,6 +71,8 @@ artifacts/*.db-shm
 video/capture/_rec*/
 video/out/
 
+artifacts/pgvector_report.json
+
 # trained reranker weights and local MLflow store
 artifacts/reranker/
 
@@ -78,3 +80,6 @@ artifacts/reranker/
 infra/**/.terraform/
 *.tfstate*
 *.tfvars
+
+# model files and MLflow store; new local evaluation runs
+results/agent/my-run/

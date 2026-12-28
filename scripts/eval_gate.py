@@ -19,6 +19,7 @@ import asyncio
 import hashlib
 import json
 import os
+import platform
 import random
 import sys
 from pathlib import Path
@@ -149,7 +150,11 @@ async def run_gate(record: bool, broken: bool, dsn: str) -> tuple[dict[str, Any]
     if record:
         live = LLMClient()
         embedder = Embedder()
-        meta = {"contract": live.generation_contract(), "embedding_model": embedder.model}
+        meta = {
+            "contract": live.generation_contract(),
+            "embedding_model": embedder.model,
+            "recorded_on": os.environ.get("RUN_MACHINE") or f"{platform.system()} {platform.machine()}",
+        }
         tape = Cassette({}, meta["contract"], live)
         vectors = Vectors({}, embedder)
     else:
