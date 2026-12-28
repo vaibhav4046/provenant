@@ -5,7 +5,8 @@
     python scripts/langfuse_export.py --dry-run      # builds everything, sends nothing
 
 Traces go by OpenTelemetry (OTLP/HTTP, JSON) and scores by the public API, so no Langfuse SDK is needed.
-The ids come from the run, system and question, so a second export writes the same traces again, not new ones.
+The ids come from the run, system and question. Langfuse 4 only appends, so the script first asks which ids it
+already holds and sends only the others. The start time in Langfuse is the run date, not the time of the answer.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import json
 import os
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -47,9 +49,19 @@ def attribute(key: str, value: Any) -> dict[str, Any]:
     return {"key": key, "value": {kind: value}}
 
 
-def build(folder: Path, start_ns: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def missing(records: list[dict[str, Any]], key: str, stored: set[str]) -> list[dict[str, Any]]:
+    return [r for r in records if r[key] not in stored]
+
+
+def run_start_ns(date: str) -> int:
+    """Midnight UTC of the run date. Langfuse keeps two records with one id if their start times differ."""
+    return int(datetime.fromisoformat(date).replace(tzinfo=UTC).timestamp()) * 1_000_000_000
+
+
+def build(folder: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """(OpenTelemetry spans, scores) for every answer of the run."""
     run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+    start_ns = run_start_ns(run["date"])
     gold = {g.qid: g for g in load_gold()}
     split = load_split(run["split"], load_gold())
     qids = [g.qid for g in stratified_sample(split, run["sample"], run["seed"])]
@@ -108,6 +120,21 @@ def keys() -> tuple[str, str]:
     return public, secret
 
 
+def stored_ids(client: httpx.Client, path: str) -> set[str]:
+    """Every id behind a read endpoint of Langfuse 4, page by page (it uses a cursor)."""
+    ids: set[str] = set()
+    cursor = None
+    while True:
+        params: dict[str, Any] = {"limit": 100} | ({"cursor": cursor} if cursor else {})
+        reply = client.get(path, params=params)
+        reply.raise_for_status()
+        body = reply.json()
+        ids |= {row["id"] for row in body["data"]}
+        cursor = body["meta"].get("cursor")
+        if not cursor or not body["data"]:
+            return ids
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", type=Path, default=RUN_DIR)
@@ -118,28 +145,34 @@ def main() -> int:
     if urlsplit(args.host).hostname not in {"127.0.0.1", "localhost", "::1"} and not args.allow_remote:
         print("Stopped: the host is not on this machine. Use --allow-remote if that is what you want.", file=sys.stderr)
         return 2
-    spans, scores = build(args.dir, time.time_ns())
+    spans, scores = build(args.dir)
     print(f"{len(spans)} traces and {len(scores)} scores from {args.dir.name}")
     if args.dry_run:
         return 0
     public, secret = keys()
     auth = "Basic " + base64.b64encode(f"{public}:{secret}".encode()).decode()
-    with httpx.Client(base_url=args.host, headers={"Authorization": auth}, timeout=120) as client:
-        for i in range(0, len(spans), 50):
-            body = {"resourceSpans": [{"scopeSpans": [{"scope": {"name": "provenant"}, "spans": spans[i : i + 50]}]}]}
+    # trust_env=False: a proxy setting must not carry this traffic or its key anywhere else.
+    with httpx.Client(base_url=args.host, headers={"Authorization": auth}, timeout=120, trust_env=False) as client:
+        have_spans = stored_ids(client, "/api/public/v2/observations")
+        have_scores = stored_ids(client, "/api/public/v3/scores")
+        new_spans, new_scores = missing(spans, "spanId", have_spans), missing(scores, "id", have_scores)
+        print(f"sending {len(new_spans)} traces and {len(new_scores)} scores that are not there yet")
+        for i in range(0, len(new_spans), 50):
+            part = new_spans[i : i + 50]
+            body = {"resourceSpans": [{"scopeSpans": [{"scope": {"name": "provenant"}, "spans": part}]}]}
             client.post("/api/public/otel/v1/traces", json=body).raise_for_status()
-        for score in scores:
+        for score in new_scores:
             client.post("/api/public/scores", json=score).raise_for_status()
-        # Langfuse writes in the background: wait until it can give the scores back.
+        # Langfuse writes in the background: wait until it can give every score back.
+        wanted = {score["id"] for score in scores}
         for _ in range(60):
-            reply = client.get("/api/public/v2/scores", params={"limit": 1})
-            reply.raise_for_status()
-            stored = reply.json()["meta"]["totalItems"]
-            if stored >= len(scores):
+            found = wanted & stored_ids(client, "/api/public/v3/scores")
+            if found == wanted:
                 break
             time.sleep(3)
-    print(f"Langfuse holds {stored} scores")
-    return 0 if stored >= len(scores) else 1
+    stored = len(found)
+    print(f"Langfuse gives back {stored} of {len(scores)} scores")
+    return 0 if stored == len(scores) else 1
 
 
 if __name__ == "__main__":
