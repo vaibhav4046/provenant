@@ -67,8 +67,9 @@ def test_a_renamed_ship_is_found_by_number_and_not_by_name(screener: Screener) -
     assert normalise(us_ship.primary) != normalise(uk_ship.primary)
     by_name = {m.ref for m in screener.screen(uk_ship.primary).matches}
     assert "51771" not in by_name
-    by_number = screener.screen(uk_ship.primary, number=number)
-    assert by_number.verdict == "STRONG MATCH" and {"51771", "RUS2176"} <= {m.ref for m in by_number.matches}
+    for typed in (number, f"IMO {number}", "IMO9826902", "9826902"):  # as a user would type it
+        by_number = screener.screen(uk_ship.primary, number=typed)
+        assert by_number.verdict == "STRONG MATCH" and {"51771", "RUS2176"} <= {m.ref for m in by_number.matches}
 
 
 def test_a_different_birth_year_keeps_the_match_but_not_as_strong(screener: Screener) -> None:

@@ -1,65 +1,37 @@
-# DEMO: Phase 5 in 3 minutes
+# DEMO: the sanctions check in 2 minutes
 
-If you cannot run it live, play [`docs/media/phase5_demo.mp4`](docs/media/phase5_demo.mp4) (39 s).
+If you cannot run it live, play [the recording](docs/media/screening_demo.mp4) (19 s).
 
-You need `uv`, Docker and a Bash shell (Git Bash on Windows). No LLM, no GPU and no API key. Do steps 0 and 1 once before the demo, because the first run downloads packages and the dataset.
-
-## 0. Before the demo (once)
+Before the demo, start the tool once so that the lists download:
 
 ```bash
-bash scripts/phase5_demo.sh
+docker compose -f deploy/screening/compose.yml up --build -d
 ```
 
-This starts PostgreSQL with pgvector and installs the locked packages. It gets the public dataset. It runs the new tests, the evaluation gate, the negative control and the score checks.
+## 1. A spelling that a spreadsheet misses (0:00 to 0:40)
 
-## 1. The gate passes (0:00 to 0:30)
+Open <http://127.0.0.1:8350>. Type `Muhamad Zaidan`, year of birth `1948`, and press **Check name**.
+
+Say: "The US list writes this person as Muhammad Zaydan. An exact search finds nothing." Point at the score,
+the reasons and the list entry.
+
+## 2. A person decides (0:40 to 1:00)
+
+Choose a decision, give your name and a reason, and save. Say: "The record is added. It is never edited."
+
+## 3. A renamed ship (1:00 to 1:30)
+
+Run this. The UK list calls this ship `KOROLEV PROSPECT`. The US list calls it `GALAXY`.
 
 ```bash
-export PROVENANT_PG_DSN=postgresql://provenant:provenant@127.0.0.1:5536/provenant
-uv run --no-sync python scripts/eval_gate.py
+docker compose -f deploy/screening/compose.yml exec screen python -m provenant.sanctions screen "KOROLEV PROSPECT" --number 9826902
 ```
 
-Say: "CI replays answers that a local model wrote. Retrieval, the agent graph and scoring run for real." Point at `GATE PASS`.
+Say: "Names change. The ship number does not."
 
-## 2. The gate fails on purpose (0:30 to 1:00)
+## 4. Honest numbers (1:30 to 2:00)
 
-```bash
-uv run --no-sync python scripts/eval_gate.py --negative-control
-```
+Show the table in `README.md`. Say: "It finds more than plain fuzzy matching with fewer false alarms. Most of
+what it still misses is renamed ships. Vector search did not help, so I did not use it."
 
-Say: "This drops the three best search hits." Point at the `REGRESSION` lines, `GATE FAIL` and exit code 1.
-
-## 3. The agent numbers (1:00 to 1:30)
-
-```bash
-cat results/agent/cloud-qwen2.5-1.5b/comparison.md
-```
-
-Say that the ranking is not settled, and say where the agent is worse. Say the number of questions and the model. A 1.5B model on a CPU is small.
-
-## 4. The reranker (1:30 to 2:00)
-
-```bash
-cat results/rerank/report.json
-uv run --no-sync python -m pytest -q tests/test_reranker.py
-```
-
-Say: "This compares the fine-tuned model with BM25 and the public model. Training did not see these questions." Then say the honest limit: the articles are shared, so read the unseen-evidence row.
-
-## 5. Your own notes (2:00 to 3:00)
-
-This step needs the local model server (the command is in `scripts/agent_eval.sh`) and `bash scripts/setup_ml.sh`. Start both before the demo.
-
-```bash
-printf 'How much is the monthly rent?\nWhat is the WiFi password?\n' > .local/q.txt
-uv run --no-sync python scripts/brief.py --notes examples/notes_sim/notes --questions .local/q.txt --out .local/brief.md
-cat .local/brief.md
-```
-
-Say: "The notes are simulated. An answer with a citation names its file. An answer without one says so. The second question has no answer in the notes." Then show the scorecard:
-
-```bash
-cat results/SCORECARD.md
-```
-
-Stop the database: `docker stop pv-postgres`.
+Stop: `docker compose -f deploy/screening/compose.yml down`.

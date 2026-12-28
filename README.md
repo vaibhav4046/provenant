@@ -7,7 +7,9 @@ match, records your decision, and never sends your customer names anywhere.
 It is for small firms, charities and analysts who check customers and suppliers. It helps a person decide. It
 does not decide, and it is not legal advice.
 
-<img src="docs/media/screening.png" alt="The web page shows a strong match for a name, with the list entry, the reasons and a form to record a decision." width="640">
+<img src="docs/media/screening.png" alt="The web page shows a strong match with its reasons and a decision form." width="640">
+
+A [19 second recording](docs/media/screening_demo.mp4) shows the real page against the lists of 28 December 2026.
 
 ## Start
 
@@ -50,11 +52,11 @@ records existed at that time, so nobody can quietly delete the newest ones.
 <!-- SCREEN:START -->
 | Method | Listed names found | Found when spelled differently | False alarms |
 |---|---|---|---|
-| Exact lookup, as in a spreadsheet | 58.3% | 0.0% | 0.00% |
-| Plain fuzzy matching | 73.4% | 36.1% | 0.99% |
-| **This tool** | 76.9% | 44.6% | 0.59% |
+| Exact lookup, as in a spreadsheet | 59.8% | 0.0% | 0.00% |
+| Plain fuzzy matching | 74.3% | 36.1% | 0.99% |
+| **This tool** | 77.7% | 44.6% | 0.59% |
 
-Measured on 672 test cases where one government's spelling is searched in the other's list, and on 2530 real UK companies for false alarms. One check takes 3.27 ms at the median. Full report: `results/screening/report.md`.
+Measured on 696 test cases where one government's spelling is searched in the other's list, and on 2530 real UK companies for false alarms. One check takes 3.57 ms at the median. Full report: `results/screening/report.md`.
 <!-- SCREEN:END -->
 
 The test uses no invented names. About 700 people, companies and ships are on both lists, linked by a passport,

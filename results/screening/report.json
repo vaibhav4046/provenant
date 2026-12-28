@@ -29,56 +29,56 @@
     "seed": 42
   },
   "result": {
-    "linked_cases": 1400,
-    "linked_cases_spelled_differently": 577,
+    "linked_cases": 1460,
+    "linked_cases_spelled_differently": 579,
     "companies": 5000,
     "companies_with_exactly_a_listed_name": 0,
     "false_alarm_budget": 0.01,
     "methods": {
       "exact": {
         "threshold": 50.0,
-        "test_found": 0.5833,
+        "test_found": 0.5977,
         "test_found_when_spelled_differently": 0.0,
         "test_false_alarms": 0.0,
-        "test_search_reached_the_entry": 0.5833
+        "test_search_reached_the_entry": 0.5977
       },
       "plain_fuzzy": {
         "threshold": 87.0,
-        "test_found": 0.7336,
+        "test_found": 0.7428,
         "test_found_when_spelled_differently": 0.3607,
         "test_false_alarms": 0.0099,
         "test_search_reached_the_entry": 1.0
       },
       "words": {
         "threshold": 95.5,
-        "test_found": 0.7693,
+        "test_found": 0.7773,
         "test_found_when_spelled_differently": 0.4464,
         "test_false_alarms": 0.0047,
-        "test_search_reached_the_entry": 0.8259
+        "test_search_reached_the_entry": 0.8319
       },
       "letters": {
         "threshold": 95.5,
-        "test_found": 0.7693,
+        "test_found": 0.7773,
         "test_found_when_spelled_differently": 0.4464,
         "test_false_alarms": 0.0055,
-        "test_search_reached_the_entry": 0.8482
+        "test_search_reached_the_entry": 0.8534
       },
       "hybrid": {
         "threshold": 95.5,
-        "test_found": 0.7693,
+        "test_found": 0.7773,
         "test_found_when_spelled_differently": 0.4464,
         "test_false_alarms": 0.0059,
-        "test_search_reached_the_entry": 0.8512,
+        "test_search_reached_the_entry": 0.8563,
         "at_product_thresholds": {
           "possible": {
             "threshold": 94.0,
-            "test_found": 0.7768,
+            "test_found": 0.7845,
             "test_found_when_spelled_differently": 0.4643,
             "test_false_alarms": 0.0225
           },
           "strong": {
             "threshold": 97.0,
-            "test_found": 0.7455,
+            "test_found": 0.7543,
             "test_found_when_spelled_differently": 0.3893,
             "test_false_alarms": 0.002
           }
@@ -86,20 +86,20 @@
       },
       "hybrid_vectors": {
         "threshold": 95.5,
-        "test_found": 0.7693,
+        "test_found": 0.7773,
         "test_found_when_spelled_differently": 0.4464,
         "test_false_alarms": 0.0051,
-        "test_search_reached_the_entry": 0.8467
+        "test_search_reached_the_entry": 0.852
       }
     },
-    "test_cases": 672,
+    "test_cases": 696,
     "test_cases_spelled_differently": 280,
     "test_companies": 2530
   },
   "latency": {
     "queries": 1000,
-    "p50_ms": 3.34,
-    "p95_ms": 6.17
+    "p50_ms": 3.57,
+    "p95_ms": 6.26
   },
   "machine": "Linux x86_64"
 }

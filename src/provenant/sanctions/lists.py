@@ -54,6 +54,8 @@ class Entry:
 def identifier(value: str) -> str:
     """A passport, registration or IMO number in one spelling. Short or mostly-letter values are not ids."""
     key = re.sub(r"[^A-Z0-9]", "", value.upper())
+    if re.fullmatch(r"IMO\d{7}", key):  # one list writes "IMO 9826902", another and most people "9826902"
+        key = key[3:]
     return key if len(key) >= 6 and sum(c.isdigit() for c in key) >= 5 else ""
 
 

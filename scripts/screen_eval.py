@@ -301,7 +301,8 @@ def page(report: dict[str, Any]) -> str:
 def with_block(text: str, report: dict[str, Any]) -> str:
     """The results table in README.md. This script writes it, so that no number is typed by hand."""
     r = report["result"]
-    rows = [START, "| Method | Listed names found | Found when spelled differently | False alarms |", "|---|---|---|---|"]
+    head_row = "| Method | Listed names found | Found when spelled differently | False alarms |"
+    rows = [START, head_row, "|---|---|---|---|"]
     for name, label in (("exact", "Exact lookup, as in a spreadsheet"), ("plain_fuzzy", "Plain fuzzy matching"),
                         ("hybrid", "**This tool**")):
         m = r["methods"][name]
