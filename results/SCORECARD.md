@@ -38,19 +38,7 @@ Command: `python scripts/consistency.py`. Same records each time.
 | Asked again, same order | 40/40 | 20/40 |
 | Records in reverse order | 34/40 | 21/40 |
 
-## 3. Your own notes (SIMULATED notes, author-written questions)
-
-Command: `python scripts/notes_eval.py`. The notes are small: one search reads 6 of 10 pieces, so this
-tests reading and saying 'not found'. It does not test retrieval.
-
-| Score | One search | Agent |
-|---|---|---|
-| Correct | 20/24 | 20/24 |
-| Answer in the notes: correct | 16/20 | 16/20 |
-| ... and every needed file cited | 4/20 | 8/20 |
-| Answer not in the notes: said so | 4/4 | 4/4 |
-
-## 4. Reranker on held-out questions (N = 150)
+## 3. Reranker on held-out questions (N = 150)
 
 Command: `python scripts/train_reranker.py`. Machine: cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU.
 
@@ -77,7 +65,7 @@ All questions:
 - Fine-tuned minus BM25, mrr@10: +0.086 (a real difference).
 - Fine-tuned minus BM25, map@10: +0.032 (a real difference).
 
-## 5. Retrieval without a model (N = 150, held out)
+## 4. Retrieval without a model (N = 150, held out)
 
 Command: `python scripts/retrieval_eval.py`. It needs the trained weights, which are not in git:
 run `python scripts/train_reranker.py` first (about 25 minutes on 4 CPU cores).
@@ -93,7 +81,7 @@ run `python scripts/train_reranker.py` first (about 25 minutes on 4 CPU cores).
 - Hybrid minus keywords, top 4: -4.0 points (95% CI -10.0 to +2.7, could be chance).
 - Hybrid plus reranker minus keywords, top 4: +5.3 points (95% CI -1.3 to +12.0, could be chance).
 
-## 6. Why answers were wrong
+## 5. Why answers were wrong
 
 Command: `python scripts/failure_analysis.py`.
 
@@ -106,7 +94,7 @@ Command: `python scripts/failure_analysis.py`.
 | Gave up with every needed sentence in the context | 1 | 2 | 0 |
 | Answered a question that has no answer | 8 | 9 | 8 |
 
-## 7. JSON output a program can use (N = 30)
+## 6. JSON output a program can use (N = 30)
 
 Command: `python scripts/schema_eval.py`.
 
@@ -115,16 +103,16 @@ Command: `python scripts/schema_eval.py`.
 | Valid JSON with the right fields | 0/30 | 30/30 |
 | Correct (lenient), and readable by a program | 0/30 | 14/30 |
 
-## 8. Data pipeline
+## 7. Data pipeline
 
 Command: `bash data_pipeline/run.sh`. 22 of 23 data tests pass, 1 warns. 1657 of 2255 answerable questions need two or more publishers.
 
-## 9. Database and cost
+## 8. Database and cost
 
 - HNSW index recall at 20 against exact search: 99.0% (200 queries, 3365 chunks).
 - Azure estimate: 44.18 USD a month (read 2026-12-28). Not deployed.
 
-## 10. A larger model on 40 of the same questions
+## 9. A larger model on 40 of the same questions
 
 Commands: `MODEL_SIZE=7b SAMPLE=40 bash scripts/agent_eval.sh`, then `python scripts/model_compare.py`.
 Small: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Large: Qwen2.5-7B-Instruct, Q4_K_M GGUF, llama.cpp server.

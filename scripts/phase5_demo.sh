@@ -23,7 +23,7 @@ uv run --no-sync python scripts/eval_gate.py
 echo "== Negative control: broken retriever (must fail) =="
 bash scripts/gate_negative.sh
 echo "== Scores: recompute the committed numbers from the committed answers =="
-for check in agent_compare failure_analysis consistency notes_eval scorecard; do
+for check in agent_compare failure_analysis consistency scorecard; do
   uv run --no-sync python "scripts/$check.py" --check
 done
 uv run --no-sync python scripts/model_compare.py --check

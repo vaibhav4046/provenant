@@ -35,7 +35,6 @@ def build() -> str:
     cmp = read(f"results/agent/{RUN}/comparison.json")
     con = read(f"results/agent/{RUN}/consistency.json")["summary"]
     pg = read(f"results/agent/{RUN}/pgvector.json")
-    notes = read(f"results/notes/{RUN}/scores.json")
     rr = read("results/rerank/report.json")
     cost = (ROOT / "infra" / "azure" / "cost.md").read_text(encoding="utf-8")
     total = re.search(r"\*\*Total\*\*.*\*\*([\d.]+)\*\*", cost)
@@ -94,25 +93,7 @@ def build() -> str:
         f"| Asked again, same order | {con['same_answer_same_order']}/{n} | {con['correct_again']}/{n} |",
         f"| Records in reverse order | {con['same_answer_reversed_order']}/{n} | {con['correct_reversed']}/{n} |",
         "",
-        "## 3. Your own notes (SIMULATED notes, author-written questions)",
-        "",
-        "Command: `python scripts/notes_eval.py`. The notes are small: one search reads 6 of 10 pieces, so this",
-        "tests reading and saying 'not found'. It does not test retrieval.",
-        "",
-        "| Score | One search | Agent |",
-        "|---|---|---|",
-    ]
-    plain, agent = notes["systems"]["plain"], notes["systems"]["agent"]
-    for label, top, bottom in (
-        ("Correct", "correct", "questions"),
-        ("Answer in the notes: correct", "answerable_correct", "answerable"),
-        ("... and every needed file cited", "right_answer_and_every_right_file_cited", "answerable"),
-        ("Answer not in the notes: said so", "no_answer_said_not_found", "no_answer_questions"),
-    ):
-        lines.append(f"| {label} | {plain[top]}/{plain[bottom]} | {agent[top]}/{agent[bottom]} |")
-    lines += [
-        "",
-        f"## 4. Reranker on held-out questions (N = {rr['test_questions']})",
+        f"## 3. Reranker on held-out questions (N = {rr['test_questions']})",
         "",
         f"Command: `python scripts/train_reranker.py`. Machine: {rr['machine']}.",
         "",
@@ -147,7 +128,7 @@ def build() -> str:
     pipe = read("results/pipeline/report.json")["numbers"]
     lines += [
         "",
-        f"## 5. Retrieval without a model (N = {ret['questions']}, held out)",
+        f"## 4. Retrieval without a model (N = {ret['questions']}, held out)",
         "",
         "Command: `python scripts/retrieval_eval.py`. It needs the trained weights, which are not in git:",
         "run `python scripts/train_reranker.py` first (about 25 minutes on 4 CPU cores).",
@@ -173,7 +154,7 @@ def build() -> str:
             f"- {label} minus keywords, top 4: {d['delta'] * 100:+.1f} points "
             f"(95% CI {d['ci_low'] * 100:+.1f} to {d['ci_high'] * 100:+.1f}, {sure})."
         )
-    lines += ["", "## 6. Why answers were wrong", "", "Command: `python scripts/failure_analysis.py`.", ""]
+    lines += ["", "## 5. Why answers were wrong", "", "Command: `python scripts/failure_analysis.py`.", ""]
     lines += ["| Class | Current pipeline | pgvector, no agent | Agent |", "|---|---|---|---|"]
     for key, label in (
         ("correct", "Correct"),
@@ -187,7 +168,7 @@ def build() -> str:
     n_sch = sch["questions"]
     lines += [
         "",
-        f"## 7. JSON output a program can use (N = {n_sch})",
+        f"## 6. JSON output a program can use (N = {n_sch})",
         "",
         "Command: `python scripts/schema_eval.py`.",
         "",
@@ -198,7 +179,7 @@ def build() -> str:
         "| Correct (lenient), and readable by a program | "
         f"{sch['asked']['correct']}/{n_sch} | {sch['forced']['correct']}/{n_sch} |",
         "",
-        "## 8. Data pipeline",
+        "## 7. Data pipeline",
         "",
         f"Command: `bash data_pipeline/run.sh`. {pipe['data_tests_passed']} of {pipe['data_tests']} data tests pass, "
         f"{pipe['data_tests_warned']} warns. {pipe['questions_needing_two_or_more_publishers']} of "
@@ -206,7 +187,7 @@ def build() -> str:
     ]
     lines += [
         "",
-        "## 9. Database and cost",
+        "## 8. Database and cost",
         "",
         f"- HNSW index recall at 20 against exact search: {pct(pg['hnsw_recall_at_20'])} "
         f"({pg['queries']} queries, {pg['chunks']} chunks).",
@@ -237,7 +218,7 @@ def larger_model() -> list[str]:
     n = m["questions"]
     lines = [
         "",
-        f"## 10. A larger model on {n} of the same questions",
+        f"## 9. A larger model on {n} of the same questions",
         "",
         f"Commands: `MODEL_SIZE=7b SAMPLE={n} bash scripts/agent_eval.sh`, then `python scripts/model_compare.py`.",
         f"Small: {m['small_model']}. Large: {m['large_model']}.",
@@ -271,7 +252,6 @@ def readme_block() -> str:
     """The headline numbers that RESEARCH.md shows. Written by this script, so that none is typed by hand."""
     cmp = read(f"results/agent/{RUN}/comparison.json")
     con = read(f"results/agent/{RUN}/consistency.json")["summary"]
-    notes = read(f"results/notes/{RUN}/scores.json")["systems"]
     ret = read("results/retrieval/report.json")["systems"]
     s = cmp["systems"]
     best_fixed = max(cmp["fixed_answer_baselines"].items(), key=lambda kv: kv[1])
@@ -291,8 +271,6 @@ def readme_block() -> str:
         "| `python scripts/retrieval_eval.py` |",
         f"| Same answer after the records change order | {con['same_answer_reversed_order']}/{con['questions']} "
         "| `python scripts/consistency.py` |",
-        f"| Simulated notes, correct: one search / agent | {notes['plain']['correct']}/{notes['plain']['questions']} / "
-        f"{notes['agent']['correct']}/{notes['agent']['questions']} | `python scripts/notes_eval.py` |",
         *larger_model_row(),
         "",
         f"Model: {cmp['run']['model']}. Machine: {cmp['run']['machine']}. All scores: `results/SCORECARD.md`.",

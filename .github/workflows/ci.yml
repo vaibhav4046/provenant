@@ -64,7 +64,6 @@ jobs:
           uv run --no-sync python scripts/agent_compare.py --check
           uv run --no-sync python scripts/consistency.py --check
           uv run --no-sync python scripts/failure_analysis.py --check
-          uv run --no-sync python scripts/notes_eval.py --check
           uv run --no-sync python scripts/scorecard.py --check
           uv run --no-sync python scripts/schema_eval.py --check
           uv run --no-sync python scripts/agent_compare.py --check --dir results/agent/cloud-qwen2.5-7b

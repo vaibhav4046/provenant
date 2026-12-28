@@ -24,7 +24,7 @@ bash scripts/phase5_demo.sh
 - [ ] `scripts/eval_gate.py`: find a change that makes retrieval worse and still passes. The gate does not cover
       the graph pipeline, keyword search or the reranker.
 - [ ] `scripts/brief.py`: find a setting that sends note text off the machine without `--allow-remote`.
-- [ ] `examples/notes_sim/questions.json`: the code author wrote these. Are any too easy or unfair?
+- [ ] `python -m provenant.sanctions screen "..."`: find a listed name that a small change in spelling hides.
 - [ ] `infra/azure/main.tf` and `cost.md`: is a billed resource missing?
 
 ## Report

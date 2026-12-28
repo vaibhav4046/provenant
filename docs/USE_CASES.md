@@ -200,7 +200,7 @@ Source: `results/brutal/scorecard.md`. "Haiku + tools" and "Sonnet + tools" mean
 - FINRA's 2026 report lists "inaccurate client or market data" as a type of hallucination, and expects procedures to catch it ([FINRA](https://finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai)).
 - Periodic KYC refresh must keep customer information current on a risk basis ([81 FR 29398](https://www.federalregister.gov/documents/2016/05/11/2016-10567/customer-due-diligence-requirements-for-financial-institutions)).
 - The research doc rates the stale-fact evidence as weak. It says: "I found no public incident that specifically blames a training cut-off for a risk decision."
-- A fast example: OpenAI changed its CEO several times in a few days in November 2023 (`video/HOOK_SOURCES.md`).
+- A fast example: OpenAI changed its CEO several times in a few days in November 2023.
 
 **What Provenant is built to do.**
 1. Run `provenant prepare "<question>"`. The result has `temporal_alerts`. They name facts that a later record replaced.

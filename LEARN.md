@@ -1,3 +1,44 @@
+# LEARN: the sanctions check
+
+Read this first. It is the product that a person can use.
+
+## A. The problem (`src/provenant/sanctions/`)
+
+**Engineer.** This is entity resolution under risk. Official lists give names, aliases, birth years and document numbers. The query is what a customer wrote. A miss can break the law. A false alarm costs a person's time. So the two errors are measured together.
+
+**5-year-old.** A guard has a list of people who must not come in. People spell their names in different ways. The guard must still spot them, and must not stop everyone called Sam.
+
+## B. Matching
+
+**Engineer.** Retrieval finds candidates with BM25 over words and over letter triples. Scoring compares words one to one with Jaro-Winkler and weights rare words more. A core form drops filler words such as "Ltd" or "Haji" and joins particles such as "al".
+
+**5-year-old.** First grab the cards that look close. Then compare them letter by letter. "The" and "Ltd" do not help you find anyone.
+
+## C. A fair test
+
+**Engineer.** Ground truth comes from the data: entries on both lists that share a document number. Each method gets the same false-alarm budget on a development half. Results come from the other half. Without the equal budget, a method that shouts "match" more often looks better.
+
+**5-year-old.** Everyone gets the same number of wrong guesses. Then count who finds more.
+
+## D. The audit record and the timestamp
+
+**Engineer.** Each check and decision is a line with the hash of the line before. A change in the middle breaks the chain. A deletion at the end does not. So the newest hash goes to a public timestamp service that uses Bitcoin. Only the hash leaves the machine.
+
+**5-year-old.** Each page of the diary has a secret number made from the page before. You also post a photo of the last page where everyone can see the date.
+
+## Ten interview questions on this product
+
+1. **Who uses it?** A small firm or charity that checks customers and suppliers against sanctions lists.
+2. **Why not a language model?** The job is matching names. A model would be slower, could invent, and would send customer names out.
+3. **Why not vector search?** I measured it. It found nothing more, so it does not ship.
+4. **What does it miss?** Mostly ships with a new name. They need the ship number.
+5. **How did you avoid tuning on the test set?** Rules and thresholds were chosen on the development half.
+6. **What is a false alarm here, and how do you measure it?** A flag on a company that is not listed. I sample 5,000 from 5.2 million real ones.
+7. **Why is 77% not 100%?** Some pairs have no name in common. Also, a link by number can be wrong.
+8. **What would you do next?** Test on people's names, add transliteration, and add a second reviewer for strong matches.
+9. **Why Bitcoin timestamps, not a private blockchain?** The only need is a public date for one hash. A private chain would prove nothing to an outsider.
+10. **What is the security of the web page?** It listens on this machine only. It checks the Host header and takes only JSON. It never treats list text as HTML.
+
 # LEARN: Phase 5
 
 Each part has two explanations: one for an AI engineer and one for a 5-year-old. Five interview questions follow.

@@ -3,6 +3,20 @@
 Written in ASD-STE100 Simplified Technical English. A number counts only if a committed command prints it.
 The scores are in [`results/SCORECARD.md`](results/SCORECARD.md), which `python scripts/scorecard.py` writes.
 
+## The product: sanctions check
+
+| Claim | Evidence | Check it |
+|---|---|---|
+| It screens the official UK and US lists | `src/provenant/sanctions/lists.py` | `python -m provenant.sanctions fetch` |
+| Accuracy and false alarms on real data, against two baselines | `results/screening/report.md` | `python scripts/screen_eval.py --check` |
+| One command starts it | `deploy/screening/compose.yml`, CI job `screening` | `docker compose -f deploy/screening/compose.yml up --build` |
+| Web page passes WCAG checks on each state | `web/scripts/axe-screening.mjs`, CI job `screening` | CI log |
+| A renamed ship is found by its number | `tests/test_sanctions.py` | `pytest tests/test_sanctions.py` |
+| The record shows changes | `provenant.audit`, `tests/test_sanctions.py` | `python -m provenant.sanctions verify` |
+| Timestamp of the newest record | `service.anchor` (OpenTimestamps) | `python -m provenant.sanctions anchor` |
+
+Not shown: no real business has used it yet. No false-alarm measure on people's names. No legal review.
+
 ## Scope
 
 | Requirement | Evidence | Check it |
@@ -25,9 +39,8 @@ The scores are in [`results/SCORECARD.md`](results/SCORECARD.md), which `python 
 | Structured output with a schema check | `scripts/schema_eval.py`, `schema.json` in the run folder | `python scripts/schema_eval.py --check` |
 | A second, larger model on 40 of the same questions | `results/agent/cloud-qwen2.5-7b/`, `model_compare.json` | `python scripts/model_compare.py --check` |
 | Traces and scores in a self-hosted Langfuse (879 scores sent and read back) | `scripts/langfuse_up.sh`, `scripts/langfuse_export.py`, `docs/media/langfuse_traces.png` | `python scripts/langfuse_export.py` |
-| A demo video of the new parts | `docs/media/phase5_demo.mp4`, commands and output in `phase5_demo.json` | `node scripts/record_demo.mjs` |
 | Consistency of answers | `scripts/consistency.py`, `consistency.json` | `python scripts/consistency.py --check` |
-| Report over your own notes, resumable | `scripts/brief.py`, `tests/test_notes.py`, `results/notes/` | `python scripts/notes_eval.py --check` |
+| Report over your own notes, resumable | `scripts/brief.py`, `tests/test_notes.py` | `pytest tests/test_notes.py` |
 
 ## Reproduction of the earlier laptop run
 
@@ -69,15 +82,14 @@ It worked through `docs/REVIEW_CHECKLIST.md` from a fresh clone. It is not a hum
 | With a proxy set, note text could go to the proxy | Local addresses bypass the proxy. A test with a fake proxy covers it. |
 | A broken embedding model passed the gate, because the gate replays stored vectors | CI now runs the real embedding model on a sample |
 | Failure classes counted a retrieved article as enough, also when the needed sentence was missing | The class now tests the sentence |
-| The notes test is too small to test retrieval | Stated in the scorecard and README |
+| The notes test was simulated and too small to test retrieval | Removed, with its numbers |
 
-Still open: the older videos in `docs/media/` show the judge's halt grade as halts, and the README says so. The card clips on the website were not made again. One shows another record count and one shows another model's answer. Watch them before you publish.
+The older videos that showed the judge's grade as halts were removed. The website card clips were not made again.
 
 ## Not done
 
 - No cloud deployment and no live link. The rules of this work do not allow it.
 - No cloud trace or evaluation service (it needs a login). Langfuse runs on your own machine only. No model as judge.
 - No GPU. The 7B run has 40 questions and unclean timings. No claim about models that were not run.
-- The demo video is a replay of real command output with the waiting time cut. It has no voice.
 - The work has no human reviewer. Two AI agents reviewed it. Neither ran the language models.
 - The evaluation gate does not cover the current graph pipeline, the keyword search or the reranker.

@@ -32,12 +32,7 @@ policies/custom/
 results_gptoss/
 .claude/
 headroom*.log
-video/out/
-video/audio/
 results_prev_other/
-video/node_modules/
-video/film/node_modules/
-video/capture/out/
 data/opensanctions/
 data/synthetic/
 
@@ -47,29 +42,15 @@ scratch_runs/
 skills-lock.json
 *.log
 web/tsconfig.tsbuildinfo
-video/.rtmp/
-video/film*/frames/
-video/film*/renders/
-video/**/.cache/
 results/host/pending.jsonl
 results/host/waves/
-video/capture/_rec/
-video/film/assets/capture/*_raw.mp4
-video/film-v/
-video/film3-v/
 artifacts/*.err
 artifacts/*.out
 artifacts/*.corrupt
-video/**/.hyperframes/
 **/CLAUDE.md
 **/AGENTS.md
-video/capture/live_cli/task_*.jsonl
-!video/capture/live_cli/task_*.public.jsonl
-video/capture/live_cli/*.log
 artifacts/*.db-wal
 artifacts/*.db-shm
-video/capture/_rec*/
-video/out/
 
 artifacts/pgvector_report.json
 

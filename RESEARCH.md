@@ -26,16 +26,12 @@ Connect Provenant to Claude Code with one line.
 
 <img src="docs/media/demo_async.svg" alt="Three terminal panes replay one real run of three Claude Code sessions. The payee check ends first with: Yes, a person must decide. Halt the wire. The OpenAI CEO question and the Okta breach question each end with a ticket." width="1200">
 
-Three real sessions run at the same time (real run, 166 s, shown faster; `video/capture/live_cli/run_meta.json`). The payee check ends first: halt the wire.
+Three real sessions run at the same time (real run, 166 s, shown faster). The payee check ends first: halt the wire.
 
 <img src="docs/media/demo_inbox.svg" alt="A list named Needs your OK with two tickets, TKT-3AB254508D and TKT-2CDD4BC84F. The two tickets are CRITICAL and wait for a person." width="800">
 
 The other two answers wait as tickets. A person must sign each one.
 
-These videos were made before a later check. Their "stopped for a person" figure is an AI judge's grade. They do not show the false alarms.
-
-- [Launch reel, 38 s](docs/media/provenant_launch.mp4) ([vertical cut](docs/media/provenant_launch_9x16.mp4)): the numbers in 38 seconds.
-- [Demo film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4): the full walk-through with the real Claude Code session.
 - Live site: <https://provenant-theta.vercel.app>.
 
 ## Engineering track: agent, evaluation, serving
@@ -63,8 +59,6 @@ flowchart LR
     API --> K[Compose, Kubernetes, Azure code]
 ```
 
-Video, 39 s: [`docs/media/phase5_demo.mp4`](docs/media/phase5_demo.mp4). It replays real command output with the waiting time cut.
-
 **Run it from a clean clone** (needs `uv`, Docker and Bash; no model, no GPU, no API key):
 
 ```bash
@@ -83,7 +77,6 @@ It runs the new tests and replays the recorded model answers through the real re
 | Dumb baseline: answer 'Yes' every time | 32.0% | the same command |
 | Right evidence in top 4: keywords / vectors / hybrid + reranker | 79.3% / 61.3% / 84.7% | `python scripts/retrieval_eval.py` |
 | Same answer after the records change order | 34/40 | `python scripts/consistency.py` |
-| Simulated notes, correct: one search / agent | 20/24 / 20/24 | `python scripts/notes_eval.py` |
 | Agent with a 7B model, same 40 questions: strict correct / valid citations (1.5B in brackets) | 60.0% (47.5%) / 100.0% (36.8%) | `python scripts/model_compare.py` |
 
 Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU. All scores: `results/SCORECARD.md`.
@@ -371,7 +364,7 @@ How to read this:
 ### Method
 
 - **Data.** MultiHop-RAG: 609 news articles (`Makefile`, target `ingest`).
-- **Split.** We sample `500` stratified questions from held-out `test_2356` (`--sample 500 --seed 42`), disjoint from `dev_200`. Mix: comparison `34.2%`, inference `32.6%`, null `10.6%`, temporal `22.6%` (`AUTONOMOUS_PROGRESS.md`).
+- **Split.** We sample `500` stratified questions from held-out `test_2356` (`--sample 500 --seed 42`), disjoint from `dev_200`. Mix: comparison `34.2%`, inference `32.6%`, null `10.6%`, temporal `22.6%` (`docs/history/AUTONOMOUS_PROGRESS.md`).
 - **Calibration.** `make calibrate` sets the Provenant settings on `dev_200` only. It makes no LLM calls (`Makefile`).
 - **One model across all 3 systems.** Claude Haiku 5.5 writes every answer (`$0.10` input, `$0.50` output per million tokens).
 - **Improvement tries.** We tested four changes on `100` calibration questions (`docs/CALIBRATION_2026-12-14.md`). None beat noise, so we kept the baseline.
