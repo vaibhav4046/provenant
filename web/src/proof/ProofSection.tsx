@@ -83,7 +83,7 @@ function Charts({ data }: { data: ProofPayload }) {
         <Card title="Same questions, different models" lead="A small model with Provenant, against larger models working alone.">
           {hasModels ? <ModelsChart models={models} /> : <Measuring what="The model comparison is still running." />}
         </Card>
-        <Card title="Halting and checked citations" lead="An AI judge graded the halting. The tool's own HALT order fired on 2 of the 10 risky requests and on 38 of 50 others.">
+        <Card title="Halting and checked citations" lead="An AI judge graded the halting. The HALT order also fired on 38 of the 50 requests that did not need it.">
           {hasModels ? <HaltChart models={models} /> : <Measuring what="The model comparison is still running." />}
         </Card>
       </div>

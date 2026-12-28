@@ -52,6 +52,11 @@ jobs:
         run: uv run --no-sync python scripts/eval_gate.py
       - name: The gate must fail on an injected retrieval bug
         run: bash scripts/gate_negative.sh
+      - name: The real embedding model still gives the recorded vectors (the replay cannot see that)
+        run: |
+          uv pip install --python .venv/bin/python torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python sentence-transformers==6.3.0 transformers==5.27.1
+          uv run --no-sync python scripts/eval_gate.py --check-embedder
       - name: Committed numbers reproduce from the committed answers
         run: |
           uv run --no-sync python scripts/agent_compare.py --check
@@ -59,6 +64,8 @@ jobs:
           uv run --no-sync python scripts/failure_analysis.py --check
           uv run --no-sync python scripts/notes_eval.py --check
           uv run --no-sync python scripts/scorecard.py --check
+          uv run --no-sync python scripts/schema_eval.py --check
+          uv run --no-sync python scripts/check_product_claims.py
 
   web:
     runs-on: ubuntu-latest

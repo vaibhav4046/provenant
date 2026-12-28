@@ -61,14 +61,14 @@ It worked through `docs/REVIEW_CHECKLIST.md` from a fresh clone. It is not a hum
 | Found | Fix |
 |---|---|
 | The use-case page and website cards showed numbers and quotes from a run that could see the gold answers | Rewritten from the blind runs. `python scripts/check_product_claims.py` runs in CI. |
-| "Stops for a person in 8 to 9 of 10" was an AI judge's grade. The HALT order fired on 2 and 1 of 10, and on 38 and 37 of 50 others. | The README, posts and website labels say both |
+| "Stops for a person in 8 to 9 of 10" was an AI judge's grade, and the false alarms were left out: HALT on 38 and 37 of 50 safe requests. | The README, posts and website labels say both |
 | The README left out that plain Opus and Fable beat Provenant on 18 analyst tasks | Stated |
 | With a proxy set, note text could go to the proxy | Local addresses bypass the proxy. A test with a fake proxy covers it. |
 | A broken embedding model passed the gate, because the gate replays stored vectors | CI now runs the real embedding model on a sample |
 | Failure classes counted a retrieved article as enough, also when the needed sentence was missing | The class now tests the sentence |
 | The notes test is too small to test retrieval | Stated in the scorecard and README |
 
-Still open: the four older videos in `docs/media/` show the judge's halt grade as halts. The README says so.
+Still open: the older videos in `docs/media/` show the judge's halt grade as halts, and the README says so. The card clips on the website were not made again. One shows another record count and one shows another model's answer. Watch them before you publish.
 
 ## Not done
 

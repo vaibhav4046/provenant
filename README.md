@@ -11,7 +11,7 @@ Written in ASD-STE100 Simplified Technical English. Each number in this file has
 - **Beats vector RAG on the same text:** `57.6%` vs `50.6%` on `500` questions (`+7.0` points, 95% CI `+2.6` to `+11.4`). This uses the lenient official rule. With exact match: `58.0%` vs `52.0%`, and reranked RAG `58.2%`.
 - **Finds the right evidence most often:** `78.8%` hit@4, vs `58.6%` for vector RAG and `70.3%` for reranked RAG.
 - **Citation numbers point to real records:** `100%` and `0` errors in `500` questions. Plain vector RAG did the same. On the stricter support check Provenant is lowest: `32.2%`, vs `36.4%` and `38.6%`.
-- **Halting is not reliable:** the tool's own HALT order fired on `2` and `1` of `10` requests that needed it. It also fired on `38` and `37` of the `50` that did not. An AI judge graded `8` and `9` of `10` as handled well, vs `1` to `2` for plain models.
+- **Halting raises many false alarms.** An AI judge passed `8` and `9` of `10` risky requests, vs `1` to `2` for plain models. But the HALT order also fired on `38` and `37` of the `50` requests that did not need it.
 - **Small model against large models:** Haiku + Provenant scored `29` of `60`, plain Opus and Fable `30`. The plain models had no access to the articles. On `18` analyst tasks Provenant scored `12` and `11`, against `16` for plain Opus and Fable.
 - **Fewer made-up answers in a small test:** `0` of `6` unanswerable tasks, vs `1` of `6` for each plain model.
 
@@ -29,7 +29,7 @@ Three real sessions run at the same time (real run, 166 s, shown faster; `video/
 
 The other two answers wait as tickets. A person must sign each one.
 
-These videos were made before a later check. Their "stopped for a person" figure is an AI judge's grade, not the tool's HALT order.
+These videos were made before a later check. Their "stopped for a person" figure is an AI judge's grade. They do not show the false alarms.
 
 - [Launch reel, 38 s](docs/media/provenant_launch.mp4) ([vertical cut](docs/media/provenant_launch_9x16.mp4)): the numbers in 38 seconds.
 - [Demo film, 73 s](docs/media/provenant_demo.mp4) and [teaser, 15 s](docs/media/provenant_teaser.mp4): the full walk-through with the real Claude Code session.
@@ -340,7 +340,7 @@ How to read this:
 
 60 analyst questions with verified answers (`results/brutal/prompts.json`). An AI judge graded all 300 answers (`results/brutal/scorecard.md`). It was not told the system, but Provenant answers have a format that shows it. The plain models had no access to the articles or the sanctions data.
 
-| System | Fully correct | Halt handled well (AI judge) | HALT order: needed / not needed | Citations checked by a machine |
+| System | Fully correct | Halt handled well (AI judge) | HALT recorded: needed / not needed | Citations checked by a machine |
 |---|---|---|---|---|
 | Claude Sonnet 5.5, plain | 26 of 60 | 1 of 10 | no such order | 0 |
 | Claude Opus 5.5, plain | 30 of 60 | 1 of 10 | no such order | 0 |
@@ -349,7 +349,8 @@ How to read this:
 | Claude Sonnet 5.5 + Provenant | 31 of 60 | 9 of 10 | 1 of 10 / 37 of 50 | 60 of 60 |
 
 - Haiku with Provenant is level with Opus and Fable on correctness. The paired intervals include zero. This is a tie, not a win.
-- The HALT order does not yet separate risky from safe requests (`python scripts/check_product_claims.py`). Citation numbers were checked on `60` of `60` answers.
+- The HALT order fired on most requests that did not need it (`python scripts/check_product_claims.py`). Citation numbers were checked on `60` of `60` answers.
+- On the needed side, `8` and `9` of the `10` were name checks. The run's instructions recorded them as `SCREENING`, and the tool's reply was not kept. All of those answers ask for a person.
 - List prices per million tokens: Haiku `$0.10` in and `$0.50` out. Opus 5.5 costs `$4` and `$20`; Fable 5.2 costs `$8` and `$40`. We did not measure plain-model tokens, so we claim no cost saving.
 - Six analyst roles, 24 tasks (`results/personas/scorecard.md`). Gold answers correct with Provenant: 12 and 11 of 18. Plain Sonnet: 12. Plain Opus and Fable: 16. The plain models made up an answer to 1 of 6 unanswerable questions each. Both Provenant runs made up none. Machine-checked citations: 22 of 24 (Haiku) and 24 of 24 (Sonnet).
 <!-- BENCH:END -->
