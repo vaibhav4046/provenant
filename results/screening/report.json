@@ -1,0 +1,105 @@
+{
+  "lists": {
+    "UK": {
+      "entries": 6478,
+      "fetched_at": "2026-12-28T20:58:24+00:00",
+      "sha256": "35b215bff9583954cb0b6b3eaef0b85f2f43052e85a04691916d1e3ce6a05d7c",
+      "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv"
+    },
+    "US": {
+      "entries": 19635,
+      "fetched_at": "2026-12-28T20:58:29+00:00",
+      "sha256": "85678d080394baa053f1cd85ad69e1a3586d781ea17e371e1cc9ef8de4623873",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML"
+    }
+  },
+  "companies": {
+    "source": "Companies House free company data product (2026-12-28), Open Government Licence v3.0",
+    "parts_sha256_16": {
+      "ch-part1.zip": "3c005db8c76edfa9",
+      "ch-part2.zip": "56f0fd1eff324866",
+      "ch-part3.zip": "354e63eab53d2281",
+      "ch-part4.zip": "2416ed7f3f96f745",
+      "ch-part5.zip": "030a0dc93cdb4da1",
+      "ch-part6.zip": "94fd669f09d119e2",
+      "ch-part7.zip": "54c8a068cda0b758"
+    },
+    "active_companies": 5182897,
+    "sample": 5000,
+    "seed": 42
+  },
+  "result": {
+    "linked_cases": 1400,
+    "linked_cases_spelled_differently": 577,
+    "companies": 5000,
+    "companies_with_exactly_a_listed_name": 0,
+    "false_alarm_budget": 0.01,
+    "methods": {
+      "exact": {
+        "threshold": 50.0,
+        "test_found": 0.5833,
+        "test_found_when_spelled_differently": 0.0,
+        "test_false_alarms": 0.0,
+        "test_search_reached_the_entry": 0.5833
+      },
+      "plain_fuzzy": {
+        "threshold": 87.0,
+        "test_found": 0.7336,
+        "test_found_when_spelled_differently": 0.3607,
+        "test_false_alarms": 0.0099,
+        "test_search_reached_the_entry": 1.0
+      },
+      "words": {
+        "threshold": 95.5,
+        "test_found": 0.7693,
+        "test_found_when_spelled_differently": 0.4464,
+        "test_false_alarms": 0.0047,
+        "test_search_reached_the_entry": 0.8259
+      },
+      "letters": {
+        "threshold": 95.5,
+        "test_found": 0.7693,
+        "test_found_when_spelled_differently": 0.4464,
+        "test_false_alarms": 0.0055,
+        "test_search_reached_the_entry": 0.8482
+      },
+      "hybrid": {
+        "threshold": 95.5,
+        "test_found": 0.7693,
+        "test_found_when_spelled_differently": 0.4464,
+        "test_false_alarms": 0.0059,
+        "test_search_reached_the_entry": 0.8512,
+        "at_product_thresholds": {
+          "possible": {
+            "threshold": 94.0,
+            "test_found": 0.7768,
+            "test_found_when_spelled_differently": 0.4643,
+            "test_false_alarms": 0.0225
+          },
+          "strong": {
+            "threshold": 97.0,
+            "test_found": 0.7455,
+            "test_found_when_spelled_differently": 0.3893,
+            "test_false_alarms": 0.002
+          }
+        }
+      },
+      "hybrid_vectors": {
+        "threshold": 95.5,
+        "test_found": 0.7693,
+        "test_found_when_spelled_differently": 0.4464,
+        "test_false_alarms": 0.0051,
+        "test_search_reached_the_entry": 0.8467
+      }
+    },
+    "test_cases": 672,
+    "test_cases_spelled_differently": 280,
+    "test_companies": 2530
+  },
+  "latency": {
+    "queries": 1000,
+    "p50_ms": 3.34,
+    "p95_ms": 6.17
+  },
+  "machine": "Linux x86_64"
+}
