@@ -94,6 +94,8 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 | Start the API with its database | `docker compose up -d --build api` |
 | Price the Azure design | `python infra/azure/cost.py` |
 
+**Load test of the reranker service** (28 December 2026, `k6 run scripts/load/rerank.k6.js`): `10` requests a second, p95 `503 ms`, `0` errors in `606` requests, and the right passage first every time. `4` users for `60 s`; each request orders `10` passages of `104` words (`6,000` bytes). The service (PyTorch 2.16, CPU) and k6 shared one 4-CPU Xeon 2.1 GHz virtual machine with 15.7 GiB. It does not include `/search` or the database, and it is not an Azure measurement.
+
 **Limits**
 
 - The model is Qwen2.5 1.5B on 4 CPU cores. A larger model gives other numbers. No number here is a promise about another model.
