@@ -16,10 +16,12 @@ from eval_gate import (  # noqa: E402
     Cassette,
     Vectors,
     case_diff,
+    drifted,
     regressions,
     setting_changes,
     summary_markdown,
 )
+from failure_analysis import classify, every_sentence_in  # noqa: E402
 
 from provenant.baselines.index import Chunk  # noqa: E402
 
@@ -52,6 +54,22 @@ def test_a_changed_generation_setting_is_a_failure() -> None:
     assert setting_changes({"temperature": 0.0, "max_tokens": 64}, recorded) == [
         "generation setting max_tokens changed: 256 -> 64 (record again)"
     ]
+
+
+def test_a_retrieved_article_without_the_needed_sentence_is_a_retrieval_miss() -> None:
+    wrong = {"error": None, "official": False, "gold_null": False, "abstained": False, "doc_recall": 1.0}
+    assert not every_sentence_in(["The article says other things."], ["Acme bought Globex."])
+    assert every_sentence_in(["Then Acme bought\nGlobex. More."], ["Acme bought Globex."])
+    assert classify(wrong, sentences_present=False) == "sentence_miss"
+    assert classify(wrong, sentences_present=True) == "misread"
+    assert classify({**wrong, "doc_recall": 0.5}, sentences_present=False) == "article_miss"
+
+
+def test_a_changed_embedding_is_found() -> None:
+    a, b = np.array([1.0, 0.0], dtype="float32"), np.array([0.6, 0.8], dtype="float32")
+    assert drifted(np.stack([a, b]), [a.astype("float16"), b.astype("float16")]) == 0
+    assert drifted(np.stack([b, b]), [a, b]) == 1
+    assert drifted(np.zeros((2, 3), dtype="float32"), [a, b]) == 2  # another size of vector
 
 
 async def test_replay_counts_a_prompt_or_text_that_was_not_recorded() -> None:

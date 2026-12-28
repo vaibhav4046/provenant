@@ -9,7 +9,11 @@ A changed prompt or a changed context has no recording: the gate fails and asks 
 
     python scripts/eval_gate.py                       # replay, exit 1 on a regression
     python scripts/eval_gate.py --negative-control    # inject a retrieval bug: this MUST fail
+    python scripts/eval_gate.py --check-embedder      # run the real embedding model against its recordings
     python scripts/eval_gate.py --record              # needs the local model server and the embedding model
+
+The replay cannot see a change in the embedding code, so CI also runs --check-embedder (needs the small
+embedding model, not the language model).
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ import os
 import platform
 import random
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -118,6 +123,37 @@ class BrokenIndex:
 
     def search(self, qvec: np.ndarray, k: int) -> list:  # type: ignore[type-arg]
         return self.inner.search(qvec, k + 3)[3:]
+
+
+SAMPLE_EVERY = 7  # every 7th chunk, and every question: enough to see a change, seconds on a CPU
+MIN_COSINE = 0.999  # the recordings are float16, so exact equality is not possible
+
+
+def drifted(now: np.ndarray, recorded: list[np.ndarray]) -> int:
+    """How many vectors no longer match their recording."""
+    old = np.stack(recorded).astype("float32")
+    cosine = (now * old).sum(axis=1) / (np.linalg.norm(now, axis=1) * np.linalg.norm(old, axis=1) + 1e-12)
+    return int((cosine < MIN_COSINE).sum()) if now.shape == old.shape else len(recorded)
+
+
+async def check_embedder() -> int:
+    """Embed a sample of the gate texts with the code and model as they are now, without any cache."""
+    meta = json.loads((GATE / "baseline.json").read_text(encoding="utf-8"))["meta"]
+    os.environ["ARTIFACTS_DIR"] = tempfile.mkdtemp(prefix="no-embedding-cache-")
+    os.environ["EMBEDDING_MODEL"] = meta["embedding_model"]
+    get_settings.cache_clear()
+    questions, chunks = gate_set()
+    texts = [c.text for c in chunks][::SAMPLE_EVERY] + [g.query for g in questions]
+    with np.load(GATE / "vectors.npz") as z:
+        pairs = [(t, z[key_of(t)]) for t in texts if key_of(t) in z.files]
+    if len(pairs) < len(texts):
+        print(f"GATE FAIL: {len(texts) - len(pairs)} sample texts have no recording (corpus or chunking changed)")
+        return 1
+    now = await Embedder().embed([t for t, _ in pairs], purpose="query_embedding")
+    bad = drifted(now, [v for _, v in pairs])
+    print(f"{len(pairs)} texts embedded with {meta['embedding_model']}: {bad} differ from the recording")
+    print("GATE FAIL" if bad else "GATE PASS")
+    return 1 if bad else 0
 
 
 def setting_changes(current: dict[str, Any], recorded: dict[str, Any]) -> list[str]:
@@ -223,7 +259,10 @@ async def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--record", action="store_true")
     ap.add_argument("--negative-control", action="store_true")
+    ap.add_argument("--check-embedder", action="store_true")
     args = ap.parse_args()
+    if args.check_embedder:
+        return await check_embedder()
     if args.record and args.negative_control:
         ap.error("--record and --negative-control cannot be used together")
     seed_everything()
