@@ -24,6 +24,8 @@ WORD_FLOOR = 0.80  # two words below this similarity are different words, not a 
 _SPLIT = re.compile(r"[^\w]+", re.UNICODE)
 _BRACKETS = re.compile(r"\(([^()]*)\)")
 _IMO = re.compile(r"\bimo\s*\d{7}\b", re.IGNORECASE)
+_DOTTED = re.compile(r"\b(?:[^\W\d_]\.){2,}")  # "L.L.C." and "M.V." are one word each
+_SHIP_PREFIX = re.compile(r"^(?:mv|m v|mt|m t|ms|ss)\s+(.+)$")
 # Words that say what kind of body or person it is, not which one. Lists add or leave them out freely.
 _FILLER_WORDS = """
     ltd limited llc co company inc incorporated plc jsc ojsc pjsc cjsc zao oao ooo ao pao sa gmbh ag bv nv fzc fze
@@ -31,6 +33,14 @@ _FILLER_WORDS = """
     haji hajji sheikh shaikh shaykh mullah maulavi mawlawi dr mr mrs
 """
 _FILLER = frozenset(_FILLER_WORDS.split())
+# Words that people put before or after a name. They are dropped from the query only, never from a listed name.
+_TITLE_WORDS = """
+    president prime minister deputy general colonel lieutenant major captain admiral brigadier marshal sir lord dame
+    professor prof chairman chief ceo director governor ambassador senator ayatollah imam seyed sayyid
+"""
+_TITLES = frozenset(_TITLE_WORDS.split())
+PARTIAL = 95.0  # a person asked by some of their names, family name included
+SHORT = 4  # names shorter than this must be equal: one letter is a different name
 _GLUE = frozenset({"al", "el", "abd", "abdul", "abdel"})  # "al zahrani" and "alzahrani" are one name
 CORE_WEIGHT = 0.99  # a match on the core alone ranks just below a match on the whole name
 CONTAINED = 96.0
@@ -39,6 +49,7 @@ CONTAINED = 96.0
 def normalise(name: str) -> str:
     """One spelling for comparison: no accents, no case, no punctuation. Non-Latin letters stay."""
     plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
+    plain = _DOTTED.sub(lambda m: m.group().replace(".", ""), plain)
     return " ".join(w for w in _SPLIT.split(plain.casefold().replace("_", " ")) if w)
 
 
@@ -59,7 +70,37 @@ def forms(name: str) -> list[str]:
     """The name as written first, then its core, then the core of each side of a bracket."""
     plain = _IMO.sub(" ", name)
     variants = [core(plain), core(_BRACKETS.sub(" ", plain)), *(core(x) for x in _BRACKETS.findall(plain))]
-    return list(dict.fromkeys([normalise(name), *(v for v in variants if len(v) >= 4)]))
+    return list(dict.fromkeys([normalise(name), *(v for v in variants if len(v) >= 2)]))
+
+
+def query_forms(name: str) -> list[str]:
+    """forms(name), and the query without titles or a ship prefix. Listed names never lose these words."""
+    out = forms(name)
+    words = [w for w in normalise(name).split() if w not in _TITLES]
+    if len(words) >= 2 and len(words) < len(out[0].split()):
+        out.append(core(" ".join(words)))
+    if ship := _SHIP_PREFIX.match(out[0]):
+        out.append(core(ship.group(1)))
+    return list(dict.fromkeys(v for v in out if v))
+
+
+def _part_of_a_persons_name(asked: list[str], listed: list[str]) -> bool:
+    """Two or more words of a person's name, the family name (last word) among them. Middle names may be left out."""
+    family = listed[-1]
+    for query in asked:
+        words = query.split()
+        if not 2 <= len(words) < len(listed):
+            continue
+        free = list(listed)
+        for word in words:
+            best = max(free, key=lambda other: JaroWinkler.similarity(word, other), default="")
+            if not best or JaroWinkler.similarity(word, best) < 0.92:
+                break
+            free.remove(best)
+        else:
+            if family not in free:
+                return True
+    return False
 
 
 def trigrams(text: str) -> list[str]:
@@ -177,7 +218,7 @@ class Index:
 
     def score(self, query: str, j: int, asked: list[str] | None = None) -> float:
         """0 to 100: how alike the queried name and listed name j are. `asked` is forms(query), if known."""
-        asked = asked if asked is not None else forms(query)
+        asked = asked if asked is not None else query_forms(query)
         listed = self.names[j].forms
         if not asked or not asked[0]:
             return 0.0
@@ -185,7 +226,12 @@ class Index:
         for i, a in enumerate(asked):
             for k, b in enumerate(listed):
                 if (i or k) and best < 100 * CORE_WEIGHT:
-                    best = max(best, CORE_WEIGHT * self.alike(a, b))
+                    short = min(len(a), len(b)) < SHORT
+                    best = max(best, CORE_WEIGHT * (100.0 * (a == b) if short else self.alike(a, b)))
+        if best < PARTIAL and self.entries[self.names[j].entry].kind == "person":
+            name = listed[-1 if len(listed) < 2 else 1].split()
+            if _part_of_a_persons_name(asked, name):
+                best = PARTIAL
         # Three or more identifying words, all of them in the longer name: a shorter form of the same name.
         few, many = sorted((set(asked[-1 if len(asked) < 2 else 1].split()),
                             set(listed[-1 if len(listed) < 2 else 1].split())), key=len)  # fmt: skip
@@ -196,7 +242,7 @@ class Index:
     def search(self, query: str, method: str = "hybrid") -> list[tuple[int, float]]:
         """(name index, score), best name of each entry, best first."""
         best: dict[int, tuple[float, int]] = {}
-        asked = forms(query)
+        asked = query_forms(query)
         for j in self.candidates(query, method=method):
             score = self.score(query, j, asked)
             entry = self.names[j].entry

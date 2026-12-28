@@ -1,4 +1,74 @@
 <sdnList xmlns="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML"><sdnEntry>
+    <uid>906</uid>
+    <lastName>HAVIN BANK LIMITED</lastName>
+    <sdnType>Entity</sdnType>
+    <programList>
+      <program>CUBA</program>
+      <program>CUBA-EO14404</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>19525</uid>
+        <idType>Company Number</idType>
+        <idNumber>01074897</idNumber>
+        <idCountry>United Kingdom</idCountry>
+      </id>
+      <id>
+        <uid>54333</uid>
+        <idType>Financial Identity Code</idType>
+        <idNumber>204481</idNumber>
+        <idCountry>United Kingdom</idCountry>
+      </id>
+      <id>
+        <uid>54334</uid>
+        <idType>Legal Entity Number</idType>
+        <idNumber>213800YMG7E1F48JC136</idNumber>
+      </id>
+      <id>
+        <uid>205449</uid>
+        <idType>Target Type</idType>
+        <idNumber>Financial Institution</idNumber>
+      </id>
+      <id>
+        <uid>205448</uid>
+        <idType>Organization Established Date</idType>
+        <idNumber>03 Oct 1972</idNumber>
+      </id>
+      <id>
+        <uid>136109</uid>
+        <idType>SWIFT/BIC</idType>
+        <idNumber>HAVIGB2L</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>46100</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>HAVANA INTERNATIONAL BANK, LTD</lastName>
+      </aka>
+    </akaList>
+    <addressList>
+      <address>
+        <uid>44386</uid>
+        <address1>SQB Building, 4th Floor</address1>
+        <address2>77 Marsh Wall</address2>
+        <city>London</city>
+        <postalCode>E14 9SH</postalCode>
+        <country>United Kingdom</country>
+      </address>
+      <address>
+        <uid>44387</uid>
+        <address1>Edificio Atlantic, Oficina 4 H</address1>
+        <address2>Calle D No. 8 entre 1ra. y 3ra.</address2>
+        <address3>Vedado, Plaza de la Revolucion</address3>
+        <city>Havana</city>
+        <postalCode>10400</postalCode>
+        <country>Cuba</country>
+      </address>
+    </addressList>
+  </sdnEntry>
+  <sdnEntry>
     <uid>2674</uid>
     <firstName>Abu</firstName>
     <lastName>ABBAS</lastName>
@@ -30,6 +100,352 @@
         <mainEntry>true</mainEntry>
       </dateOfBirthItem>
     </dateOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>4702</uid>
+    <lastName>KURDISTAN WORKERS' PARTY</lastName>
+    <sdnType>Entity</sdnType>
+    <programList>
+      <program>FTO</program>
+      <program>SDGT</program>
+      <program>SDNTK</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>185836</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>section 1(b) of Executive Order 13224, as amended by Executive Order 13886</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>3943</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>PKK</lastName>
+      </aka>
+      <aka>
+        <uid>3944</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>PARTIYA KARKERAN KURDISTAN</lastName>
+      </aka>
+      <aka>
+        <uid>4790</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>THE PEOPLE'S DEFENSE FORCE</lastName>
+      </aka>
+      <aka>
+        <uid>4791</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>HALU MESRU SAVUNMA KUVVETI</lastName>
+      </aka>
+      <aka>
+        <uid>5282</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>FREEDOM AND DEMOCRACY CONGRESS OF KURDISTAN</lastName>
+      </aka>
+      <aka>
+        <uid>5283</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>KADEK</lastName>
+      </aka>
+      <aka>
+        <uid>5284</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>KURDISTAN FREEDOM AND DEMOCRACY CONGRESS</lastName>
+      </aka>
+      <aka>
+        <uid>6059</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>KURDISTAN PEOPLE'S CONGRESS</lastName>
+      </aka>
+      <aka>
+        <uid>6060</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>PEOPLE'S CONGRESS OF KURDISTAN</lastName>
+      </aka>
+      <aka>
+        <uid>6061</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>KONGRA-GEL</lastName>
+      </aka>
+      <aka>
+        <uid>11132</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>KGK</lastName>
+      </aka>
+      <aka>
+        <uid>12263</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>HSK</lastName>
+      </aka>
+      <aka>
+        <uid>12264</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>KHK</lastName>
+      </aka>
+    </akaList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>8279</uid>
+    <firstName>Viktor Anatolijevitch</firstName>
+    <lastName>BOUT</lastName>
+    <sdnType>Individual</sdnType>
+    <remarks>Dealer and transporter of weapons and minerals; Owner, Great Lakes Business Company and Compagnie Aerienne des Grands</remarks>
+    <programList>
+      <program>DRCONGO</program>
+    </programList>
+    <akaList>
+      <aka>
+        <uid>6496</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>BONT</lastName>
+      </aka>
+      <aka>
+        <uid>6497</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>BOUTOV</lastName>
+      </aka>
+      <aka>
+        <uid>6498</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>BUTT</lastName>
+      </aka>
+      <aka>
+        <uid>6499</uid>
+        <type>a.k.a.</type>
+        <category>weak</category>
+        <lastName>BUTTE</lastName>
+      </aka>
+      <aka>
+        <uid>6500</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>SERGITOV</lastName>
+        <firstName>Vitali</firstName>
+      </aka>
+    </akaList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>2673</uid>
+        <dateOfBirth>13 Jan 1967</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+      <dateOfBirthItem>
+        <uid>2674</uid>
+        <dateOfBirth>13 Jan 1970</dateOfBirth>
+        <mainEntry>false</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+    <placeOfBirthList>
+      <placeOfBirthItem>
+        <uid>5160</uid>
+        <placeOfBirth>Dushanbe, Tajikistan</placeOfBirth>
+        <mainEntry>true</mainEntry>
+      </placeOfBirthItem>
+    </placeOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>15675</uid>
+    <lastName>ROOL EUROPE AG</lastName>
+    <sdnType>Entity</sdnType>
+    <programList>
+      <program>SDNTK</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>8425</uid>
+        <idType>Commercial Registry Number</idType>
+        <idNumber>HRB96201</idNumber>
+        <idCountry>Germany</idCountry>
+      </id>
+    </idList>
+    <addressList>
+      <address>
+        <uid>23420</uid>
+        <address1>Alsterberg 18 B, 22335</address1>
+        <city>Hamburg</city>
+        <postalCode>22335</postalCode>
+        <country>Germany</country>
+      </address>
+      <address>
+        <uid>23421</uid>
+        <address1>Dessauer Str. 2-4</address1>
+        <city>Hamburg</city>
+        <postalCode>20457</postalCode>
+        <country>Germany</country>
+      </address>
+    </addressList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>25384</uid>
+    <lastName>PARISAN</lastName>
+    <sdnType>Vessel</sdnType>
+    <remarks>(Linked To: ISLAMIC REPUBLIC OF IRAN SHIPPING LINES)</remarks>
+    <programList>
+      <program>IRAN</program>
+      <program>NPWMD</program>
+      <program>IFSR</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>16448</uid>
+        <idType>Vessel Registration Identification</idType>
+        <idNumber>IMO 9465851</idNumber>
+      </id>
+      <id>
+        <uid>128926</uid>
+        <idType>Additional Sanctions Information -</idType>
+        <idNumber>Subject to Secondary Sanctions</idNumber>
+      </id>
+    </idList>
+    <vesselInfo>
+      <vesselType>Bulk Carrier</vesselType>
+      <vesselFlag>Iran</vesselFlag>
+    </vesselInfo>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>26945</uid>
+    <firstName>Ali Husseini</firstName>
+    <lastName>KHAMENEI</lastName>
+    <title>Supreme Leader of Iran</title>
+    <sdnType>Individual</sdnType>
+    <programList>
+      <program>IRAN-EO13876</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>131803</uid>
+        <idType>Additional Sanctions Information -</idType>
+        <idNumber>Subject to Secondary Sanctions</idNumber>
+      </id>
+    </idList>
+    <addressList>
+      <address>
+        <uid>40950</uid>
+        <country>Iran</country>
+      </address>
+    </addressList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>31801</uid>
+        <dateOfBirth>19 Apr 1939</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+    <placeOfBirthList>
+      <placeOfBirthItem>
+        <uid>31802</uid>
+        <placeOfBirth>Mashhad, Iran</placeOfBirth>
+        <mainEntry>true</mainEntry>
+      </placeOfBirthItem>
+    </placeOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>36959</uid>
+    <firstName>Alexander Ivanovich</firstName>
+    <lastName>SOBOL</lastName>
+    <sdnType>Individual</sdnType>
+    <programList>
+      <program>RUSSIA-EO14024</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>174416</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>See Section 11 of Executive Order 14024.</idNumber>
+      </id>
+      <id>
+        <uid>151089</uid>
+        <idType>Gender</idType>
+        <idNumber>Male</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>58071</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>SOBOL</lastName>
+        <firstName>Aleksandr Ivanovich</firstName>
+      </aka>
+    </akaList>
+    <addressList>
+      <address>
+        <uid>55348</uid>
+        <country>Russia</country>
+      </address>
+    </addressList>
+    <nationalityList>
+      <nationality>
+        <uid>51088</uid>
+        <country>Russia</country>
+        <mainEntry>true</mainEntry>
+      </nationality>
+    </nationalityList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>51090</uid>
+        <dateOfBirth>22 Jul 1969</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+      <dateOfBirthItem>
+        <uid>51091</uid>
+        <dateOfBirth>1969</dateOfBirth>
+        <mainEntry>false</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>40182</uid>
+    <lastName>RA-76842</lastName>
+    <sdnType>Aircraft</sdnType>
+    <remarks>(Linked To: JSC AVIACON ZITOTRANS)</remarks>
+    <programList>
+      <program>RUSSIA-EO14024</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>174014</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>See Section 11 of Executive Order 14024.</idNumber>
+      </id>
+      <id>
+        <uid>157050</uid>
+        <idType>Aircraft Manufacture Date</idType>
+        <idNumber>1993</idNumber>
+      </id>
+      <id>
+        <uid>157048</uid>
+        <idType>Aircraft Model</idType>
+        <idNumber>IL-76TD</idNumber>
+      </id>
+      <id>
+        <uid>157049</uid>
+        <idType>Aircraft Manufacturer's Serial Number (MSN)</idType>
+        <idNumber>1033418616</idNumber>
+      </id>
+      <id>
+        <uid>157047</uid>
+        <idType>Aircraft Tail Number</idType>
+        <idNumber>RA-76842</idNumber>
+      </id>
+    </idList>
   </sdnEntry>
   <sdnEntry>
     <uid>51771</uid>

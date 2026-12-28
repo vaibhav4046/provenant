@@ -27,6 +27,7 @@
   .verdict { padding:.8rem 1rem; border-radius:.5rem; font-weight:700; margin:1rem 0 .5rem; }
   .STRONG { background:var(--strong-bg); color:var(--strong); } .POSSIBLE { background:var(--maybe-bg); color:var(--maybe); }
   .NO { background:var(--none-bg); color:var(--none); }
+  .NOT { background:var(--maybe-bg); color:var(--maybe); }
   .card { border:1px solid var(--line); background:var(--card); border-radius:.5rem; padding:.8rem 1rem; margin:.6rem 0; }
   .card h3 { margin:0 0 .3rem; font-size:1rem; overflow-wrap:anywhere; }
   dl { display:grid; grid-template-columns:max-content 1fr; gap:.1rem .75rem; margin:.3rem 0; }
@@ -82,7 +83,7 @@ function el(tag, text, attrs) {
 }
 async function post(path, body) {
   const reply = await fetch(path, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
-  const data = await reply.json();
+  const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(typeof data.detail === "string" ? data.detail : "check what you typed");
   return data;
 }
@@ -115,6 +116,8 @@ function show(result) {
   out.replaceChildren();
   const head = el("p", result.verdict + ": " + result.query, {class: "verdict " + result.verdict.split(" ")[0]});
   out.append(head);
+  for (const warning of result.warnings) out.append(el("p", "Warning: " + warning, {class: "error"}));
+  if (result.verdict === "NOT CHECKED") return;
   if (!result.matches.length) {
     out.append(el("p", "No listed name is close enough to need a look. Keep this record: " + result.record.slice(0, 16) + "."));
     return;

@@ -31,7 +31,14 @@ _KINDS = {
     "aircraft": "aircraft",
 }
 _YEAR_AT_END = re.compile(r"/((?:19|20)\d\d)$")  # the UK list writes dd/mm/yyyy, with dd or mm unknown
-_ID_TYPES = re.compile(r"Passport|National ID|Cedula|Registration|Identification Number|IMO|Tax ID")
+# The id types of the OFAC file that name one person, company, ship or aircraft.
+_ID_TYPES = re.compile(
+    r"Passport|National ID|Cedula|Registration|Registry|Identification Number|IMO|Tax ID|Company Number|V\.A\.T|"
+    r"Tail Number|Trade License|Chamber of Commerce|Legal Entity|Social Credit|Folio Mercantil|NIT|R\.F\.C|C\.U\.R\.P|"
+    r"Economic Register|Gazette"
+)
+MIN_ENTRIES = {"UK": 5_000, "US": 15_000}  # far below the real sizes: a smaller file is a broken download
+MAX_SHRINK = 0.9  # a list that loses more than a tenth in one step is not trusted without a look
 
 
 @dataclass(frozen=True)
@@ -53,9 +60,10 @@ class Entry:
 
 def identifier(value: str) -> str:
     """A passport, registration or IMO number in one spelling. Short or mostly-letter values are not ids."""
-    key = re.sub(r"[^A-Z0-9]", "", value.upper())
-    if re.fullmatch(r"IMO\d{7}", key):  # one list writes "IMO 9826902", another and most people "9826902"
-        key = key[3:]
+    plain = re.sub(r"\.0+$", "", value.strip())  # a spreadsheet turns a number into 9826902.0
+    key = re.sub(r"[^A-Z0-9]", "", plain.upper())
+    # One list writes "IMO 9826902", people also write "IMO No. 9826902" or just the digits.
+    key = re.sub(r"^IMO(?:NUMBER|NUM|NO)?(?=\d{7}$)", "", key)
     return key if len(key) >= 6 and sum(c.isdigit() for c in key) >= 5 else ""
 
 
@@ -168,29 +176,44 @@ def parse_ofac(text: str) -> list[Entry]:
 PARSERS = {"UK": parse_uk, "US": parse_ofac}
 
 
+def check_counts(new: dict[str, int], previous: dict[str, int] | None) -> None:
+    """Refuse a list that is too small, or much smaller than the one it would replace."""
+    for source, count in new.items():
+        if count < MIN_ENTRIES[source]:
+            raise ValueError(f"{source}: only {count} entries; the download is not trusted")
+        before = (previous or {}).get(source, 0)
+        if count < before * MAX_SHRINK:
+            raise ValueError(f"{source}: {count} entries against {before} before. Check the publisher, then delete "
+                             "the old files to accept it.")  # fmt: skip
+
+
 def fetch(folder: Path) -> dict[str, Any]:
-    """Download both lists. A list that does not parse is not kept: the old file stays."""
+    """Download both lists. Nothing is replaced until both have downloaded and passed the checks."""
     import httpx
 
     folder.mkdir(parents=True, exist_ok=True)
+    versions_file = folder / "versions.json"
+    previous = json.loads(versions_file.read_text(encoding="utf-8")) if versions_file.exists() else {}
     meta: dict[str, Any] = {}
-    for source, (name, url) in SOURCES.items():
+    bodies: dict[str, bytes] = {}
+    for source, (_name, url) in SOURCES.items():
         with httpx.Client(follow_redirects=True, timeout=300) as client:
             reply = client.get(url)
             reply.raise_for_status()
         entries = PARSERS[source](reply.content.decode("utf-8-sig", errors="replace"))
-        if len(entries) < 1000:  # a truncated or changed file must not replace a good one
-            raise ValueError(f"{source}: only {len(entries)} entries parsed; the download is not trusted")
-        part = folder / f"{name}.part"
-        part.write_bytes(reply.content)
-        part.replace(folder / name)
+        bodies[source] = reply.content
         meta[source] = {
             "url": url,
             "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "sha256": hashlib.sha256(reply.content).hexdigest(),
             "entries": len(entries),
         }
-    (folder / "versions.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    check_counts({k: v["entries"] for k, v in meta.items()}, {k: v["entries"] for k, v in previous.items()})
+    for source, (name, _url) in SOURCES.items():
+        (folder / f"{name}.part").write_bytes(bodies[source])
+    for name, _url in SOURCES.values():
+        (folder / f"{name}.part").replace(folder / name)
+    versions_file.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return meta
 
 

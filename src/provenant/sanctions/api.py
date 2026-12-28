@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
-from .. import audit
-from .service import DECISIONS, MAX_ROWS, Screener, as_dict, screen_csv
+from .service import DECISIONS, MAX_ROWS, Screener, as_dict, screen_csv, verify_log
 
 PAGE = Path(__file__).with_name("ui.html")
 MAX_CSV_BYTES = 4_000_000
@@ -22,7 +22,7 @@ LOCAL_HOSTS = {"127.0.0.1", "localhost", "testserver"}
 
 class ScreenRequest(BaseModel):
     name: str = Field(min_length=1, max_length=300)
-    type: Literal["", "person", "organisation", "ship", "aircraft"] = ""
+    type: str = Field("", max_length=40)
     birth_year: int | None = Field(None, ge=1900, le=2100)
     country: str = Field("", max_length=80)
     number: str = Field("", max_length=60)
@@ -42,6 +42,12 @@ class DecisionRequest(BaseModel):
 def create_app(screener: Screener, allowed_hosts: set[str] | None = None) -> FastAPI:
     hosts = allowed_hosts or LOCAL_HOSTS
     app = FastAPI(title="Sanctions screening", docs_url=None, redoc_url=None)
+
+    @app.exception_handler(RequestValidationError)
+    async def bad_request(_request: Request, exc: RequestValidationError) -> JSONResponse:
+        # The default answer repeats the input. Broken input (half a character) then cannot be written: error 500.
+        fields = sorted({str(e["loc"][-1]) for e in exc.errors()})
+        return JSONResponse({"detail": f"check these fields: {', '.join(fields)}"}, status_code=422)
 
     @app.middleware("http")
     async def only_this_machine(request: Request, call_next):  # type: ignore[no-untyped-def]
@@ -100,6 +106,6 @@ def create_app(screener: Screener, allowed_hosts: set[str] | None = None) -> Fas
 
     @app.get("/api/audit")
     def audit_status() -> dict:  # type: ignore[type-arg]
-        return audit.verify(screener.audit_path)
+        return verify_log(screener.audit_path)
 
     return app

@@ -17,10 +17,9 @@ import os
 import sys
 from pathlib import Path
 
-from .. import audit
 from ..config import ROOT
 from .lists import fetch
-from .service import Screener, anchor, as_dict, new_since, screen_csv
+from .service import Screener, anchor, as_dict, new_since, read_text, screen_csv, verify_log
 
 LISTS = Path(os.environ.get("SCREENING_LISTS", ROOT / "data" / "screening" / "current"))
 AUDIT = Path(os.environ.get("SCREENING_AUDIT", ROOT / "artifacts" / "screening" / "audit.jsonl"))
@@ -56,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(fetch(LISTS), indent=2))
         return 0
     if args.command == "verify":
-        report = audit.verify(AUDIT)
+        report = verify_log(AUDIT)
         print(json.dumps(report, indent=2))
         return 0 if report["ok"] else 1
     if args.command == "anchor":
@@ -73,16 +72,23 @@ def main(argv: list[str] | None = None) -> int:
             args.name, kind=args.type, birth_year=args.birth_year, country=args.country, number=args.number
         )
         print(json.dumps(as_dict(result), indent=2, ensure_ascii=False))
-        return 0 if result.verdict == "NO MATCH" else 2
+        return {"NO MATCH": 0, "NOT CHECKED": 3}.get(result.verdict, 2)
     if args.command == "batch":
-        text, counts = screen_csv(screener, args.input.read_text(encoding="utf-8-sig"))
+        earlier = read_text(args.since) if args.since else ""  # first: --since may be the output file itself
+        try:
+            text, counts = screen_csv(screener, read_text(args.input))
+        except ValueError as exc:
+            print(f"Stopped, nothing written: {exc}", file=sys.stderr)
+            return 1
         args.output.write_text(text, encoding="utf-8")
         print(json.dumps(counts))
         if args.since:
-            fresh = new_since(args.since.read_text(encoding="utf-8"), text)
+            fresh = new_since(earlier, text)
             print(f"new since {args.since.name}: {len(fresh)}")
             for row in fresh:
                 print(f"  {row['name']}: {row['verdict']} {row['list']} {row['list_ref']}")
+        if counts["NOT CHECKED"]:
+            return 3
         return 2 if counts["STRONG MATCH"] or counts["POSSIBLE MATCH"] else 0
     if args.command == "serve":
         import uvicorn

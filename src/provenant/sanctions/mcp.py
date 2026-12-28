@@ -18,7 +18,8 @@ def build_server(screener: Screener) -> MCPServer:
     server = MCPServer(
         "sanctions",
         instructions="Check names against the official UK and US sanctions lists. A match is not proof. "
-        "Tell the user to have a person review every POSSIBLE or STRONG match before any payment or contract.",
+        "Tell the user to have a person review every POSSIBLE or STRONG match before any payment or contract. "
+        "NOT CHECKED means the name was not checked at all: never report it as clear. Always pass on the warnings.",
     )
 
     @server.tool()
