@@ -1,0 +1,10 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "server_image": "ghcr.io/ggml-org/llama.cpp@sha256:997afcc08f53e946733e60c3677171103c47cd0d588b68375f30eca3978a5647",
+  "machine": "cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU",
+  "date": "2026-12-28",
+  "split": "test_2356",
+  "sample": 100,
+  "seed": 42
+}
