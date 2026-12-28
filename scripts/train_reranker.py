@@ -58,7 +58,7 @@ def main() -> int:
     ap.add_argument("--test-questions", type=int, default=150)
     ap.add_argument("--epochs", type=int, default=1)
     ap.add_argument("--lr", type=float, default=2e-5)
-    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--batch", type=int, default=8)  # 16 took about 5 GB of memory on CPU
     args = ap.parse_args()
     seed_everything()
     import torch

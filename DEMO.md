@@ -1,0 +1,47 @@
+# DEMO: Phase 5 in 2 minutes
+
+You need `uv`, Docker and Git Bash. No LLM, no GPU and no API key. Do steps 0 and 1 once before the demo, because the first run downloads packages and the dataset.
+
+## 0. Before the demo (once)
+
+```bash
+bash scripts/phase5_demo.sh
+```
+
+This starts PostgreSQL with pgvector, installs the locked packages, gets the public dataset, runs the new tests, runs the evaluation gate and runs the negative control.
+
+## 1. The gate passes (0:00 to 0:30)
+
+```bash
+export PROVENANT_PG_DSN=postgresql://provenant:provenant@127.0.0.1:5536/provenant
+uv run --no-sync python scripts/eval_gate.py
+```
+
+Say: "CI replays answers that a local model wrote. Retrieval, the agent graph and scoring run for real." Point at `GATE PASS`.
+
+## 2. The gate fails on purpose (0:30 to 1:00)
+
+```bash
+uv run --no-sync python scripts/eval_gate.py --negative-control
+```
+
+Say: "This drops the three best search hits." Point at the `REGRESSION` lines, `GATE FAIL` and exit code 1.
+
+## 3. The agent numbers (1:00 to 1:30)
+
+```bash
+cat results/agent/comparison.md
+```
+
+Say which system wins and where the agent is worse. Say the number of questions and the model. A 0.8B model on a CPU is small.
+
+## 4. The reranker (1:30 to 2:00)
+
+```bash
+cat results/rerank/report.json
+uv run --no-sync python -m pytest -q tests/test_reranker.py
+```
+
+Say: "Fine-tuned against BM25 and against the public model, on questions that training did not see." Then say the honest limit: the articles are shared, so read the unseen-evidence row.
+
+Stop the database: `docker stop pv-postgres`.

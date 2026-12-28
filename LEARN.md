@@ -1,0 +1,68 @@
+# LEARN: Phase 5
+
+Each part has two explanations: one for an AI engineer and one for a 5-year-old. Five interview questions follow.
+
+## 1. LangGraph agent (`src/provenant/agent.py`)
+
+**Engineer.** A `StateGraph` with four async nodes: `plan`, `retrieve`, `generate`, `refine`. `plan` asks the model for up to 3 sub-queries. `retrieve` merges the hits of all queries round-robin and keeps the same 3,200-token budget as the other systems. A conditional edge sends the state to `refine` once when the answer abstains or a citation does not resolve. The nodes are plain functions, so `run_plain` runs the same loop without LangGraph. That isolates the cost and the value of the framework.
+
+**5-year-old.** A helper looks for clues in a library. If the clues are not enough, the helper asks one better question and looks again. It looks twice at most, then it tells you.
+
+## 2. pgvector (`src/provenant/pgindex.py`)
+
+**Engineer.** Chunks and their embeddings live in PostgreSQL. `<#>` is the negative inner product, so it ranks normalised vectors by cosine similarity. Exact search is the default and matches FAISS `IndexFlatIP`; a test compares the two. The HNSW index is measured against exact search before anyone uses it.
+
+**5-year-old.** Each page of each story gets a secret number code. Stories about the same thing get codes that are close. The computer finds the closest codes to your question.
+
+## 3. Versioned prompts (`src/provenant/prompts/`)
+
+**Engineer.** One file per version. `lock.json` pins the SHA-256 of each version, and a test fails when a published text changes. Run fingerprints include the prompt hashes, so cached answers from an old prompt are never reused.
+
+**5-year-old.** You write the rules of a game on a card. You never scribble on an old card. You make a new card.
+
+## 4. Evaluation gate (`scripts/eval_gate.py`)
+
+**Engineer.** CI has no model. The gate replays recorded completions and embeddings, but runs retrieval, prompt building, the agent graph, parsing, citation checks and scoring for real. A change to a prompt or to the retrieved context has no recording, so the gate fails and asks for a new recording. CI also runs a negative control: a broken retriever that must fail.
+
+**5-year-old.** Before a new toy car leaves the factory, it drives the same test track. If it is slower or falls off, it stays in the factory.
+
+## 5. Tracing (`src/provenant/tracing.py`)
+
+**Engineer.** OpenTelemetry API calls are no-ops until an exporter is set up. `PROVENANT_TRACE_FILE` writes one JSON span per line: each answer, each agent node and each model call with its token counts.
+
+**5-year-old.** A robot leaves footprints. When something goes wrong, you follow the footprints.
+
+## 6. Reranker (`src/provenant/rerank/`)
+
+**Engineer.** BM25 gives 20 candidates. A MiniLM cross-encoder reads the question and one passage together and gives a score. We fine-tune it with a binary loss on passages that hold a gold evidence sentence. MLflow records parameters, losses and metrics. The held-out questions are never in training, but the news articles are shared, so the report also shows the questions whose evidence was never seen.
+
+**5-year-old.** A quick helper brings 20 books. A slow, careful helper reads them and puts the best book on top.
+
+## 7. Drift (`src/provenant/rerank/drift.py`)
+
+**Engineer.** The Population Stability Index compares the last 500 requests with the training reference: the query length and the top score. A value above 0.25 is a large shift. It finds a change in the input, not a loss of accuracy.
+
+**5-year-old.** If children start to ask very different questions from before, a small bell rings.
+
+## 8. Azure Container Apps (`infra/azure/`)
+
+**Engineer.** Terraform for a Container App that scales to zero, a manual load job, and PostgreSQL Flexible Server with `pgvector` on a private subnet. The ingress is internal by default, because the API has no authentication. The code is validated, not applied.
+
+**5-year-old.** We drew the plan of the house and checked the drawing. We did not build the house.
+
+## Five interview questions
+
+1. **Why did you write the agent loop twice?**
+   To separate the value of the loop from the value of the framework. `run_plain` and the graph give the same state in a test. So any accuracy change comes from the loop, and the overhead number is the cost of LangGraph.
+
+2. **The agent and the current pipeline use different retrieval. Is the comparison fair?**
+   Not for the agent question alone. That is why there is a control: the same pgvector retrieval without an agent. Agent against control isolates the agent. Agent against current pipeline is the product decision.
+
+3. **What can your CI gate not catch?**
+   A change in model quality, because CI replays recorded answers. It catches changes in retrieval, prompts, parsing, citations and scoring. A new model needs a new recording and a review of the numbers.
+
+4. **Why is the reranker test split not fully clean?**
+   No test question is in training, but the same articles answer many questions. The report gives the subset with unseen evidence sentences, which is the harder number.
+
+5. **What happens with drift?**
+   `/drift` reports it. Nothing retrains by itself. A person checks labelled samples first, because a shift in input does not prove a loss of quality.

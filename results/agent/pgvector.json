@@ -1,0 +1,10 @@
+{
+  "embedding_model": "local:BAAI/bge-small-en-v1.5",
+  "chunks": 3365,
+  "dim": 384,
+  "embed_seconds": 684.1,
+  "hnsw_recall_at_20": 0.9895,
+  "exact_ms_mean": 11.02,
+  "hnsw_ms_mean": 3.77,
+  "queries": 200
+}
