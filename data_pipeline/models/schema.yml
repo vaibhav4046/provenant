@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: stg_articles
+    columns:
+      - name: url
+        data_tests: [unique, not_null]
+      - name: title
+        data_tests: [not_null]
+      - name: publisher
+        data_tests: [not_null]
+      - name: published_at
+        data_tests: [not_null]
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [business, entertainment, health, science, sports, technology]
+      - name: body
+        data_tests: [not_null]
+      - name: body_md5
+        data_tests: [unique]
+      - name: author
+        data_tests:
+          - not_null:   # the raw data has articles with no author: report it, do not stop the build
+              config: {severity: warn}
+  - name: stg_questions
+    columns:
+      - name: qid
+        data_tests: [unique, not_null]
+      - name: query
+        data_tests: [not_null]
+      - name: answer
+        data_tests: [not_null]
+      - name: question_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [comparison_query, inference_query, null_query, temporal_query]
+  - name: stg_evidence
+    columns:
+      - name: url
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_articles'), field: url}
+      - name: fact
+        data_tests: [not_null]
+  - name: mart_question_publishers
+    columns:
+      - name: qid
+        data_tests: [unique, not_null]
+  - name: mart_publisher_use
+    columns:
+      - name: publisher
+        data_tests: [unique, not_null]

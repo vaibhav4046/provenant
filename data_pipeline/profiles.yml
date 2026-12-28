@@ -1,0 +1,8 @@
+# A local file database. No server and no secret.
+provenant_pipeline:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PIPELINE_DB', 'target/provenant.duckdb') }}"
+      threads: 4
