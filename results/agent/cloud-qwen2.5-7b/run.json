@@ -6,5 +6,6 @@
   "date": "2026-12-28",
   "split": "test_2356",
   "sample": 40,
-  "seed": 42
+  "seed": 42,
+  "timing_note": "Reviews, tests and builds ran on this machine during parts of the run. Times are higher than on a quiet machine."
 }
