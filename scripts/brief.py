@@ -42,6 +42,12 @@ def keep_local_off_the_proxy() -> None:
         os.environ[name] = ",".join(dict.fromkeys([*hosts, "127.0.0.1", "localhost", "::1"]))
 
 
+def keep_traces_local() -> None:
+    """LangGraph uploads its state, note text included, when tracing is on. Call before the agent and `.env` load."""
+    for name in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2"):
+        os.environ[name] = "false"
+
+
 def leaves_machine(lane_bases: list[str], embedding_model: str) -> bool:
     """True when note text could reach another machine. LLM_LANES replaces LLM_API_BASE, so every lane counts.
     A lane with no base uses the provider's public address."""
@@ -61,6 +67,8 @@ async def main(argv: list[str] | None = None) -> int:
     for name, value in LOCAL_DEFAULTS.items():
         os.environ.setdefault(name, value)
     keep_local_off_the_proxy()  # before any HTTP client is made
+    if not args.allow_remote:
+        keep_traces_local()
 
     from provenant.agent import AgentSystem
     from provenant.baselines.vector_rag import VectorRAG
