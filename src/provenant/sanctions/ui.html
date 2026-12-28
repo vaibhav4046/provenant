@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanctions check</title>
+<style>
+  :root { --bg:#fff; --fg:#14181f; --muted:#4a5567; --line:#c9d1dc; --card:#f6f8fb; --accent:#0b57d0; --accent-fg:#fff;
+          --strong:#8a1c12; --strong-bg:#fdecea; --maybe:#6b4400; --maybe-bg:#fff4d6; --none:#14532d; --none-bg:#e8f6ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1319; --fg:#e8ecf2; --muted:#aab4c3; --line:#39424f; --card:#171d26; --accent:#8ab4f8;
+            --accent-fg:#06121f; --strong:#ffb4ab; --strong-bg:#3b1512; --maybe:#ffd98a; --maybe-bg:#33270a;
+            --none:#a7e3b8; --none-bg:#0f2a1a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  h1 { font-size:1.6rem; margin:.2rem 0; } h2 { font-size:1.15rem; margin:2rem 0 .5rem; }
+  p.note { color:var(--muted); margin:.3rem 0; }
+  .row { display:grid; gap:.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  label { display:block; font-weight:600; font-size:.9rem; margin-bottom:.2rem; }
+  input, select, textarea { width:100%; padding:.55rem .6rem; font:inherit; color:var(--fg); background:var(--bg);
+    border:1px solid var(--muted); border-radius:.4rem; }
+  button { font:inherit; font-weight:600; padding:.6rem 1rem; border-radius:.4rem; border:1px solid var(--accent);
+    background:var(--accent); color:var(--accent-fg); cursor:pointer; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .verdict { padding:.8rem 1rem; border-radius:.5rem; font-weight:700; margin:1rem 0 .5rem; }
+  .STRONG { background:var(--strong-bg); color:var(--strong); } .POSSIBLE { background:var(--maybe-bg); color:var(--maybe); }
+  .NO { background:var(--none-bg); color:var(--none); }
+  .card { border:1px solid var(--line); background:var(--card); border-radius:.5rem; padding:.8rem 1rem; margin:.6rem 0; }
+  .card h3 { margin:0 0 .3rem; font-size:1rem; overflow-wrap:anywhere; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:.1rem .75rem; margin:.3rem 0; }
+  dt { color:var(--muted); } dd { margin:0; overflow-wrap:anywhere; }
+  .error { color:var(--strong); font-weight:600; }
+  a { color:var(--accent); }
+  footer { margin-top:2.5rem; border-top:1px solid var(--line); padding-top:.8rem; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sanctions check</h1>
+  <p class="note">Checks a name against the official UK Sanctions List and the US OFAC list on this computer.
+  It helps you decide. It does not decide for you, and it is not legal advice.</p>
+
+  <form id="one" aria-labelledby="one-title">
+    <h2 id="one-title">Check one name</h2>
+    <label for="name">Name of a person or organisation</label>
+    <input id="name" name="name" required maxlength="300" autocomplete="off">
+    <div class="row" style="margin-top:.75rem">
+      <div><label for="type">Type (optional)</label>
+        <select id="type" name="type"><option value="">Any</option><option value="person">Person</option>
+        <option value="organisation">Organisation</option><option value="ship">Ship</option>
+        <option value="aircraft">Aircraft</option></select></div>
+      <div><label for="year">Year of birth (optional)</label>
+        <input id="year" name="birth_year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4"></div>
+      <div><label for="country">Country (optional)</label><input id="country" name="country" maxlength="80"></div>
+      <div><label for="number">Passport, registration or IMO number (optional)</label>
+        <input id="number" name="number" maxlength="60" autocomplete="off"></div>
+    </div>
+    <p><button type="submit">Check name</button></p>
+  </form>
+  <section aria-live="polite" id="result" aria-label="Result"></section>
+
+  <form id="many" aria-labelledby="many-title">
+    <h2 id="many-title">Check a list of customers or suppliers</h2>
+    <label for="file">CSV file with a column called name (also read: type, birth_year, country, number)</label>
+    <input id="file" type="file" accept=".csv,text/csv" required>
+    <p><button type="submit">Check file</button></p>
+  </form>
+  <section aria-live="polite" id="batch" aria-label="File result"></section>
+
+  <footer id="versions">Loading list versions.</footer>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+function el(tag, text, attrs) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;  // never innerHTML: list text is data
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  return node;
+}
+async function post(path, body) {
+  const reply = await fetch(path, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(typeof data.detail === "string" ? data.detail : "check what you typed");
+  return data;
+}
+function decisionForm(record) {
+  const form = el("form", undefined, {class: "card", "aria-label": "Record your decision"});
+  form.append(el("h3", "Record your decision"));
+  const grid = el("div", undefined, {class: "row"});
+  const pick = el("select", undefined, {id: "decision", name: "decision"});
+  for (const [value, text] of [["same_entity", "It is the same: stop"], ["different_entity", "It is someone else"],
+                               ["need_more_information", "I need more information"]]) pick.append(el("option", text, {value}));
+  const who = el("input", undefined, {id: "reviewer", name: "reviewer", required: "", maxlength: "100"});
+  for (const [label, control] of [["Decision", pick], ["Your name", who]]) {
+    const box = el("div"); box.append(el("label", label, {for: control.id}), control); grid.append(box);
+  }
+  const why = el("textarea", undefined, {id: "reason", name: "reason", rows: "2", required: "", minlength: "10"});
+  const said = el("p", "", {role: "status"});
+  form.append(grid, el("label", "Reason (at least 10 characters)", {for: "reason"}), why,
+              el("p"), el("button", "Save decision", {type: "submit"}), said);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      const saved = await post("/api/decision", {record, decision: pick.value, reviewer: who.value, reason: why.value});
+      said.className = ""; said.textContent = "Saved. Record " + saved.record.slice(0, 16) + ".";
+    } catch (error) { said.className = "error"; said.textContent = error.message; }
+  });
+  return form;
+}
+function show(result) {
+  const out = $("result");
+  out.replaceChildren();
+  const head = el("p", result.verdict + ": " + result.query, {class: "verdict " + result.verdict.split(" ")[0]});
+  out.append(head);
+  if (!result.matches.length) {
+    out.append(el("p", "No listed name is close enough to need a look. Keep this record: " + result.record.slice(0, 16) + "."));
+    return;
+  }
+  for (const m of result.matches) {
+    const card = el("article", undefined, {class: "card"});
+    card.append(el("h3", m.matched_name + " (" + m.score + " of 100)"));
+    const list = el("dl");
+    const rows = [["List", (m.source === "UK" ? "UK Sanctions List " : "US OFAC SDN ") + m.ref], ["Main name", m.primary_name],
+      ["Type", m.kind], ["Regime", m.programme], ["Listed", m.listed_on], ["Born", m.birth_years.join(", ")],
+      ["Countries", m.countries.join(", ")], ["Why shown", m.reasons.join("; ")]];
+    for (const [k, v] of rows) if (v) list.append(el("dt", k), el("dd", v));
+    card.append(list);
+    out.append(card);
+  }
+  out.append(decisionForm(result.record));
+}
+$("one").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const year = $("year").value;
+  try {
+    show(await post("/api/screen", {name: $("name").value, type: $("type").value,
+                                    birth_year: year ? Number(year) : null, country: $("country").value,
+                                    number: $("number").value}));
+  } catch (error) { $("result").replaceChildren(el("p", error.message, {class: "error"})); }
+});
+$("many").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const out = $("batch");
+  const file = $("file").files[0];
+  if (!file) return;
+  out.replaceChildren(el("p", "Checking. A long file takes a while."));
+  try {
+    const data = await post("/api/batch", {csv: await file.text()});
+    const link = el("a", "Download the result file", {download: "screening-result.csv",
+      href: URL.createObjectURL(new Blob([data.csv], {type: "text/csv"}))});
+    const list = el("ul");
+    for (const [k, v] of Object.entries(data.counts)) list.append(el("li", k + ": " + v));
+    out.replaceChildren(list, link);
+  } catch (error) { out.replaceChildren(el("p", error.message, {class: "error"})); }
+});
+fetch("/api/status").then((r) => r.json()).then((s) => {
+  const parts = Object.entries(s.lists).map(([k, v]) => k + " list: " + v.entries + " entries, fetched " + v.fetched_at.slice(0, 10));
+  $("versions").textContent = parts.join(". ") + ". UK data: Open Government Licence v3.0.";
+});
+</script>
+</body>
+</html>

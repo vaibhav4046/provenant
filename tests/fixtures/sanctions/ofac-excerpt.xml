@@ -1,0 +1,71 @@
+<sdnList xmlns="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML"><sdnEntry>
+    <uid>2674</uid>
+    <firstName>Abu</firstName>
+    <lastName>ABBAS</lastName>
+    <title>Director of PALESTINE LIBERATION FRONT - ABU ABBAS FACTION</title>
+    <sdnType>Individual</sdnType>
+    <programList>
+      <program>SDGT</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>185810</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>section 1(b) of Executive Order 13224, as amended by Executive Order 13886</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>1795</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>ZAYDAN</lastName>
+        <firstName>Muhammad</firstName>
+      </aka>
+    </akaList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>1000</uid>
+        <dateOfBirth>10 Dec 1948</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>51771</uid>
+    <lastName>GALAXY</lastName>
+    <sdnType>Vessel</sdnType>
+    <remarks>(Linked To: STREAM SHIP MANAGEMENT FZCO)</remarks>
+    <programList>
+      <program>RUSSIA-EO14024</program>
+      <program>UKRAINE-EO13662</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>44399</uid>
+        <idType>Vessel Registration Identification</idType>
+        <idNumber>IMO 9826902</idNumber>
+      </id>
+      <id>
+        <uid>44400</uid>
+        <idType>MMSI</idType>
+        <idNumber>314905000</idNumber>
+      </id>
+      <id>
+        <uid>181978</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>See Section 11 of Executive Order 14024.</idNumber>
+      </id>
+      <id>
+        <uid>183586</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>Ukraine-/Russia-Related Sanctions Regulations, 31 CFR 589.201 and/or 589.209</idNumber>
+      </id>
+    </idList>
+    <vesselInfo>
+      <callSign>8P2373</callSign>
+      <vesselType>Crude Oil Tanker</vesselType>
+      <vesselFlag>Barbados</vesselFlag>
+    </vesselInfo>
+  </sdnEntry>
+  </sdnList>

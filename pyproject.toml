@@ -34,6 +34,10 @@ agent = [
     "opentelemetry-sdk>=1.30",
     "psycopg[binary]>=3.2",
 ]
+screen = [
+    "rapidfuzz>=3.10",
+    "opentimestamps-client>=0.7",
+]
 ml = [
     "mlflow>=3",
     "sentence-transformers>=3.3",
