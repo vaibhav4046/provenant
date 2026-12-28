@@ -11,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from eval_gate import CHECKED, Cassette, Vectors, regressions  # noqa: E402
+from eval_gate import CHECKED, Cassette, Vectors, case_diff, regressions, summary_markdown  # noqa: E402
 
 from provenant.baselines.index import Chunk  # noqa: E402
 
@@ -27,6 +27,15 @@ def test_any_lower_metric_or_missing_system_fails() -> None:
     worse = {"s": {**BASE["s"], "hits@4": 0.4}}
     assert regressions(worse, BASE) == ["s: hits@4 0.5000 -> 0.4000"]
     assert regressions({}, BASE) == ["s: not measured"]
+
+
+def test_the_case_diff_names_each_case_that_changed() -> None:
+    base = {"s": {"q1": True, "q2": False, "q3": True}}
+    now = {"s": {"q1": False, "q2": True, "q3": True}}
+    diff = case_diff(now, base)
+    assert diff == ["s q1: pass -> fail", "s q2: fail -> pass"]
+    page = summary_markdown({"s": dict.fromkeys(CHECKED, 0.5)}, diff, ["s: hits@4 lower"])
+    assert "FAIL" in page and "- s q1: pass -> fail" in page and "REGRESSION s: hits@4 lower" in page
 
 
 async def test_replay_counts_a_prompt_or_text_that_was_not_recorded() -> None:

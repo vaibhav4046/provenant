@@ -1,6 +1,6 @@
-# DEMO: Phase 5 in 2 minutes
+# DEMO: Phase 5 in 3 minutes
 
-You need `uv`, Docker and Git Bash. No LLM, no GPU and no API key. Do steps 0 and 1 once before the demo, because the first run downloads packages and the dataset.
+You need `uv`, Docker and a Bash shell (Git Bash on Windows). No LLM, no GPU and no API key. Do steps 0 and 1 once before the demo, because the first run downloads packages and the dataset.
 
 ## 0. Before the demo (once)
 
@@ -30,10 +30,10 @@ Say: "This drops the three best search hits." Point at the `REGRESSION` lines, `
 ## 3. The agent numbers (1:00 to 1:30)
 
 ```bash
-cat results/agent/comparison.md
+cat results/agent/cloud-qwen2.5-1.5b/comparison.md
 ```
 
-Say which system wins and where the agent is worse. Say the number of questions and the model. A 0.8B model on a CPU is small.
+Say which system wins and where the agent is worse. Say the number of questions and the model. A 1.5B model on a CPU is small.
 
 ## 4. The reranker (1:30 to 2:00)
 
@@ -43,5 +43,21 @@ uv run --no-sync python -m pytest -q tests/test_reranker.py
 ```
 
 Say: "Fine-tuned against BM25 and against the public model, on questions that training did not see." Then say the honest limit: the articles are shared, so read the unseen-evidence row.
+
+## 5. Your own notes (2:00 to 3:00)
+
+This step needs the local model server (the command is in `scripts/agent_eval.sh`) and `bash scripts/setup_ml.sh`. Start both before the demo.
+
+```bash
+printf 'How much is the monthly rent?\nWhat is the WiFi password?\n' > .local/q.txt
+uv run --no-sync python scripts/brief.py --notes examples/notes_sim/notes --questions .local/q.txt --out .local/brief.md
+cat .local/brief.md
+```
+
+Say: "The notes are simulated. Each answer names its file. The second question has no answer in the notes, so look at what the model does." Then show the scorecard:
+
+```bash
+cat results/SCORECARD.md
+```
 
 Stop the database: `docker stop pv-postgres`.

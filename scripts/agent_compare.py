@@ -40,6 +40,11 @@ from provenant.systems import SystemAnswer  # noqa: E402
 
 RUN_DIR = ROOT / "results" / "agent" / "cloud-qwen2.5-1.5b"
 AGENT = "langgraph_agent"
+# A 4-vCPU cloud VM of about the size of the run machine: Azure D4s v5, Linux, uksouth, from the Azure Retail
+# Prices API, read on 2026-12-28. It turns seconds into money for a model that has no price for each token.
+VM_USD_PER_HOUR = 0.222
+# Dumb baselines: one fixed answer for every question. A system that does not beat these adds no value.
+FIXED_ANSWERS = ("Yes", "No", "Insufficient information.")
 SYSTEMS = {
     "provenant_hydradb": "Current pipeline (HydraDB graph)",
     "pgvector_rag": "Control: pgvector, no agent",
@@ -115,6 +120,11 @@ def build_report(runs: dict[str, dict[str, SystemAnswer]], qids: list[str]) -> d
             ),
             "prompt_tokens_per_question": agg["cost"]["prompt_tokens_per_query"],
             "latency_p50_s": round(agg["latency_ms"]["p50"] / 1000, 1),
+            "latency_p95_s": round(agg["latency_ms"]["p95"] / 1000, 1),
+            "tokens_per_1000_questions": round(
+                1000 * (agg["cost"]["prompt_tokens_per_query"] + agg["cost"]["completion_tokens_per_query"])
+            ),
+            "vm_usd_per_1000_questions": round(agg["latency_ms"]["mean"] / 1000 * 1000 / 3600 * VM_USD_PER_HOUR, 2),
             "by_type": {t: v["official"] for t, v in agg["by_type"].items()},
         }
     against = {}
@@ -129,7 +139,21 @@ def build_report(runs: dict[str, dict[str, SystemAnswer]], qids: list[str]) -> d
             )
             for metric in ("official", "em")
         } | {"agent_worse_qids": lost, "agent_better_qids": won}
-    return {"questions": len(qids), "qids": qids, "systems": systems, "agent_minus": against}
+    fixed = {}
+    for text in FIXED_ANSWERS:
+        template = runs[present[0]]
+        answers = [
+            template[q].model_copy(update={"answer": text, "abstained": text.startswith("Insufficient")})
+            for q in qids
+        ]
+        fixed[text] = aggregate([score_one(a, gold[a.qid], url_of) for a in answers])["official"]
+    return {
+        "questions": len(qids),
+        "qids": qids,
+        "systems": systems,
+        "agent_minus": against,
+        "fixed_answer_baselines": fixed,
+    }
 
 
 def markdown(report: dict[str, Any]) -> str:
@@ -152,6 +176,8 @@ def markdown(report: dict[str, Any]) -> str:
         for t in types
     ]
     lines.append("")
+    fixed = ", ".join(f"'{k}' {v}" for k, v in report["fixed_answer_baselines"].items())
+    lines += [f"Dumb baselines, one fixed answer for every question (official score): {fixed}.", ""]
     for n, d in report["agent_minus"].items():
         o = d["official"]
         lines.append(

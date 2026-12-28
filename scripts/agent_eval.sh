@@ -44,7 +44,7 @@ docker ps --format '{{.Names}}' | grep -qx pv-llm || docker run -d --name pv-llm
 for _ in $(seq 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
 
 # The current pipeline reads the graph. The agent and the control read pgvector.
-[ -f artifacts/ingest_report_provenant.json ] || uv run --no-sync python scripts/ingest.py --mode spacy --skip-faiss
+[ -f artifacts/ingest_report_provenant.json ] || uv run --no-sync python scripts/ingest.py --mode spacy --skip-faiss --skip-readiness
 uv run --no-sync python scripts/pg_load.py --out "$OUT/pgvector.json"
 
 [ -f "$OUT/run.json" ] || cat > "$OUT/run.json" <<JSON
@@ -63,3 +63,4 @@ JSON
 RESULTS_DIR="$OUT" uv run --no-sync python scripts/run_eval.py --split "$SPLIT" --sample "$SAMPLE" --seed "$SEED" \
   --systems provenant_hydradb,pgvector_rag,langgraph_agent --concurrency 1
 uv run --no-sync python scripts/agent_compare.py --dir "$OUT"
+uv run --no-sync python scripts/failure_analysis.py --dir "$OUT"

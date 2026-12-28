@@ -16,12 +16,16 @@ for _ in $(seq 60); do docker exec pv-postgres pg_isready -q -h 127.0.0.1 -U pro
 
 uv sync --frozen --extra dev --extra agent
 uv run --no-sync python scripts/download_dataset.py > /dev/null
-uv run --no-sync pytest -q tests/test_agent.py tests/test_prompts.py tests/test_eval_gate.py tests/test_reranker.py
+uv run --no-sync pytest -q tests/test_agent.py tests/test_prompts.py tests/test_eval_gate.py tests/test_reranker.py tests/test_notes.py
 
 echo "== Evaluation gate (must pass) =="
 uv run --no-sync python scripts/eval_gate.py
 echo "== Negative control: broken retriever (must fail) =="
 bash scripts/gate_negative.sh
-echo "== Agent comparison: recompute the committed numbers from the committed answers =="
-uv run --no-sync python scripts/agent_compare.py --check
+echo "== Scores: recompute the committed numbers from the committed answers =="
+for check in agent_compare failure_analysis consistency notes_eval scorecard; do
+  uv run --no-sync python "scripts/$check.py" --check
+done
+echo "== Scorecard =="
+cat results/SCORECARD.md
 echo "OK. Stop the database with: docker stop pv-postgres"

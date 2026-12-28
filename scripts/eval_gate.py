@@ -45,7 +45,7 @@ from provenant.llm import Completion, Embedder, LLMClient  # noqa: E402
 from provenant.pgindex import PgVectorIndex  # noqa: E402
 
 GATE = ROOT / "gate"
-QUESTIONS = 16
+QUESTIONS = 40  # the golden set
 DISTRACTOR_DOCS = 40
 TABLE = "gate_chunks"
 CHECKED = ("official", "em", "hits@4", "hits@10", "citation_integrity")
@@ -120,6 +120,28 @@ class BrokenIndex:
         return self.inner.search(qvec, k + 3)[3:]
 
 
+def case_diff(cases: dict[str, dict[str, bool]], baseline: dict[str, dict[str, bool]]) -> list[str]:
+    """One line for each golden case that changed between pass and fail."""
+    words = {True: "pass", False: "fail"}
+    return [
+        f"{system} {qid}: {words[was]} -> {words[now]}"
+        for system, rows in baseline.items()
+        for qid, was in sorted(rows.items())
+        if (now := cases.get(system, {}).get(qid)) is not None and now != was
+    ]
+
+
+def summary_markdown(metrics: dict[str, Any], diff: list[str], failed: list[str]) -> str:
+    """The page that GitHub Actions shows on the run and on the pull request checks."""
+    names = list(metrics)
+    lines = [f"## Evaluation gate: {'FAIL' if failed else 'PASS'}", "", "| Metric | " + " | ".join(names) + " |"]
+    lines.append("|---" * (len(names) + 1) + "|")
+    lines += [f"| {m} | " + " | ".join(f"{metrics[n][m]:.4f}" for n in names) + " |" for m in CHECKED]
+    lines += ["", f"Golden cases that changed: {len(diff)}", *[f"- {line}" for line in diff]]
+    lines += ["", *[f"- REGRESSION {line}" for line in failed]]
+    return "\n".join(lines) + "\n"
+
+
 def gate_set() -> tuple[list, list]:  # type: ignore[type-arg]
     """Fixed questions from dev_200 and a fixed corpus: their evidence articles plus seeded distractors."""
     questions = stratified_sample(load_split("dev_200", load_gold()), QUESTIONS, 42)
@@ -171,9 +193,11 @@ async def run_gate(record: bool, broken: bool, dsn: str) -> tuple[dict[str, Any]
     systems = {"pgvector_rag": rag, "langgraph_agent": AgentSystem(used_index, vectors, generator)}  # type: ignore[arg-type]
     url_of = {a.doc_id: a.url for a in load_corpus()}
     metrics = {}
+    cases: dict[str, dict[str, bool]] = {}
     for name, system in systems.items():
         rows = [score_one(await system.answer(g.question()), g, url_of) for g in questions]
         agg = aggregate(rows)
+        cases[name] = {g.qid: bool(r["official"]) for g, r in zip(questions, rows, strict=True)}
         metrics[name] = {
             "official": agg["official"],
             "em": agg["em"],
@@ -183,7 +207,7 @@ async def run_gate(record: bool, broken: bool, dsn: str) -> tuple[dict[str, Any]
         }
     index.close()
     meta |= {"questions": len(questions), "chunks": len(chunks)}
-    return metrics, tape, vectors, meta
+    return metrics, tape, vectors, meta | {"cases": cases}
 
 
 async def main() -> int:
@@ -197,17 +221,22 @@ async def main() -> int:
     get_settings()
     dsn = os.environ.get("PROVENANT_PG_DSN", PG_DSN_DEFAULT)
     metrics, tape, vectors, meta = await run_gate(args.record, args.negative_control, dsn)
+    cases = meta.pop("cases")
     print(json.dumps(metrics, indent=2))
     if args.record:
         GATE.mkdir(exist_ok=True)
         (GATE / "cassette.json").write_text(json.dumps(tape.used, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         np.savez_compressed(GATE / "vectors.npz", **vectors.used)
-        payload = {"meta": meta, "metrics": metrics}
+        payload = {"meta": meta, "metrics": metrics, "cases": cases}
         (GATE / "baseline.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         print(f"recorded {len(tape.used)} completions and {len(vectors.used)} vectors in {GATE}")
         return 0
-    baseline = json.loads((GATE / "baseline.json").read_text(encoding="utf-8"))["metrics"]
-    failed = regressions(metrics, baseline)
+    baseline = json.loads((GATE / "baseline.json").read_text(encoding="utf-8"))
+    failed = regressions(metrics, baseline["metrics"])
+    diff = case_diff(cases, baseline["cases"])
+    print(f"golden cases that changed: {len(diff)}")
+    for line in diff:
+        print(f"  {line}")
     if tape.misses:
         failed.append(f"{tape.misses} prompts have no recorded answer (prompt or retrieval changed)")
     if vectors.misses:
@@ -215,6 +244,9 @@ async def main() -> int:
     for line in failed:
         print(f"REGRESSION {line}")
     print("GATE FAIL" if failed else "GATE PASS")
+    if (page := os.environ.get("GITHUB_STEP_SUMMARY")) and not args.negative_control:
+        with open(page, "a", encoding="utf-8") as f:
+            f.write(summary_markdown(metrics, diff, failed))
     return 1 if failed else 0
 
 

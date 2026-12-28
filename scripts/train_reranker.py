@@ -54,6 +54,19 @@ def mean(rows: list[dict[str, float]]) -> dict[str, float]:
     return {m: round(sum(r[m] for r in rows) / len(rows), 4) for m in METRICS}
 
 
+def split_questions(train_n: int, test_n: int) -> tuple[list, list]:  # type: ignore[type-arg]
+    """(train, test) with no question in both. scripts/retrieval_eval.py uses the same test questions."""
+    split = load_split("test_2356", load_gold())
+    published = {g.qid for g in stratified_sample(split, 500, 42)}
+    rng = random.Random(42)
+    pool = sorted((g for g in split if g.evidence and g.qid not in published), key=lambda g: g.qid)
+    train = rng.sample(pool, min(train_n, len(pool)))
+    held = sorted((g for g in split if g.evidence and g.qid in published), key=lambda g: g.qid)
+    test = rng.sample(held, min(test_n, len(held)))
+    assert not {g.qid for g in train} & {g.qid for g in test}
+    return train, test
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--train-questions", type=int, default=400)
@@ -76,14 +89,8 @@ def main() -> int:
     squashed = [squash(t) for t in texts]
     bm25 = BM25(texts)
 
-    split = load_split("test_2356", load_gold())
-    published = {g.qid for g in stratified_sample(split, 500, 42)}
-    rng = random.Random(42)
-    pool = sorted((g for g in split if g.evidence and g.qid not in published), key=lambda g: g.qid)
-    train = rng.sample(pool, min(args.train_questions, len(pool)))
-    held = sorted((g for g in split if g.evidence and g.qid in published), key=lambda g: g.qid)
-    test = rng.sample(held, min(args.test_questions, len(held)))
-    assert not {g.qid for g in train} & {g.qid for g in test}
+    train, test = split_questions(args.train_questions, args.test_questions)
+    rng = random.Random(42)  # for the negative passages
     cands = {g.qid: bm25.top(g.query, CANDIDATES) for g in [*train, *test]}
 
     pairs: list[tuple[str, str, float]] = []

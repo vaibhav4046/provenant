@@ -50,6 +50,24 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 **5-year-old.** We drew the plan of the house and checked the drawing. We did not build the house.
 
+## 9. Notes brief (`src/provenant/notes.py`, `scripts/brief.py`)
+
+**Engineer.** A long task is many small tasks. Each answer is saved as soon as it is done, with a key made from the notes, the model, the prompts and the settings. A stopped run continues. A changed note makes the old answers stale. A failed question is not saved, so it runs again. The report says for each answer: cited, not found, or check.
+
+**5-year-old.** You do a big puzzle and take a photo after each piece. If the cat jumps on the table, you do not start again.
+
+## 10. Consistency (`scripts/consistency.py`)
+
+**Engineer.** Accuracy asks "is it right?". Consistency asks "does it say the same thing again?". We fix the retrieved records, turn off the model cache, and ask twice more: once with the same order, once reversed. A small model can change its answer when only the order changes.
+
+**5-year-old.** Ask a friend the same question, but show the picture cards in another order. A good friend says the same thing.
+
+## 11. Why long tasks fail
+
+**Engineer.** If each step is right with probability p and the steps are independent, k steps are all right with probability p to the power k. At p = 0.9, ten steps give about 0.35. This is arithmetic, not a measurement of this system. So a long task needs a check after each step, saved progress and a person for the doubtful parts.
+
+**5-year-old.** If you can jump one stone without falling most of the time, ten stones in a row is still hard.
+
 ## Five interview questions
 
 1. **Why did you write the agent loop twice?**
@@ -62,7 +80,7 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
    A change in model quality, because CI replays recorded answers. It catches changes in retrieval, prompts, parsing, citations and scoring. A new model needs a new recording and a review of the numbers.
 
 4. **Why is the reranker test split not fully clean?**
-   No test question is in training, but the same articles answer many questions. The report gives the subset with unseen evidence sentences, which is the harder number.
+   No test question is in training, but the same articles answer many questions. So the report also gives the 35 questions whose evidence sentences training never saw. BM25 already does very well on those, so they are not harder, and the fine-tuned gain there is small. Say both numbers.
 
 5. **What happens with drift?**
    `/drift` reports it. Nothing retrains by itself. A person checks labelled samples first, because a shift in input does not prove a loss of quality.
