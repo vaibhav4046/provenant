@@ -95,7 +95,8 @@ def build() -> str:
         "",
         "## 3. Your own notes (SIMULATED notes, author-written questions)",
         "",
-        "Command: `python scripts/notes_eval.py`.",
+        "Command: `python scripts/notes_eval.py`. The notes are small: one search reads 6 of 10 pieces, so this",
+        "tests reading and saying 'not found'. It does not test retrieval.",
         "",
         "| Score | One search | Agent |",
         "|---|---|---|",
@@ -147,7 +148,8 @@ def build() -> str:
         "",
         f"## 5. Retrieval without a model (N = {ret['questions']}, held out)",
         "",
-        "Command: `python scripts/retrieval_eval.py`.",
+        "Command: `python scripts/retrieval_eval.py`. It needs the trained weights, which are not in git:",
+        "run `python scripts/train_reranker.py` first (about 25 minutes on 4 CPU cores).",
         "",
         "| Search | Right evidence in top 4 | Share of all evidence in top 10 | p95 ms | USD per 1,000 |",
         "|---|---|---|---|---|",
@@ -174,9 +176,10 @@ def build() -> str:
     lines += ["| Class | Current pipeline | pgvector, no agent | Agent |", "|---|---|---|---|"]
     for key, label in (
         ("correct", "Correct"),
-        ("retrieval_miss", "Needed article not retrieved"),
-        ("misread", "Wrong with all articles retrieved"),
-        ("gave_up", "Gave up with all articles retrieved"),
+        ("article_miss", "Needed article not retrieved"),
+        ("sentence_miss", "Article retrieved, needed sentence not"),
+        ("misread", "Wrong with every needed sentence in the context"),
+        ("gave_up", "Gave up with every needed sentence in the context"),
         ("made_up", "Answered a question that has no answer"),
     ):
         lines.append(f"| {label} | " + " | ".join(str(s["counts"][key]) for s in fail.values()) + " |")

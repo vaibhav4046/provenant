@@ -40,7 +40,8 @@ Command: `python scripts/consistency.py`. Same records each time.
 
 ## 3. Your own notes (SIMULATED notes, author-written questions)
 
-Command: `python scripts/notes_eval.py`.
+Command: `python scripts/notes_eval.py`. The notes are small: one search reads 6 of 10 pieces, so this
+tests reading and saying 'not found'. It does not test retrieval.
 
 | Score | One search | Agent |
 |---|---|---|
@@ -78,7 +79,8 @@ All questions:
 
 ## 5. Retrieval without a model (N = 150, held out)
 
-Command: `python scripts/retrieval_eval.py`.
+Command: `python scripts/retrieval_eval.py`. It needs the trained weights, which are not in git:
+run `python scripts/train_reranker.py` first (about 25 minutes on 4 CPU cores).
 
 | Search | Right evidence in top 4 | Share of all evidence in top 10 | p95 ms | USD per 1,000 |
 |---|---|---|---|---|
@@ -99,8 +101,9 @@ Command: `python scripts/failure_analysis.py`.
 |---|---|---|---|
 | Correct | 52 | 51 | 54 |
 | Needed article not retrieved | 29 | 29 | 26 |
-| Wrong with all articles retrieved | 10 | 8 | 11 |
-| Gave up with all articles retrieved | 1 | 3 | 1 |
+| Article retrieved, needed sentence not | 5 | 6 | 9 |
+| Wrong with every needed sentence in the context | 5 | 3 | 3 |
+| Gave up with every needed sentence in the context | 1 | 2 | 0 |
 | Answered a question that has no answer | 8 | 9 | 8 |
 
 ## 7. JSON output a program can use (N = 30)

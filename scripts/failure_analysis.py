@@ -3,7 +3,8 @@
     python scripts/failure_analysis.py             # writes <dir>/failures.{json,md}
     python scripts/failure_analysis.py --check     # exit 1 if the committed files do not reproduce
 
-Each question gets one class. "All evidence retrieved" means that every gold article was in the context.
+Each question gets one class. The test for retrieval is the gold evidence SENTENCE, not the article: the
+context holds pieces of articles, so an article can be there while the sentence that answers is not.
 """
 
 from __future__ import annotations
@@ -26,22 +27,29 @@ from provenant.evaluator import score_one  # noqa: E402
 CLASSES = {
     "correct": "Correct",
     "made_up": "Made up: the archive has no answer, and the system gave one",
-    "retrieval_miss": "Wrong: a needed article was not retrieved",
-    "gave_up": "Said 'insufficient' although all needed articles were retrieved",
-    "misread": "Wrong answer although all needed articles were retrieved",
+    "article_miss": "Wrong: a needed article was not retrieved",
+    "sentence_miss": "Wrong: the article was retrieved, the needed sentence was not",
+    "gave_up": "Said 'insufficient' with every needed sentence in the context",
+    "misread": "Wrong answer with every needed sentence in the context",
     "error": "Error",
 }
 
 
-def classify(row: dict[str, Any]) -> str:
+def every_sentence_in(context: list[str], facts: list[str]) -> bool:
+    """Spaces and line ends are ignored, as in the official retrieval score."""
+    squash = [t.replace(" ", "").replace("\n", "") for t in context]
+    return all(any(f.replace(" ", "").replace("\n", "") in t for t in squash) for f in facts if f.strip())
+
+
+def classify(row: dict[str, Any], sentences_present: bool) -> str:
     if row["error"]:
         return "error"
     if row["official"]:
         return "correct"
     if row["gold_null"]:
         return "made_up"
-    if row.get("doc_recall", 0.0) < 1.0:
-        return "retrieval_miss"
+    if not sentences_present:
+        return "article_miss" if row.get("doc_recall", 0.0) < 1.0 else "sentence_miss"
     return "gave_up" if row["abstained"] else "misread"
 
 
@@ -55,7 +63,15 @@ def build(folder: Path) -> tuple[dict[str, Any], str]:
     result: dict[str, Any] = {"questions": len(qids), "systems": {}}
     for name in SYSTEMS:
         rows = [score_one(runs[name][q], gold[q], url_of) for q in qids]
-        classes = {r["qid"]: classify(r) for r in rows}
+        classes = {
+            r["qid"]: classify(
+                r,
+                every_sentence_in(
+                    [it.text for it in runs[name][r["qid"]].context], [e.fact for e in gold[r["qid"]].evidence]
+                ),
+            )
+            for r in rows
+        }
         result["systems"][name] = {
             "counts": {c: sum(v == c for v in classes.values()) for c in CLASSES},
             "answers_with_a_citation_to_nothing": sum(r.get("citation_resolve") is False for r in rows),
