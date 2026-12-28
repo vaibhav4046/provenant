@@ -43,6 +43,8 @@ from provenant.sanctions.service import POSSIBLE, STRONG  # noqa: E402
 SNAPSHOT = ROOT / "data" / "screening" / "snapshot.jsonl.gz"
 COMPANIES = ROOT / "data" / "screening" / "uk-companies-sample.txt.gz"
 OUT = ROOT / "results" / "screening"
+README = ROOT / "README.md"
+START, END = "<!-- SCREEN:START -->", "<!-- SCREEN:END -->"
 BUDGET = 0.01  # false alarms allowed on the development half
 GRID = [x / 2 for x in range(100, 201)]  # 50.0 to 100.0
 EMBEDDING = "BAAI/bge-small-en-v1.5"
@@ -296,6 +298,27 @@ def page(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def with_block(text: str, report: dict[str, Any]) -> str:
+    """The results table in README.md. This script writes it, so that no number is typed by hand."""
+    r = report["result"]
+    rows = [START, "| Method | Listed names found | Found when spelled differently | False alarms |", "|---|---|---|---|"]
+    for name, label in (("exact", "Exact lookup, as in a spreadsheet"), ("plain_fuzzy", "Plain fuzzy matching"),
+                        ("hybrid", "**This tool**")):
+        m = r["methods"][name]
+        rows.append(f"| {label} | {m['test_found']:.1%} | {m['test_found_when_spelled_differently']:.1%} | "
+                    f"{m['test_false_alarms']:.2%} |")
+    t = report["latency"]
+    rows += [
+        "",
+        f"Measured on {r['test_cases']} test cases where one government's spelling is searched in the other's list, "
+        f"and on {r['test_companies']} real UK companies for false alarms. One check takes {t['p50_ms']} ms at the "
+        "median. Full report: `results/screening/report.md`.",
+        END,
+    ]
+    head, rest = text.split(START, 1)
+    return head + "\n".join(rows) + rest.split(END, 1)[1]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshot", action="store_true")
@@ -317,9 +340,11 @@ def main() -> int:
         want = dict(saved["result"]["methods"])
         want.pop("hybrid_vectors", None)  # needs a model: not part of the check
         got = dict(result["methods"])
-        ok = want == got and {k: v for k, v in saved["result"].items() if k != "methods"} == {
+        same_rest = {k: v for k, v in saved["result"].items() if k != "methods"} == {
             k: v for k, v in result.items() if k != "methods"
         }
+        readme = README.read_text(encoding="utf-8")
+        ok = want == got and same_rest and with_block(readme, saved) == readme
         print("CHECK PASS" if ok else "CHECK FAIL: the committed numbers do not reproduce")
         return 0 if ok else 1
     report = {
@@ -332,6 +357,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     saved_file.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     (OUT / "report.md").write_text(page(report), encoding="utf-8")
+    README.write_text(with_block(README.read_text(encoding="utf-8"), report), encoding="utf-8")
     print(page(report))
     return 0
 

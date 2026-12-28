@@ -18,7 +18,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 RUN = "cloud-qwen2.5-1.5b"
 OUT = ROOT / "results" / "SCORECARD.md"
-README = ROOT / "README.md"
+README = ROOT / "RESEARCH.md"
 START, END = "<!-- SCORE:START -->", "<!-- SCORE:END -->"
 MODELS = ROOT / "results" / "agent" / "model_compare.json"  # made by scripts/model_compare.py
 
@@ -268,7 +268,7 @@ def larger_model() -> list[str]:
 
 
 def readme_block() -> str:
-    """The headline numbers that README.md shows. Written by this script, so that none is typed by hand."""
+    """The headline numbers that RESEARCH.md shows. Written by this script, so that none is typed by hand."""
     cmp = read(f"results/agent/{RUN}/comparison.json")
     con = read(f"results/agent/{RUN}/consistency.json")["summary"]
     notes = read(f"results/notes/{RUN}/scores.json")["systems"]

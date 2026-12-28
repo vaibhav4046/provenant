@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BRUTAL = ROOT / "results" / "brutal"
-PAGES = ("README.md", "docs/USE_CASES.md", "docs/USE_CASES_CARDS.json", "web/public/use-cases.json")
+PAGES = ("README.md", "RESEARCH.md", "docs/USE_CASES.md", "docs/USE_CASES_CARDS.json", "web/public/use-cases.json")
 # Text that only the unblinded run supports.
 WRONG_RUN = ("38 of 60", "10 of 10", "after_haiku_1.json", "after_haiku_2.json", "every paid market paused")
 QUOTING_PAGE = "docs/USE_CASES.md"
