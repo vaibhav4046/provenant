@@ -35,6 +35,13 @@ def is_local(url: str) -> bool:
     return urlsplit(url).hostname in {"127.0.0.1", "localhost", "::1"}
 
 
+def keep_local_off_the_proxy() -> None:
+    """HTTP libraries send even 127.0.0.1 to HTTP_PROXY unless NO_PROXY lists it. Then note text leaves."""
+    for name in ("NO_PROXY", "no_proxy"):
+        hosts = [h for h in os.environ.get(name, "").split(",") if h]
+        os.environ[name] = ",".join(dict.fromkeys([*hosts, "127.0.0.1", "localhost", "::1"]))
+
+
 def leaves_machine(lane_bases: list[str], embedding_model: str) -> bool:
     """True when note text could reach another machine. LLM_LANES replaces LLM_API_BASE, so every lane counts.
     A lane with no base uses the provider's public address."""
@@ -53,6 +60,7 @@ async def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     for name, value in LOCAL_DEFAULTS.items():
         os.environ.setdefault(name, value)
+    keep_local_off_the_proxy()  # before any HTTP client is made
 
     from provenant.agent import AgentSystem
     from provenant.baselines.vector_rag import VectorRAG

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from brief import leaves_machine  # noqa: E402
+from brief import keep_local_off_the_proxy, leaves_machine  # noqa: E402
 
 from provenant.agent import AgentSystem  # noqa: E402
 from provenant.generator import Generator  # noqa: E402
@@ -122,3 +125,47 @@ def test_notes_stay_on_this_machine_unless_every_model_address_is_local() -> Non
     for spec in ("g=groq/openai/gpt-oss-120b", f"a=openai/m,base={local};b=openai/m,base=https://api.example.com/v1"):
         assert leaves_machine([lane.base for lane in parse_lanes(spec, "openai/m", default_base=local)], "local:x")
     assert leaves_machine([local], "openai/text-embedding-3-small")
+
+
+def _server(seen: list[str]) -> ThreadingHTTPServer:
+    """A tiny stand-in for a model server (or a proxy): it records each path and answers like the API."""
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("content-length", 0)))
+            seen.append(self.path)
+            reply = {"id": "x", "object": "chat.completion", "created": 0, "model": "m", "choices": [
+                {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "ok"}}
+            ], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}  # fmt: skip
+            body = json.dumps(reply).encode()
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+async def test_note_text_does_not_go_to_a_proxy(settings: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    proxied: list[str] = []
+    served: list[str] = []
+    proxy, model = _server(proxied), _server(served)
+    try:
+        for name in ("NO_PROXY", "no_proxy"):
+            monkeypatch.setenv(name, "")  # monkeypatch restores what keep_local_off_the_proxy changes
+        for name in ("HTTP_PROXY", "http_proxy"):
+            monkeypatch.setenv(name, f"http://127.0.0.1:{proxy.server_port}")
+        monkeypatch.setenv("OPENAI_API_KEY", "local-server-no-key")
+        keep_local_off_the_proxy()
+        local = settings.model_copy(update={"llm_api_base": f"http://127.0.0.1:{model.server_port}/v1"})
+        await LLMClient(local).complete([{"role": "user", "content": "private note"}], purpose="generation")
+        assert served and not proxied
+    finally:
+        proxy.shutdown()
+        model.shutdown()
