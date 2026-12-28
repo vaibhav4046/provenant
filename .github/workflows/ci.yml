@@ -50,6 +50,8 @@ jobs:
       - run: uv run --no-sync python scripts/download_dataset.py
       - name: Evaluation gate (replay of recorded local-model answers)
         run: uv run --no-sync python scripts/eval_gate.py
+      - name: The keyword-search baseline still reproduces
+        run: uv run --no-sync python scripts/keyword_baseline.py --check
       - name: The gate must fail on an injected retrieval bug
         run: bash scripts/gate_negative.sh
       - name: The real embedding model still gives the recorded vectors (the replay cannot see that)

@@ -231,7 +231,7 @@ function LoomProof() {
     {
       id: "ab-evidence",
       title: "Hard evidence",
-      text: "One live test: Claude Opus alone caught 0 of 3 sanctions. Claude Haiku with Provenant caught 3 of 3, opened two tickets, and refused to guess on missing court records. On 609 articles, Hit@4 was 78.8 percent for Provenant, 70.3 percent for reranked search, and 58.6 percent for vector RAG. Accuracy was 57.6, 56.8, and 50.6 percent.",
+      text: "One live test: Claude Opus alone caught 0 of 3 sanctions. Claude Haiku with Provenant caught 3 of 3, opened two tickets, and refused to guess on missing court records. On 609 articles, Hit@4 was 78.8 percent for Provenant, 70.3 percent for reranked search, and 58.6 percent for vector RAG. Plain keyword search scored 80.1 percent, a tie with Provenant. Accuracy was 57.6, 56.8, and 50.6 percent.",
     },
     {
       id: "ab-solution",

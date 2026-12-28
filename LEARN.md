@@ -126,3 +126,36 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 5. **What happens with drift?**
    `/drift` reports it. Nothing retrains by itself. A person checks labelled samples first, because a shift in input does not prove a loss of quality.
+
+# LEARN: the keyword baseline (`scripts/keyword_baseline.py`)
+
+## 18. Always race the simplest thing
+
+**Engineer.** The retrieval claim was checked against two vector systems only. BM25, plain keyword scoring over the same 385-word chunks, gets hit@4 80.1% on the 447 questions that have evidence. Provenant gets 78.8%. The paired bootstrap interval of the difference is -1.3 to +4.0 points, so it is a tie. The news questions name their entities, and exact words are what BM25 is good at.
+
+**5-year-old.** You built a fancy machine to find your sock. Your little brother just looked in the drawer and was as quick.
+
+## 19. Compare equal handfuls
+
+**Engineer.** A saved run keeps only the passages the system used, usually 4 for Provenant and 6 for the vector systems. Its "hits@10" is therefore not a top 10. Giving BM25 ten passages against four makes BM25 look much better than it is. With the same number of passages for each question the two tie again (79.9% and 79.6%).
+
+**5-year-old.** If I may take ten sweets and you may take four, counting who got the red one is not fair.
+
+**Why BM25 and not another check?** It needs no model, no GPU and no database, it runs on the downloaded corpus, and it is the baseline a reviewer asks for first. A dense retriever was already measured.
+
+## Ten interview questions
+
+1. **Does your graph retrieval beat keyword search?** No. It ties on hit@4 and beats vector and reranked RAG.
+2. **Then why keep the graph?** For the checked path and the audit log. Say that, not "better search".
+3. **What is BM25?** A score that rewards rare query words appearing often in a short passage.
+4. **What is a paired bootstrap?** Resample the questions with replacement, keeping both scores of each question together, and see how the difference moves.
+5. **Why is an interval that includes zero a tie?** The data does not show which system is ahead.
+6. **Why only 447 of 500 questions?** The others have no evidence sentences, so retrieval cannot be scored on them.
+7. **Why might BM25 do well on this data?** The questions share names and phrases with the articles.
+8. **Where would you expect it to fail?** Paraphrases, synonyms and questions that never name the entity.
+9. **How does CI stop the number going stale?** `--check` recomputes it and compares it with the committed file.
+10. **What was wrong with your first comparison?** It gave the two systems different numbers of passages.
+
+## Your change (make this one yourself)
+
+Add a **hybrid**: merge the BM25 ranking and the saved Provenant passages with reciprocal rank fusion, keep four, and add its hit@4 and interval to `keyword_baseline.json`. Predict the result before you run it. If it does not beat BM25 alone, write that down.
