@@ -10,7 +10,8 @@ Command: `bash scripts/agent_eval.sh`. Public dataset MultiHop-RAG.
 
 | Score | Current pipeline (graph) | pgvector, no agent | LangGraph agent |
 |---|---|---|---|
-| Correct | 52.0% | 51.0% | 54.0% |
+| Correct, lenient (official rule: one shared word) | 52.0% | 51.0% | 54.0% |
+| Correct, strict (exact match) | 49.0% | 47.0% | 46.0% |
 | Right evidence in the top 4 | 79.8% | 64.0% | 57.3% |
 | Citations that point to a record | 48.9% | 43.0% | 39.4% |
 | Questions answered | 92 | 93 | 94 |
@@ -22,14 +23,16 @@ Command: `bash scripts/agent_eval.sh`. Public dataset MultiHop-RAG.
 
 Dumb baselines, the same answer to every question: 'Yes' 32.0%, 'No' 20.0%, 'Insufficient information.' 11.0%.
 
-- Agent minus provenant_hydradb: +2.0 points (95% CI -6.0 to +10.0).
-- Agent minus pgvector_rag: +3.0 points (95% CI -2.0 to +9.0).
+- Agent minus provenant_hydradb, lenient: +2.0 points (95% CI -6.0 to +10.0).
+- Agent minus provenant_hydradb, strict: -3.0 points (95% CI -11.0 to +5.0).
+- Agent minus pgvector_rag, lenient: +3.0 points (95% CI -2.0 to +9.0).
+- Agent minus pgvector_rag, strict: -1.0 points (95% CI -7.0 to +5.0).
 
 ## 2. Consistency (N = 40)
 
 Command: `python scripts/consistency.py`. Same records each time.
 
-| Test | Same answer | Correct |
+| Test | Same answer | Correct (lenient) |
 |---|---|---|
 | First answer | - | 20/40 |
 | Asked again, same order | 40/40 | 20/40 |
@@ -57,6 +60,17 @@ Command: `python scripts/train_reranker.py`. Machine: cloud container: Linux x86
 | mrr@10 | 0.612 | 0.491 | 0.698 |
 | map@10 | 0.306 | 0.234 | 0.338 |
 
+Only the 35 questions whose evidence sentences training never saw:
+
+| Score | BM25 | Public model | Fine-tuned |
+|---|---|---|---|
+| hits@4 | 0.971 | 0.886 | 0.943 |
+| hits@10 | 0.971 | 0.943 | 0.971 |
+| mrr@10 | 0.691 | 0.698 | 0.759 |
+| map@10 | 0.443 | 0.385 | 0.452 |
+
+All questions:
+
 - Fine-tuned minus BM25, hits@4: +0.053 (could be chance).
 - Fine-tuned minus BM25, hits@10: -0.013 (could be chance).
 - Fine-tuned minus BM25, mrr@10: +0.086 (a real difference).
@@ -72,6 +86,10 @@ Command: `python scripts/retrieval_eval.py`.
 | Vectors | 61.3% | 46.4% | 35.1 | 0.0017 |
 | Hybrid | 75.3% | 57.6% | 36.2 | 0.0018 |
 | Hybrid plus fine-tuned reranker | 84.7% | 58.3% | 1191.1 | 0.057 |
+
+- Vectors minus keywords, top 4: -18.0 points (95% CI -26.7 to -9.3, a real difference).
+- Hybrid minus keywords, top 4: -4.0 points (95% CI -10.0 to +2.7, could be chance).
+- Hybrid plus reranker minus keywords, top 4: +5.3 points (95% CI -1.3 to +12.0, could be chance).
 
 ## 6. Why answers were wrong
 
@@ -92,7 +110,7 @@ Command: `python scripts/schema_eval.py`.
 | Score | Asked in words | Forced by the schema |
 |---|---|---|
 | Valid JSON with the right fields | 0/30 | 30/30 |
-| Correct, and readable by a program | 0/30 | 14/30 |
+| Correct (lenient), and readable by a program | 0/30 | 14/30 |
 
 ## 8. Data pipeline
 

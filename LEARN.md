@@ -92,6 +92,12 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
 
 **5-year-old.** Compose is setting one table. Kubernetes is a waiter who sets a new plate when one falls.
 
+## 16. A score is only as good as its rule
+
+**Engineer.** The official MultiHop-RAG rule counts an answer as correct when it shares one word with the gold answer. Exact match gives a different order of the three systems here. So report both, and claim no winner when they disagree.
+
+**5-year-old.** If saying one right word wins the sticker, a long answer wins too often.
+
 ## Five interview questions
 
 1. **Why did you write the agent loop twice?**
@@ -104,7 +110,7 @@ Each part has two explanations: one for an AI engineer and one for a 5-year-old.
    A change in model quality, because CI replays recorded answers. It catches changes in retrieval, prompts, parsing, citations and scoring. A new model needs a new recording and a review of the numbers.
 
 4. **Why is the reranker test split not fully clean?**
-   No test question is in training, but the same articles answer many questions. So the report also gives the 35 questions whose evidence sentences training never saw. BM25 already does very well on those, so they are not harder, and the fine-tuned gain there is small. Say both numbers.
+   No test question is in training, but the same articles answer many questions. So the report also gives the 35 questions whose evidence sentences training never saw. On those, the fine-tuned model is worse than BM25 in the top 4. It is better only in the order of the results. Say both numbers.
 
 5. **What happens with drift?**
    `/drift` reports it. Nothing retrains by itself. A person checks labelled samples first, because a shift in input does not prove a loss of quality.

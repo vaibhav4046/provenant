@@ -1,0 +1,7 @@
+# HydraDB image latest (v0.6.0). Stopped by hand. The reranker training shared the CPU from about article 50.
+  loaded 25/609 articles (41s)
+  loaded 50/609 articles (192s)
+  loaded 75/609 articles (472s)
+  loaded 100/609 articles (827s)
+  loaded 125/609 articles (1452s)
+  loaded 150/609 articles (2197s)

@@ -58,7 +58,8 @@ def build() -> str:
         "|---|---|---|---|",
     ]
     for label, key, fmt in (
-        ("Correct", "official", pct),
+        ("Correct, lenient (official rule: one shared word)", "official", pct),
+        ("Correct, strict (exact match)", "em", pct),
         ("Right evidence in the top 4", "hits@4", pct),
         ("Citations that point to a record", "citation_integrity", pct),
         ("Questions answered", "answered", str),
@@ -73,11 +74,12 @@ def build() -> str:
     fixed = ", ".join(f"'{k}' {pct(v)}" for k, v in cmp["fixed_answer_baselines"].items())
     lines += [f"Dumb baselines, the same answer to every question: {fixed}.", ""]
     for name, d in cmp["agent_minus"].items():
-        o = d["official"]
-        lines.append(
-            f"- Agent minus {name}: {o['delta'] * 100:+.1f} points "
-            f"(95% CI {o['ci_low'] * 100:+.1f} to {o['ci_high'] * 100:+.1f})."
-        )
+        for rule, key in (("lenient", "official"), ("strict", "em")):
+            o = d[key]
+            lines.append(
+                f"- Agent minus {name}, {rule}: {o['delta'] * 100:+.1f} points "
+                f"(95% CI {o['ci_low'] * 100:+.1f} to {o['ci_high'] * 100:+.1f})."
+            )
     n = con["questions"]
     lines += [
         "",
@@ -85,7 +87,7 @@ def build() -> str:
         "",
         "Command: `python scripts/consistency.py`. Same records each time.",
         "",
-        "| Test | Same answer | Correct |",
+        "| Test | Same answer | Correct (lenient) |",
         "|---|---|---|",
         f"| First answer | - | {con['correct_first']}/{n} |",
         f"| Asked again, same order | {con['same_answer_same_order']}/{n} | {con['correct_again']}/{n} |",
@@ -120,7 +122,20 @@ def build() -> str:
             f"| {metric} | " + " | ".join(f"{rr['test'][s][metric]:.3f}" for s in ("bm25", "pretrained", "finetuned"))
             + " |"
         )  # fmt: skip
-    lines += [""]
+    lines += [
+        "",
+        f"Only the {rr['unseen_evidence_questions']} questions whose evidence sentences training never saw:",
+        "",
+        "| Score | BM25 | Public model | Fine-tuned |",
+        "|---|---|---|---|",
+    ]
+    for metric in ("hits@4", "hits@10", "mrr@10", "map@10"):
+        unseen = rr["test_unseen_evidence"]
+        lines.append(
+            f"| {metric} | " + " | ".join(f"{unseen[s][metric]:.3f}" for s in ("bm25", "pretrained", "finetuned"))
+            + " |"
+        )  # fmt: skip
+    lines += ["", "All questions:", ""]
     for metric, d in rr["finetuned_minus"]["bm25"].items():
         sure = "a real difference" if d["ci_low"] > 0 or d["ci_high"] < 0 else "could be chance"
         lines.append(f"- Fine-tuned minus BM25, {metric}: {d['delta']:+.3f} ({sure}).")
@@ -147,6 +162,14 @@ def build() -> str:
         lines.append(
             f"| {label} | {pct(r['hits@4'])} | {pct(r['recall@10'])} | {r['p95_ms']} | {r['vm_usd_per_1000_queries']} |"
         )
+    lines.append("")
+    for key, label in (("dense", "Vectors"), ("hybrid", "Hybrid"), ("hybrid_rerank", "Hybrid plus reranker")):
+        d = ret["minus_bm25"][key]["hits@4"]
+        sure = "a real difference" if d["ci_low"] > 0 or d["ci_high"] < 0 else "could be chance"
+        lines.append(
+            f"- {label} minus keywords, top 4: {d['delta'] * 100:+.1f} points "
+            f"(95% CI {d['ci_low'] * 100:+.1f} to {d['ci_high'] * 100:+.1f}, {sure})."
+        )
     lines += ["", "## 6. Why answers were wrong", "", "Command: `python scripts/failure_analysis.py`.", ""]
     lines += ["| Class | Current pipeline | pgvector, no agent | Agent |", "|---|---|---|---|"]
     for key, label in (
@@ -168,7 +191,7 @@ def build() -> str:
         "|---|---|---|",
         f"| Valid JSON with the right fields | {sch['asked']['valid_schema']}/{n_sch} | "
         f"{sch['forced']['valid_schema']}/{n_sch} |",
-        "| Correct, and readable by a program | "
+        "| Correct (lenient), and readable by a program | "
         f"{sch['asked']['correct']}/{n_sch} | {sch['forced']['correct']}/{n_sch} |",
         "",
         "## 8. Data pipeline",
@@ -201,9 +224,11 @@ def readme_block() -> str:
         START,
         "| What was measured | Result | Command |",
         "|---|---|---|",
-        f"| Correct, {n} questions: current pipeline / no agent / agent | {pct(s['provenant_hydradb']['official'])} / "
-        f"{pct(s['pgvector_rag']['official'])} / {pct(s['langgraph_agent']['official'])} "
-        "| `bash scripts/agent_eval.sh` |",
+        f"| Correct, lenient rule, {n} questions: current pipeline / no agent / agent | "
+        f"{pct(s['provenant_hydradb']['official'])} / {pct(s['pgvector_rag']['official'])} / "
+        f"{pct(s['langgraph_agent']['official'])} | `bash scripts/agent_eval.sh` |",
+        f"| Correct, strict rule (exact match), same order | {pct(s['provenant_hydradb']['em'])} / "
+        f"{pct(s['pgvector_rag']['em'])} / {pct(s['langgraph_agent']['em'])} | the same command |",
         f"| Dumb baseline: answer '{best_fixed[0]}' every time | {pct(best_fixed[1])} | the same command |",
         f"| Right evidence in top 4: keywords / vectors / hybrid + reranker | {pct(ret['bm25']['hits@4'])} / "
         f"{pct(ret['dense']['hits@4'])} / {pct(ret['hybrid_rerank']['hits@4'])} "

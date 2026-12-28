@@ -35,7 +35,7 @@ The other two answers wait as tickets. A person must sign each one.
 
 ## Engineering track: agent, evaluation, serving
 
-**Problem.** A system that answers from documents can be wrong in ways that nobody sees. The search misses a page. The model invents an answer. A change makes it worse. This part measures each of these next to a simple baseline, and CI stops a worse change.
+**Problem.** A system that answers from documents can be wrong in ways that nobody sees. The search misses a page. The model invents an answer. A change makes it worse. This part measures each of these next to a simple baseline. CI stops a worse change to the pgvector search and the agent.
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,8 @@ flowchart LR
     A --> L
     L --> S[one scorer and citation check]
     S --> R[scorecard]
-    S --> E{CI gate: worse than baseline?}
+    C --> E{CI gate: worse than baseline?}
+    A --> E
     P --> API[FastAPI: rerank and search]
     API --> K[Compose, Kubernetes, Azure code]
 ```
@@ -70,7 +71,8 @@ It runs the new tests and replays the recorded model answers through the real re
 <!-- SCORE:START -->
 | What was measured | Result | Command |
 |---|---|---|
-| Correct, 100 questions: current pipeline / no agent / agent | 52.0% / 51.0% / 54.0% | `bash scripts/agent_eval.sh` |
+| Correct, lenient rule, 100 questions: current pipeline / no agent / agent | 52.0% / 51.0% / 54.0% | `bash scripts/agent_eval.sh` |
+| Correct, strict rule (exact match), same order | 49.0% / 47.0% / 46.0% | the same command |
 | Dumb baseline: answer 'Yes' every time | 32.0% | the same command |
 | Right evidence in top 4: keywords / vectors / hybrid + reranker | 79.3% / 61.3% / 84.7% | `python scripts/retrieval_eval.py` |
 | Same answer after the records change order | 34/40 | `python scripts/consistency.py` |
@@ -83,7 +85,7 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 
 | Job | Command |
 |---|---|
-| Ask a list of questions about your own notes, with sources | `python scripts/brief.py --notes ~/notes --questions q.txt` |
+| Ask a list of questions about your own notes, with citation checks | `python scripts/brief.py --notes ~/notes --questions q.txt` |
 | Redo the whole model comparison (hours on a CPU) | `bash scripts/agent_eval.sh` |
 | Train and measure the reranker | `python scripts/train_reranker.py` |
 | Build and test the data warehouse | `bash data_pipeline/run.sh` |
@@ -93,7 +95,11 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 **Limits**
 
 - The model is Qwen2.5 1.5B on 4 CPU cores. A larger model gives other numbers. No number here is a promise about another model.
-- The comparison uses 100 questions. A difference of a few points can be chance; the scorecard gives the intervals.
+- The comparison uses 100 questions. A difference of a few points can be chance. The scorecard gives the intervals.
+- The official scoring rule is lenient: one shared word counts. With exact match the order of the three systems changes. No ranking of them is supported.
+- Keywords against hybrid plus reranker in the top 4 can also be chance.
+- The gate does not cover the current graph pipeline, the keyword search or the reranker.
+- Many answers have no citation. The notes report then says so and names what it searched.
 - The agent and the current pipeline use different retrieval. The control (same retrieval as the agent, no agent) is the fair test of the agent.
 - A citation that points to a record does not prove that the answer is right.
 - The notes test uses simulated notes and questions that the code author wrote. It is an acceptance test, not a benchmark.

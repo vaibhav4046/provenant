@@ -54,7 +54,7 @@ uv run --no-sync python scripts/brief.py --notes examples/notes_sim/notes --ques
 cat .local/brief.md
 ```
 
-Say: "The notes are simulated. Each answer names its file. The second question has no answer in the notes, so look at what the model does." Then show the scorecard:
+Say: "The notes are simulated. An answer with a citation names its file. An answer without one says so. The second question has no answer in the notes." Then show the scorecard:
 
 ```bash
 cat results/SCORECARD.md

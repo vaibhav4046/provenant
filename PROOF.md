@@ -33,7 +33,7 @@ The earlier run was on the owner's laptop. This work ran in a cloud container. T
 | Value | Laptop | Cloud container |
 |---|---|---|
 | Text chunks | 3365 (`results/agent/pgvector.json`) | 3365 (`results/agent/cloud-qwen2.5-1.5b/pgvector.json`) |
-| Graph entities and name tokens | 21,576 and 52,956 (README) | 21,576 and 52,956 (log of `scripts/ingest.py`) |
+| Graph entities and name tokens | 21,576 and 52,956 (README) | 21,576 and 52,956 (`results/graph_load/hydradb-0.5.0.txt`) |
 | Graph retrieval against the committed baseline | `results/perf/baseline.json` | `pytest tests/test_graph_store_perf.py -k live` passed (needs a loaded HydraDB; CI skips it) |
 
 `results/agent/pgvector.json` is the laptop file. It was not changed. No model answer of the laptop run was in
@@ -49,7 +49,10 @@ the repository, so no laptop model number is reported here.
 | The cost estimate left out the load balancer and two public IP addresses | Added. The total changed from 18.63 to 44.18 USD a month. |
 | The comparison script could score an incomplete run | It stops |
 | No comparison and no reranker report were committed | Run and committed |
-| `latest` HydraDB image loaded the corpus very slowly | Pinned to 0.5.0 |
+| `latest` HydraDB image loaded the corpus very slowly | Pinned to 0.5.0. Logs: `results/graph_load/`. |
+| A second AI review found: notes could reach a hosted model through `LLM_LANES` | The guard checks every model address |
+| The same review found: "correct" was shown only with a lenient rule | Lenient and strict scores are both shown |
+| The same review found: the gate did not check temperature or token limit | It fails when they differ from the recording |
 
 ## Not done
 
@@ -57,4 +60,5 @@ the repository, so no laptop model number is reported here.
 - No hosted trace or evaluation service (it needs a login). No model as judge.
 - No larger model and no GPU. No claim about quality with another model.
 - No screen recording of the new parts. `DEMO.md` is the script for one.
-- The work has no second human reviewer.
+- The work has no human reviewer. A second AI agent read the diff once. It did not run the models or the gate.
+- The evaluation gate does not cover the current graph pipeline, the keyword search or the reranker.
