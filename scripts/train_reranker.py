@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import platform
 import random
 import sys
 import time
@@ -139,6 +141,7 @@ def main() -> int:
     report: dict[str, Any] = {
         "data": "MultiHop-RAG (public)",
         "device": "cpu",
+        "machine": os.environ.get("RUN_MACHINE") or f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
         "base_model": BASE_MODEL,
         "train_questions": len(train),
         "train_pairs": len(pairs),
@@ -162,6 +165,8 @@ def main() -> int:
 
     mlflow.set_tracking_uri(f"sqlite:///{(ROOT / '.local' / 'mlflow.db').as_posix()}")
     (ROOT / ".local").mkdir(exist_ok=True)
+    if mlflow.get_experiment_by_name("provenant-reranker") is None:  # keep artifacts out of the repo root
+        mlflow.create_experiment("provenant-reranker", artifact_location=(ROOT / ".local" / "mlartifacts").as_uri())
     mlflow.set_experiment("provenant-reranker")
     with mlflow.start_run():
         mlflow.log_params({k: report[k] for k in ("base_model", "train_pairs", "epochs", "candidates", "device")})

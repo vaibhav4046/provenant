@@ -1,0 +1,101 @@
+{
+  "data": "MultiHop-RAG (public)",
+  "device": "cpu",
+  "machine": "cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU",
+  "base_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "train_questions": 400,
+  "train_pairs": 2394,
+  "test_questions": 150,
+  "candidates": "BM25 top-20",
+  "epochs": 1,
+  "train_seconds": 1381.4,
+  "loss_first_20_mean": 0.8699,
+  "loss_last_20_mean": 0.5477,
+  "test": {
+    "bm25": {
+      "hits@4": 0.7933,
+      "hits@10": 0.9133,
+      "mrr@10": 0.6116,
+      "map@10": 0.3059
+    },
+    "pretrained": {
+      "hits@4": 0.64,
+      "hits@10": 0.8667,
+      "mrr@10": 0.4909,
+      "map@10": 0.2341
+    },
+    "finetuned": {
+      "hits@4": 0.8467,
+      "hits@10": 0.9,
+      "mrr@10": 0.698,
+      "map@10": 0.3383
+    }
+  },
+  "unseen_evidence_questions": 35,
+  "test_unseen_evidence": {
+    "bm25": {
+      "hits@4": 0.9714,
+      "hits@10": 0.9714,
+      "mrr@10": 0.6905,
+      "map@10": 0.4433
+    },
+    "pretrained": {
+      "hits@4": 0.8857,
+      "hits@10": 0.9429,
+      "mrr@10": 0.6979,
+      "map@10": 0.3853
+    },
+    "finetuned": {
+      "hits@4": 0.9429,
+      "hits@10": 0.9714,
+      "mrr@10": 0.7595,
+      "map@10": 0.4523
+    }
+  },
+  "finetuned_minus": {
+    "bm25": {
+      "hits@4": {
+        "delta": 0.0533,
+        "ci_low": -0.0133,
+        "ci_high": 0.12
+      },
+      "hits@10": {
+        "delta": -0.0133,
+        "ci_low": -0.0533,
+        "ci_high": 0.0267
+      },
+      "mrr@10": {
+        "delta": 0.0864,
+        "ci_low": 0.0242,
+        "ci_high": 0.1494
+      },
+      "map@10": {
+        "delta": 0.0324,
+        "ci_low": 0.0028,
+        "ci_high": 0.0616
+      }
+    },
+    "pretrained": {
+      "hits@4": {
+        "delta": 0.2067,
+        "ci_low": 0.1267,
+        "ci_high": 0.2867
+      },
+      "hits@10": {
+        "delta": 0.0333,
+        "ci_low": -0.02,
+        "ci_high": 0.0867
+      },
+      "mrr@10": {
+        "delta": 0.2071,
+        "ci_low": 0.1393,
+        "ci_high": 0.2742
+      },
+      "map@10": {
+        "delta": 0.1042,
+        "ci_low": 0.0739,
+        "ci_high": 0.1352
+      }
+    }
+  }
+}
