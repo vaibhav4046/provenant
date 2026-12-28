@@ -85,3 +85,8 @@ infra/**/.terraform/
 brief.md
 *.state.jsonl
 results/agent/my-run/
+
+# downloaded sanctions lists (fetched, not committed)
+data/screening/current/
+# audit logs and timestamp proofs of your own checks
+artifacts/screening/

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+httpx
+pydantic
+pydantic-settings
+python-dotenv
+numpy
+rapidfuzz
+filelock
+mcp
+opentimestamps-client

@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --frozen --extra dev --extra agent
+      - run: uv sync --frozen --extra dev --extra agent --extra screen
       - run: uv run --no-sync ruff check src scripts tests
       - name: mypy (the Phase 5 modules)
         run: >-
@@ -97,6 +97,27 @@ jobs:
       - run: terraform -chdir=infra/azure fmt -check
       - run: terraform -chdir=infra/azure init -backend=false -input=false
       - run: terraform -chdir=infra/azure validate
+
+  # The product a user runs: its committed accuracy numbers, its container and its web page.
+  screening:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --extra screen
+      - name: Accuracy numbers reproduce from the saved lists and company sample
+        run: uv run --no-sync python scripts/screen_eval.py --check
+      - name: One command starts it, and it downloads today's official lists
+        run: |
+          docker compose -f deploy/screening/compose.yml up --build -d
+          for i in $(seq 90); do curl -sf http://127.0.0.1:8350/api/status && break; sleep 3; done
+          curl -sf http://127.0.0.1:8350/api/screen -H 'content-type: application/json' \
+            -d '{"name":"Sberbank"}' | tee out.json
+          grep -q '"verdict":"STRONG MATCH"' out.json || { docker compose -f deploy/screening/compose.yml logs; exit 1; }
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - name: Use the page as a person does, with axe on each state
+        run: cd web && npm ci && node scripts/axe-screening.mjs
 
   image:
     runs-on: ubuntu-latest

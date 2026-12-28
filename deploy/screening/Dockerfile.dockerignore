@@ -1,0 +1,4 @@
+*
+!deploy/screening/requirements.txt
+!src/provenant
+**/__pycache__

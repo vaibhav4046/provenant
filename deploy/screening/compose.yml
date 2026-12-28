@@ -1,0 +1,22 @@
+# One command, from the repository root:
+#   docker compose -f deploy/screening/compose.yml up --build
+# Then open http://127.0.0.1:8350. The first start downloads the official lists (about 80 MB).
+# To get new list versions:  docker compose -f deploy/screening/compose.yml run --rm screen python -m provenant.sanctions fetch
+# and restart. The page has no login: it is published to this machine only.
+name: sanctions-check
+services:
+  screen:
+    build: {context: ../.., dockerfile: deploy/screening/Dockerfile}
+    ports:
+      - "127.0.0.1:8350:8350"
+    volumes:
+      - lists:/app/data
+      - records:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8350/api/status')"]
+      interval: 5s
+      retries: 60
+    restart: unless-stopped
+volumes:
+  lists:
+  records:

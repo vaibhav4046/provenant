@@ -14,9 +14,9 @@ fi
 # -h 127.0.0.1: the image restarts once during setup, and only the final server listens on TCP.
 for _ in $(seq 60); do docker exec pv-postgres pg_isready -q -h 127.0.0.1 -U provenant && break; sleep 1; done
 
-uv sync --frozen --extra dev --extra agent
+uv sync --frozen --extra dev --extra agent --extra screen
 uv run --no-sync python scripts/download_dataset.py > /dev/null
-uv run --no-sync pytest -q tests/test_agent.py tests/test_prompts.py tests/test_eval_gate.py tests/test_reranker.py tests/test_notes.py
+uv run --no-sync pytest -q tests/test_agent.py tests/test_prompts.py tests/test_eval_gate.py tests/test_reranker.py tests/test_notes.py tests/test_sanctions.py
 
 echo "== Evaluation gate (must pass) =="
 uv run --no-sync python scripts/eval_gate.py
