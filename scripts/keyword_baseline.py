@@ -31,6 +31,17 @@ from provenant.rerank.bm25 import BM25  # noqa: E402
 
 OUT = ROOT / "results" / "retrieval" / "keyword_baseline.json"
 SYSTEMS = ("provenant_hydradb", "vector_rag", "vector_rerank_rag")
+# The configuration of the reported run. The files also hold later rows from other configurations.
+MAIN_FINGERPRINT = {
+    "provenant_hydradb": "8f1dd99bc88a7848",
+    "vector_rag": "6f2e95e776c7064e",
+    "vector_rerank_rag": "d8ef562826bdda86",
+}
+
+
+def main_rows(lines: list[str], fingerprint: str) -> dict:  # type: ignore[type-arg]
+    """The rows of one run by question id. A later row from the same run replaces an earlier one."""
+    return {r["qid"]: r for r in map(json.loads, lines) if r["fingerprint"] == fingerprint}
 
 
 def measure() -> dict:  # type: ignore[type-arg]
@@ -49,7 +60,7 @@ def measure() -> dict:  # type: ignore[type-arg]
     }
     for name in SYSTEMS:
         lines = (ROOT / "results" / "runs" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
-        rows = {r["qid"]: r for r in map(json.loads, lines)}
+        rows = main_rows(lines, MAIN_FINGERPRINT[name])
         used = [[c["text"] for c in rows[g.qid]["answer"]["context"] if c["kind"] == "passage"] for g in asked]
         theirs4 = [retrieval_scores(passages, f)["hits@4"] for passages, f in zip(used, facts, strict=True)]
         # every list here is 6 long at most, so hits@10 means "anywhere in what was handed over"

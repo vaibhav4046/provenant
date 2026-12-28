@@ -222,7 +222,7 @@ def list_packs(enabled: frozenset[str] | None = None) -> list[dict[str, Any]]:
     ]
 
 
-def pack_settings(tenant: str = "default", path: Path = PACK_CONFIG_FILE) -> dict[str, Any]:
+def pack_settings(tenant: str = "default", path: Path | None = None) -> dict[str, Any]:
     """Evidence kwargs for one tenant from policies/packs.json (see policies/packs.example.json).
 
     Missing file = the default-on packs, no vendor lists. Shape: {"default": {...}, "tenants": {"<id>": {...}}};
@@ -230,6 +230,7 @@ def pack_settings(tenant: str = "default", path: Path = PACK_CONFIG_FILE) -> dic
     "critical_vendors" (POL-011), "ict_providers" (POL-018), "accountable_owner" (POL-024, POL-027).
     'core' can not be disabled; an unknown pack id raises PolicyError.
     """
+    path = path or PACK_CONFIG_FILE  # read at call time, so that a caller can redirect it
     cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     t = {**cfg.get("default", {}), **cfg.get("tenants", {}).get(tenant, {})}
     known = {p.pack_id for p in PACKS}
@@ -465,15 +466,14 @@ def load_custom_rules(folder: Path) -> tuple[Rule, ...]:
     return tuple(out)
 
 
-def set_pack_enabled(
-    pack_id: str, enabled: bool, tenant: str = "default", path: Path = PACK_CONFIG_FILE
-) -> dict[str, Any]:
+def set_pack_enabled(pack_id: str, enabled: bool, tenant: str = "default", path: Path | None = None) -> dict[str, Any]:
     """Enable or disable a non-core policy pack for a tenant and persist to `policies/packs.json`."""
     known = {p.pack_id for p in PACKS}
     if pack_id not in known:
         raise PolicyError(f"unknown policy pack: {pack_id}")
     if pack_id == "core" and not enabled:
         raise PolicyError("the core pack (POL-001..006) can not be disabled")
+    path = path or PACK_CONFIG_FILE
     cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     cfg.setdefault("default", {})
     cfg.setdefault("tenants", {})
@@ -495,7 +495,7 @@ def set_pack_enabled(
     else:
         section.pop("disabled", None)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8", newline="\n")
     return pack_settings(tenant, path)
 
 
