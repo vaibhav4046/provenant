@@ -23,6 +23,7 @@ The scores are in [`results/SCORECARD.md`](results/SCORECARD.md), which `python 
 | Data pipeline with tests (dbt, DuckDB) | `data_pipeline/`, `results/pipeline/report.md` | `bash data_pipeline/run.sh --check` |
 | Retrieval against a keyword baseline, p95 latency, cost | `results/retrieval/report.json` | `python scripts/retrieval_eval.py` |
 | Structured output with a schema check | `scripts/schema_eval.py`, `schema.json` in the run folder | `python scripts/schema_eval.py --check` |
+| A second, larger model on 40 of the same questions | `results/agent/cloud-qwen2.5-7b/`, `model_compare.json` | `python scripts/model_compare.py --check` |
 | Consistency of answers | `scripts/consistency.py`, `consistency.json` | `python scripts/consistency.py --check` |
 | Report over your own notes, resumable | `scripts/brief.py`, `tests/test_notes.py`, `results/notes/` | `python scripts/notes_eval.py --check` |
 
@@ -74,7 +75,7 @@ Still open: the older videos in `docs/media/` show the judge's halt grade as hal
 
 - No cloud deployment and no live link. The rules of this work do not allow it.
 - No hosted trace or evaluation service (it needs a login). No model as judge.
-- No larger model and no GPU. No claim about quality with another model.
+- No GPU. The 7B run has 40 questions and unclean timings. No claim about models that were not run.
 - No screen recording of the new parts. `DEMO.md` is the script for one.
 - The work has no human reviewer. Two AI agents reviewed it. Neither ran the language models.
 - The evaluation gate does not cover the current graph pipeline, the keyword search or the reranker.

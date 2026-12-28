@@ -1,0 +1,86 @@
+{
+  "questions": 40,
+  "small_model": "Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server",
+  "large_model": "Qwen2.5-7B-Instruct, Q4_K_M GGUF, llama.cpp server",
+  "machine": "cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU",
+  "systems": {
+    "provenant_hydradb": {
+      "small": {
+        "official": 0.575,
+        "em": 0.55,
+        "citation_integrity": 0.5278,
+        "latency_p50_s": 29.3
+      },
+      "large": {
+        "official": 0.575,
+        "em": 0.575,
+        "citation_integrity": 1.0,
+        "latency_p50_s": 108.8
+      },
+      "large_minus_small": {
+        "official": {
+          "delta": 0.0,
+          "ci_low": -0.175,
+          "ci_high": 0.15
+        },
+        "em": {
+          "delta": 0.025,
+          "ci_low": -0.15,
+          "ci_high": 0.2
+        }
+      }
+    },
+    "pgvector_rag": {
+      "small": {
+        "official": 0.575,
+        "em": 0.525,
+        "citation_integrity": 0.3784,
+        "latency_p50_s": 23.4
+      },
+      "large": {
+        "official": 0.575,
+        "em": 0.575,
+        "citation_integrity": 1.0,
+        "latency_p50_s": 94.0
+      },
+      "large_minus_small": {
+        "official": {
+          "delta": 0.0,
+          "ci_low": -0.175,
+          "ci_high": 0.175
+        },
+        "em": {
+          "delta": 0.05,
+          "ci_low": -0.125,
+          "ci_high": 0.25
+        }
+      }
+    },
+    "langgraph_agent": {
+      "small": {
+        "official": 0.575,
+        "em": 0.475,
+        "citation_integrity": 0.3684,
+        "latency_p50_s": 48.9
+      },
+      "large": {
+        "official": 0.625,
+        "em": 0.6,
+        "citation_integrity": 1.0,
+        "latency_p50_s": 127.6
+      },
+      "large_minus_small": {
+        "official": {
+          "delta": 0.05,
+          "ci_low": -0.1,
+          "ci_high": 0.2
+        },
+        "em": {
+          "delta": 0.125,
+          "ci_low": -0.05,
+          "ci_high": 0.3
+        }
+      }
+    }
+  }
+}

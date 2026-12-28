@@ -216,6 +216,19 @@ def build() -> str:
     return "\n".join(lines) + "\n"
 
 
+def larger_model_row() -> list[str]:
+    if not MODELS.exists():
+        return []
+    m = json.loads(MODELS.read_text(encoding="utf-8"))
+    a = m["systems"]["langgraph_agent"]
+    return [
+        f"| Agent with a 7B model, same {m['questions']} questions: strict correct / valid citations "
+        f"(1.5B in brackets) | {pct(a['large']['em'])} ({pct(a['small']['em'])}) / "
+        f"{pct(a['large']['citation_integrity'])} ({pct(a['small']['citation_integrity'])}) "
+        "| `python scripts/model_compare.py` |"
+    ]
+
+
 def larger_model() -> list[str]:
     """The block for the second model. Empty until that run is complete and committed."""
     if not MODELS.exists():
@@ -230,8 +243,9 @@ def larger_model() -> list[str]:
         f"Small: {m['small_model']}. Large: {m['large_model']}.",
         "Other work ran on the machine during parts of the large run, so read its seconds as too high.",
         "",
-        "| System | Lenient: small / large | Strict: small / large | Median seconds: small / large |",
-        "|---|---|---|---|",
+        "| System | Lenient: small / large | Strict: small / large | Valid citations: small / large | "
+        "Median seconds: small / large |",
+        "|---|---|---|---|---|",
     ]
     labels = {"provenant_hydradb": "Current pipeline", "pgvector_rag": "pgvector, no agent", "langgraph_agent": "Agent"}
     for key, label in labels.items():
@@ -239,6 +253,7 @@ def larger_model() -> list[str]:
         lines.append(
             f"| {label} | {pct(s['small']['official'])} / {pct(s['large']['official'])} | "
             f"{pct(s['small']['em'])} / {pct(s['large']['em'])} | "
+            f"{pct(s['small']['citation_integrity'])} / {pct(s['large']['citation_integrity'])} | "
             f"{s['small']['latency_p50_s']} / {s['large']['latency_p50_s']} |"
         )
     lines.append("")
@@ -278,6 +293,7 @@ def readme_block() -> str:
         "| `python scripts/consistency.py` |",
         f"| Simulated notes, correct: one search / agent | {notes['plain']['correct']}/{notes['plain']['questions']} / "
         f"{notes['agent']['correct']}/{notes['agent']['questions']} | `python scripts/notes_eval.py` |",
+        *larger_model_row(),
         "",
         f"Model: {cmp['run']['model']}. Machine: {cmp['run']['machine']}. All scores: `results/SCORECARD.md`.",
         END,

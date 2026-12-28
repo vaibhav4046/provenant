@@ -79,6 +79,7 @@ It runs the new tests and replays the recorded model answers through the real re
 | Right evidence in top 4: keywords / vectors / hybrid + reranker | 79.3% / 61.3% / 84.7% | `python scripts/retrieval_eval.py` |
 | Same answer after the records change order | 34/40 | `python scripts/consistency.py` |
 | Simulated notes, correct: one search / agent | 20/24 / 20/24 | `python scripts/notes_eval.py` |
+| Agent with a 7B model, same 40 questions: strict correct / valid citations (1.5B in brackets) | 60.0% (47.5%) / 100.0% (36.8%) | `python scripts/model_compare.py` |
 
 Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud container: Linux x86_64, 4 CPU cores (Xeon 2.3 GHz), no GPU. All scores: `results/SCORECARD.md`.
 <!-- SCORE:END -->
@@ -96,7 +97,8 @@ Model: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Machine: cloud cont
 
 **Limits**
 
-- The model is Qwen2.5 1.5B on 4 CPU cores. A larger model gives other numbers. No number here is a promise about another model.
+- The main run uses Qwen2.5 1.5B on 4 CPU cores. A 7B model ran on 40 of the same questions. Its accuracy gain can be chance. Its citations were far better, and it was several times slower.
+- Other work ran on the machine during parts of the 7B run, so its seconds are too high.
 - The comparison uses 100 questions. A difference of a few points can be chance. The scorecard gives the intervals.
 - The official scoring rule is lenient: one shared word counts. With exact match the order of the three systems changes. No ranking of them is supported.
 - Keywords against hybrid plus reranker in the top 4 can also be chance.

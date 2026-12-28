@@ -123,3 +123,19 @@ Command: `bash data_pipeline/run.sh`. 22 of 23 data tests pass, 1 warns. 1657 of
 
 - HNSW index recall at 20 against exact search: 99.0% (200 queries, 3365 chunks).
 - Azure estimate: 44.18 USD a month (read 2026-12-28). Not deployed.
+
+## 10. A larger model on 40 of the same questions
+
+Commands: `MODEL_SIZE=7b SAMPLE=40 bash scripts/agent_eval.sh`, then `python scripts/model_compare.py`.
+Small: Qwen2.5-1.5B-Instruct, Q4_K_M GGUF, llama.cpp server. Large: Qwen2.5-7B-Instruct, Q4_K_M GGUF, llama.cpp server.
+Other work ran on the machine during parts of the large run, so read its seconds as too high.
+
+| System | Lenient: small / large | Strict: small / large | Valid citations: small / large | Median seconds: small / large |
+|---|---|---|---|---|
+| Current pipeline | 57.5% / 57.5% | 55.0% / 57.5% | 52.8% / 100.0% | 29.3 / 108.8 |
+| pgvector, no agent | 57.5% / 57.5% | 52.5% / 57.5% | 37.8% / 100.0% | 23.4 / 94.0 |
+| Agent | 57.5% / 62.5% | 47.5% / 60.0% | 36.8% / 100.0% | 48.9 / 127.6 |
+
+- Current pipeline, large minus small, strict: +2.5 points (95% CI -15.0 to +20.0, could be chance).
+- pgvector, no agent, large minus small, strict: +5.0 points (95% CI -12.5 to +25.0, could be chance).
+- Agent, large minus small, strict: +12.5 points (95% CI -5.0 to +30.0, could be chance).

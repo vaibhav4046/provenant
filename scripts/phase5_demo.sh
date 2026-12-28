@@ -26,6 +26,7 @@ echo "== Scores: recompute the committed numbers from the committed answers =="
 for check in agent_compare failure_analysis consistency notes_eval scorecard; do
   uv run --no-sync python "scripts/$check.py" --check
 done
+uv run --no-sync python scripts/model_compare.py --check
 echo "== Scorecard =="
 cat results/SCORECARD.md
 echo "OK. Stop the database with: docker stop pv-postgres"
